@@ -40,9 +40,9 @@ namespace ConventionSamples
         #region 상수
 
         // 반복 사용하거나 의미가 중요한 값은 상수/변수로 분리합니다.
-        // 상수는 클래스 최상단에 C + PascalCase로 작성합니다.
-        private const int CMaxBillCount = 10;
-        private const float CMaxMoveSpeed = 10.0f;
+        // 상수는 클래스 최상단에 PascalCase로 작성합니다.
+        private const int MaxBillCount = 10;
+        private const float MaxMoveSpeed = 10.0f;
 
         #endregion
 
@@ -189,7 +189,7 @@ namespace ConventionSamples
         /// </summary>
         public void PayBill()
         {
-            if (_state != EGameState.Playing || _paidBillCount >= CMaxBillCount || _money < _billAmount)
+            if (_state != EGameState.Playing || _paidBillCount >= MaxBillCount || _money < _billAmount)
             {
                 return;
             }
