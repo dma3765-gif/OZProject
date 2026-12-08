@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59e7c8215c7d4a0f8e90312f6c2b71ad, type: 3}
+  m_Name: DataSO_Risk_DemonProposal
+  m_EditorClassIdentifier: 
+  _id: risk_demon_proposal
+  _proposals:
+  - _minStage: 1
+    _maxStage: 5
+    _enableMonsterCountRisk: 1
+    _minMonsterCountIncrease: 1
+    _maxMonsterCountIncrease: 3
+    _enableMonsterHpRisk: 1
+    _minMonsterHpIncrease: 10
+    _maxMonsterHpIncrease: 30
+    _enableMonsterAttackRisk: 0
+    _minMonsterAttackIncrease: 5
+    _maxMonsterAttackIncrease: 10
+    _enableEquipmentReward: 0
+    _equipmentCandidates:
+    - {fileID: 11400000, guid: f33eb164a7fc06144a154cd337646e28, type: 2}
+    - {fileID: 11400000, guid: 2f8dcae4920af024da7628e8de24136b, type: 2}
+    - {fileID: 11400000, guid: 2856f61c98156c54488aa72f7cbcf625, type: 2}
+    - {fileID: 11400000, guid: 1d118e0867d3b0d478190c1392a09e61, type: 2}
+    _minEquipmentGrade: 0
+    _maxEquipmentGrade: 1
+    _enableSilverReward: 1
+    _minSilver: 3
+    _maxSilver: 5
+  - _minStage: 6
+    _maxStage: 10
+    _enableMonsterCountRisk: 1
+    _minMonsterCountIncrease: 2
+    _maxMonsterCountIncrease: 5
+    _enableMonsterHpRisk: 1
+    _minMonsterHpIncrease: 20
+    _maxMonsterHpIncrease: 40
+    _enableMonsterAttackRisk: 1
+    _minMonsterAttackIncrease: 15
+    _maxMonsterAttackIncrease: 30
+    _enableEquipmentReward: 1
+    _equipmentCandidates:
+    - {fileID: 11400000, guid: 2856f61c98156c54488aa72f7cbcf625, type: 2}
+    - {fileID: 11400000, guid: 2f8dcae4920af024da7628e8de24136b, type: 2}
+    - {fileID: 11400000, guid: f33eb164a7fc06144a154cd337646e28, type: 2}
+    - {fileID: 11400000, guid: 1d118e0867d3b0d478190c1392a09e61, type: 2}
+    _minEquipmentGrade: 1
+    _maxEquipmentGrade: 2
+    _enableSilverReward: 1
+    _minSilver: 5
+    _maxSilver: 10
