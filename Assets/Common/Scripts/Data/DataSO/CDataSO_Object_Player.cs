@@ -12,7 +12,7 @@ public class CDataSO_Object_Player : CDataSO_Object
     [SerializeField, Min(0f)] private float _multiply;
 
     [Header("스킬")]
-    [SerializeField] private SOSkill _skill;
+    [SerializeField] private CDataSO_Object_Skill _skill;
 
     [Header("기본 스탯")]
     [SerializeField] SStatData _statData;
@@ -26,7 +26,7 @@ public class CDataSO_Object_Player : CDataSO_Object
     public float Multiply => _multiply;
     public SStatData StatData => _statData;
     public Sprite Sprite => _sprite;
-    public SOSkill Skill => _skill;
+    public CDataSO_Object_Skill Skill => _skill;
     #endregion
 }
 
