@@ -17,7 +17,7 @@ public enum ESkillEffect
 #endregion
 
 [CreateAssetMenu(fileName = "SOSkill", menuName = "OZ Project/Combat/Passive Skill")]
-public sealed class SOSkill : ScriptableObject
+public sealed class CDataSO_Object_Skill : ScriptableObject
 {
     #region ¿ŒΩ∫∆Â≈Õ
 
