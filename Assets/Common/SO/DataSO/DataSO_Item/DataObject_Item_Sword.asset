@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4012e899b874dca428ad0291db1fd70d, type: 3}
+  m_Name: DataObject_Item_Sword
+  m_EditorClassIdentifier: 
+  _id: item_sword
+  _objectType: 3
+  _prefab: {fileID: 0}
+  _multiply: 2
+  _statData:
+    Hp: 0
+    Attack: 0.3
+    Magic: 0
+    Defense: 0
+    MagicDefense: 0
+    AttackSpeed: 0
+    MpStart: 0
+    MpMax: 0
+    MpRegen: 0
+    MoveSpeed: 0
+    AttackRange: 0
+  _sprites:
+  - {fileID: 21300000, guid: f1197f9e6cfad56448b3a0c90c02f0cf, type: 3}
+  - {fileID: 21300000, guid: dd3f4c20920bbf14fb5841ee2013fe70, type: 3}
+  - {fileID: 21300000, guid: 26b072bd1979c2e4a90c80c7733a550f, type: 3}
