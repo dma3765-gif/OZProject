@@ -548,6 +548,53 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 10
   m_TargetDisplay: 0
+--- !u!1 &1644455139
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1644455141}
+  - component: {fileID: 1644455140}
+  m_Layer: 0
+  m_Name: SOManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1644455140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1644455139}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 983af75b7cddb5240bddf7eb07ac4d82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _enemys: {fileID: 11400000, guid: 111e8167fe32a594facc7c0b6b2e46d2, type: 2}
+  _players: {fileID: 11400000, guid: 6fcd205b7e9cf6b45a9733b0224e2857, type: 2}
+  _items: {fileID: 11400000, guid: 45dff8b535a69e443b8bc6f76e58f86b, type: 2}
+--- !u!4 &1644455141
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1644455139}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1910287640
 GameObject:
   m_ObjectHideFlags: 0
@@ -604,3 +651,4 @@ SceneRoots:
   - {fileID: 1296401378}
   - {fileID: 1910287641}
   - {fileID: 153293124}
+  - {fileID: 1644455141}
