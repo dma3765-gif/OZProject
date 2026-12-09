@@ -23,12 +23,14 @@ public class CObjectPoolManager : Singleton<CObjectPoolManager>
     private bool _isRemoving = false;
     public bool IsRemoving => _isRemoving;
 
-
+    #region 유니티 이벤트
     private void Update()
     {
         LifeUpdate();
     }
+    #endregion 
 
+    #region public 메소드
 
     /// <summary>
     /// 오브젝트 풀이 없으면 생성하고 풀이 있으면 풀에서 꺼내서 반환한다.
@@ -62,6 +64,40 @@ public class CObjectPoolManager : Singleton<CObjectPoolManager>
         _lifeMap[go] = lifeTime;
         return go;
     }
+
+    /// <summary>
+    /// 오브젝트 풀 정리
+    /// </summary>
+    public void ClearAll()
+    {
+        _isRemoving = true;
+
+        for (int i = _alives.Count - 1; i >= 0; i--)
+        {
+            if (_alives[i] != null)
+            {
+                Destroy(_alives[i]);
+            }
+        }
+
+        foreach (Transform loots in _lootMap.Values)
+        {
+            if (loots != null && loots.gameObject != null)
+            {
+                Destroy(loots.gameObject);
+            }
+        }
+
+        _poolMap.Clear();
+        _lootMap.Clear();
+        _alives.Clear();
+        _lifeMap.Clear();
+
+        _isRemoving = false;
+    }
+    #endregion
+
+    #region private 메소드
 
     private GameObject ObjectPooling(GameObject prefeb)
     {
@@ -119,36 +155,6 @@ public class CObjectPoolManager : Singleton<CObjectPoolManager>
 
 
 
-    /// <summary>
-    /// 오브젝트 풀 정리
-    /// </summary>
-    public void ClearAll()
-    {
-        _isRemoving = true;
-
-        for (int i = _alives.Count - 1; i >= 0; i--)
-        {
-            if (_alives[i] != null)
-            {
-                Destroy(_alives[i]);
-            }
-        }
-
-        foreach (Transform loots in _lootMap.Values)
-        {
-            if (loots != null && loots.gameObject != null)
-            {
-                Destroy(loots.gameObject);
-            }
-        }
-
-        _poolMap.Clear();
-        _lootMap.Clear();
-        _alives.Clear();
-        _lifeMap.Clear();
-
-        _isRemoving = false;
-    }
 
 
 
@@ -274,4 +280,5 @@ public class CObjectPoolManager : Singleton<CObjectPoolManager>
             return _poolMap[id];
         }
     }
+    #endregion
 }
