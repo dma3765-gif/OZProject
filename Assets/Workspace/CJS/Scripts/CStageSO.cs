@@ -1,0 +1,62 @@
+using System;
+using UnityEngine;
+
+
+[CreateAssetMenu(menuName = "StageSO", fileName = "Stage_")]
+public class CStageSO : ScriptableObject
+{
+    #region 열거형 및 구조체
+    public enum EStageType
+    {
+        Normal = 0,
+        Shop,
+        Item
+    }
+
+    public enum EDifficult
+    {
+        Easy = 0,
+        Normal,
+        Hard
+    }
+
+    [Serializable]
+    public struct SStageEnemyInfo
+    {
+        [Header("x범위 5 ~ 14, y범위 0 ~ 7")]
+        public Vector2 _spwanPoint;
+        public string _id;
+        public int _level;
+        public string[] _items;
+    }
+
+    [Serializable]
+    public struct SStageInfo
+    {
+        public EStageType _stageType;
+        public SStageEnemyInfo[] _enemys;
+        public int _roundReward;
+    }
+    #endregion
+
+
+    #region 인스펙터
+    [SerializeField] private string _name;
+    [SerializeField] private SStageInfo[] _stageInfos;
+    [SerializeField] private EDifficult _difficult;
+    #endregion
+
+
+    #region 프로퍼티
+    public string Name => _name;
+    public SStageInfo[] StageInfos => _stageInfos;
+    public EDifficult Difficult => _difficult;
+    #endregion
+
+    #region public 메소드
+    public void SetDifficult(EDifficult difficult)
+    {
+        _difficult = difficult;
+    }
+    #endregion
+}
