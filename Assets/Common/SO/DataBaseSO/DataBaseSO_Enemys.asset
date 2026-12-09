@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b405b3fccdec6ca43b95d346a8d41266, type: 3}
   m_Name: DataBaseSO_Enemys
   m_EditorClassIdentifier: 
-  _datas: []
+  _datas:
+  - {fileID: 11400000, guid: c998f737b2dd20740ad14754206374fb, type: 2}

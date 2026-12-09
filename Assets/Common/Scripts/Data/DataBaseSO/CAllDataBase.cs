@@ -30,6 +30,7 @@ public class CAllDataBase : PersistentSingleton<CAllDataBase>
     public CDataBaseSO_Players Players => _players;
     public CDataBaseSO_Items Items => _items;
 
+    #region public 메소드
 
     /// <summary>
     /// 검색할 데이터베이스 타입, ID, 레벨 입력시 스탯정보 out
@@ -121,11 +122,27 @@ public class CAllDataBase : PersistentSingleton<CAllDataBase>
         stat.Attack += stat.Attack * item.Attack;
         stat.Hp += stat.Hp * item.Hp;
         stat.Magic += stat.Magic * item.Magic;
-        stat.AttackSpeed += stat.Attack * item.AttackSpeed;
+        stat.AttackSpeed += stat.AttackSpeed * item.AttackSpeed;
 
         return stat;
     }
 
+    public SStatData GetMultiplyLevel(SStatData statData, float multyply)
+    {
+        // 레벨 배율 적용 스탯
+        statData.Attack *= multyply;
+        statData.Hp *= multyply;
+        statData.Magic *= multyply;
+        statData.Defense *= multyply;
+        statData.MagicDefense *= multyply;
+        statData.AttackSpeed *= multyply;
+
+        return statData;
+    }
+    #endregion
+
+
+    #region private 메소드
     private SStatData GetEnemyLevelStat(CDataSO_Object_Enemy enemy, int level)
     {
         SStatData stat = enemy.StatData;
@@ -161,18 +178,5 @@ public class CAllDataBase : PersistentSingleton<CAllDataBase>
 
         return stat;
     }
-
-
-    public SStatData GetMultiplyLevel(SStatData statData, float multyply)
-    {
-        // 레벨 배율 적용 스탯
-        statData.Attack *= multyply;
-        statData.Hp *= multyply;
-        statData.Magic *= multyply;
-        statData.Defense *= multyply;
-        statData.MagicDefense *= multyply;
-        statData.AttackSpeed *= multyply;
-
-        return statData;
-    }
+    #endregion
 }
