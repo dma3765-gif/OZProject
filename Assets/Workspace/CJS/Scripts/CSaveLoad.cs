@@ -53,7 +53,7 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
     #endregion
 
 
-    #region public 메서드
+    #region public 메소드
 
     /// <summary>
     /// 저장하기
