@@ -70,7 +70,7 @@ public class CStageSelecter : MonoBehaviour
         if (SceneTransitionManager.Instance != null)
         {
             SceneTransitionManager.Instance.LoadBattleScene();
-            // TODO : 스테이지SO, 난이도 배틀씬에 전달 필요
+            // TODO : 스테이지SO, 난이도, 선택한 영웅 배열 배틀씬에 전달 필요
         }
         else
         {
@@ -86,20 +86,17 @@ public class CStageSelecter : MonoBehaviour
         _showStageName.SetText(_stages[_index].Name);
         _showDifficult.SetText($"{_stages[_index].Difficult} Mode");
 
-        if (_index <= 0)
+        int clear = -1;
+        if (CSaveLoad.Instance != null)
         {
-            _prevButton.gameObject.SetActive(false);
-        }
-        else if (_index >= _stageCount - 1)
-        {
-            _nextButton.gameObject.SetActive(false);
-        }
-        else
-        {
-            _prevButton.gameObject.SetActive(true);
-            _nextButton.gameObject.SetActive(true);
+            clear = CSaveLoad.Instance.SaveInfo.ClearStage;
         }
 
+        bool prev = _index > 0;
+        bool next = _index <= Mathf.Min(_stageCount - 1, clear);
+
+        _prevButton.gameObject.SetActive(prev);
+        _nextButton.gameObject.SetActive(next);
     }
     #endregion
 }

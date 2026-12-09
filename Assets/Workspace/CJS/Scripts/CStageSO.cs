@@ -42,15 +42,17 @@ public class CStageSO : ScriptableObject
 
     #region 인스펙터
     [SerializeField] private string _name;
-    [SerializeField] private SStageInfo[] _stageInfos;
     [SerializeField] private EDifficult _difficult;
+    [SerializeField] private int _clearGold;
+    [SerializeField] private SStageInfo[] _stageInfos;
     #endregion
 
 
     #region 프로퍼티
     public string Name => _name;
-    public SStageInfo[] StageInfos => _stageInfos;
     public EDifficult Difficult => _difficult;
+    public int ClearGold => _clearGold;
+    public SStageInfo[] StageInfos => _stageInfos;
     #endregion
 
     #region public 메소드

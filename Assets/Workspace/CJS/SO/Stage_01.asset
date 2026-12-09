@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Stage_01
   m_EditorClassIdentifier: 
   _name: Stage 01
+  _difficult: 0
+  _clearGold: 100
   _stageInfos:
   - _stageType: 0
     _enemys:
@@ -81,4 +83,3 @@ MonoBehaviour:
       _level: 1
       _items: []
     _roundReward: 6
-  _difficult: 0
