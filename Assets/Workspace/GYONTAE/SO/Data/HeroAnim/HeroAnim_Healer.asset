@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e405474b04f4836b084a988d8f221f8, type: 3}
+  m_Name: HeroAnim_Healer
+  m_EditorClassIdentifier: 
+  _hero: {fileID: 11400000, guid: d73060c22aad4979b0d92bf5d554c53f, type: 2}
+  _walkFrames:
+  - {fileID: 21300000, guid: 82ec5bde35bfa5445929dc6f9f3982c0, type: 3}
+  - {fileID: 21300000, guid: d11ac812655b1274bb4485468e974d12, type: 3}
+  - {fileID: 21300000, guid: a595d97337e4580418b0f3d31ac07b34, type: 3}
+  - {fileID: 21300000, guid: b02290083bf326c4a94e12dd7a92b159, type: 3}
+  - {fileID: 21300000, guid: 39e4112fc4ca8fb4393f954bd9b67a53, type: 3}
+  _walkFps: 8
+  _attackFrames:
+  - {fileID: 21300000, guid: ea0a24cb3455ccd4b9f6cab312203539, type: 3}
+  - {fileID: 21300000, guid: 667876f4cd4f7e94aa8b235a0626bc24, type: 3}
+  - {fileID: 21300000, guid: ae0bfc678cadec04d9ee7f08e88ccae0, type: 3}
+  - {fileID: 21300000, guid: 29ba665e064747f47845ef1de29df151, type: 3}
+  - {fileID: 21300000, guid: 6b8de02f05f94634a92f53ee6d9842ff, type: 3}
+  - {fileID: 21300000, guid: 46228c99ec9a9404f9ead369e7548c5d, type: 3}
+  - {fileID: 21300000, guid: 3f71e749ff6c23e4baa338730f107945, type: 3}
+  - {fileID: 21300000, guid: 3f628265db5313b4b88b6d808cd061d0, type: 3}
+  _attackFps: 12

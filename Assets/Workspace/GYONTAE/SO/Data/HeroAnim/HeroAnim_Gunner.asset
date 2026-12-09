@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e405474b04f4836b084a988d8f221f8, type: 3}
+  m_Name: HeroAnim_Gunner
+  m_EditorClassIdentifier: 
+  _hero: {fileID: 11400000, guid: ad03d0ea35204a0fb52c5b802e846078, type: 2}
+  _walkFrames:
+  - {fileID: 21300000, guid: 0f7a55e2684e3154493ba869b4c2ae9c, type: 3}
+  - {fileID: 21300000, guid: 5f6d9f9ec967d1f41ad94632a25f95a2, type: 3}
+  - {fileID: 21300000, guid: dea8db30127f9d745a461712217d9f2f, type: 3}
+  - {fileID: 21300000, guid: 15b74749f947ab54fb3105be8a901b5d, type: 3}
+  - {fileID: 21300000, guid: 1683c853254d74348bee6462c10d9c12, type: 3}
+  _walkFps: 8
+  _attackFrames:
+  - {fileID: 21300000, guid: c4c0bfc4a22b4a648b59cec73a2c8daa, type: 3}
+  - {fileID: 21300000, guid: 1d871bfd2cc561a4098c642d44d956b7, type: 3}
+  - {fileID: 21300000, guid: 7fd4583484d5d94499446586bf69e115, type: 3}
+  - {fileID: 21300000, guid: 705229d16ddfecc448708f6f611b04da, type: 3}
+  - {fileID: 21300000, guid: 6188f4a462b9855488960d7e52c757c7, type: 3}
+  - {fileID: 21300000, guid: 21aef56d5a8fdd34789a2915891811a6, type: 3}
+  - {fileID: 21300000, guid: 23ec0ab5318d196409bec62f53b06d85, type: 3}
+  - {fileID: 21300000, guid: 57bd4cbe447e5d24baa71d33604cf289, type: 3}
+  - {fileID: 21300000, guid: 9cfc57a24c912cb408f7d77b387adb16, type: 3}
+  _attackFps: 14

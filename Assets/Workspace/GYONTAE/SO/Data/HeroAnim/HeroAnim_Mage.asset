@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e405474b04f4836b084a988d8f221f8, type: 3}
+  m_Name: HeroAnim_Mage
+  m_EditorClassIdentifier: 
+  _hero: {fileID: 11400000, guid: bb3d5f3ffb0a4dc6b7e7aba17dd1b7b9, type: 2}
+  _walkFrames:
+  - {fileID: 21300000, guid: 78f9977a98c202d4e9f4dec9e13fb9de, type: 3}
+  - {fileID: 21300000, guid: 992331dfd9425cb4c83fdbf548a8ae7a, type: 3}
+  - {fileID: 21300000, guid: 5a6dbe63309a1d24880cc4dc17626783, type: 3}
+  - {fileID: 21300000, guid: d224da13afa231f48854ef0828458788, type: 3}
+  _walkFps: 8
+  _attackFrames:
+  - {fileID: 21300000, guid: 5fc17c3aef47ba24c8e1b9f65899675c, type: 3}
+  - {fileID: 21300000, guid: 4892c6e3e2b54c04399e6a7b5d03a2ff, type: 3}
+  - {fileID: 21300000, guid: efcb19210278380429664267db6ab8d8, type: 3}
+  - {fileID: 21300000, guid: 9c14377355eb9c943b854158c2d572e4, type: 3}
+  - {fileID: 21300000, guid: e8705f2afc0247147990b8918c5d8d98, type: 3}
+  - {fileID: 21300000, guid: 87f22b93e80512c448964c4e2268b12e, type: 3}
+  _attackFps: 10

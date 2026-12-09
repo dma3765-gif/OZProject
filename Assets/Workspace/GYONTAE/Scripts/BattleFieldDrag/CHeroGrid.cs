@@ -1,0 +1,236 @@
+using UnityEngine;
+
+/// <summary>
+/// XY 평면(2D) 그리드. transform.position 이 좌하단 꼭짓점이다. (회전은 고려하지 않음)
+/// </summary>
+public class CHeroGrid : MonoBehaviour
+{
+    // 그리드 종류 (필드 / 대기석)
+    public EGridType GridType => _gridType;
+
+    // 가로 칸 수
+    public int Width => _width;
+
+    // 세로 칸 수
+    public int Height => _height;
+
+    // 한 칸 크기
+    public float CellSize => _cellSize;
+
+    // 현재 배치된 영웅 수
+    public int HeroCount => _heroCount;
+
+    [Header("그리드 설정")]
+    [SerializeField] private EGridType _gridType = EGridType.Field;
+    [SerializeField] private int _width = 7;
+    [SerializeField] private int _height = 4;
+    [SerializeField] private float _cellSize = 1.0f;
+
+    [Header("디버그")]
+    [SerializeField] private Color _gizmoColor = Color.cyan;
+
+    // 칸별 영웅 → 배치 정보의 기준 데이터
+    private CHero[,] _heroes;
+    private int _heroCount;
+
+    // 칸별 아이템 → 한 칸에는 영웅과 아이템 중 하나만 놓인다
+    private CItem[,] _items;
+    private int _itemCount;
+
+    /// <summary>
+    /// 인스펙터 값을 보정하고 칸 배열을 만든다.
+    /// </summary>
+    private void Awake()
+    {
+        _width = Mathf.Max(1, _width);
+        _height = Mathf.Max(1, _height);
+        _cellSize = Mathf.Max(0.1f, _cellSize);
+
+        _heroes = new CHero[_width, _height];
+        _heroCount = 0;
+
+        _items = new CItem[_width, _height];
+        _itemCount = 0;
+    }
+
+    /// <summary>
+    /// 씬 뷰에 그리드 선을 그린다.
+    /// </summary>
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = _gizmoColor;
+
+        Vector3 origin = transform.position;
+        float sizeX = _width * _cellSize;
+        float sizeY = _height * _cellSize;
+
+        for (int x = 0; x <= _width; x++)
+        {
+            Vector3 start = origin + new Vector3(x * _cellSize, 0f, 0f);
+            Gizmos.DrawLine(start, start + new Vector3(0f, sizeY, 0f));
+        }
+
+        for (int y = 0; y <= _height; y++)
+        {
+            Vector3 start = origin + new Vector3(0f, y * _cellSize, 0f);
+            Gizmos.DrawLine(start, start + new Vector3(sizeX, 0f, 0f));
+        }
+    }
+
+    /// <summary>
+    /// 칸 좌표가 그리드 안인지 확인
+    /// </summary>
+    public bool IsInside(Vector2Int cell)
+    {
+        return cell.x >= 0 && cell.x < _width && cell.y >= 0 && cell.y < _height;
+    }
+
+    /// <summary>
+    /// 월드 좌표를 칸 좌표로 바꾼다. 그리드 밖이면 false
+    /// </summary>
+    public bool TryWorldToCell(Vector3 world, out Vector2Int cell)
+    {
+        Vector3 local = world - transform.position;
+
+        cell = new Vector2Int
+            (
+            Mathf.FloorToInt(local.x / _cellSize),
+            Mathf.FloorToInt(local.y / _cellSize)
+            );
+
+        return IsInside(cell);
+    }
+
+    /// <summary>
+    /// 칸 중앙의 월드 좌표를 구한다.
+    /// </summary>
+    public Vector3 CellToWorld(Vector2Int cell)
+    {
+        return transform.position + new Vector3((cell.x + 0.5f) * _cellSize, (cell.y + 0.5f) * _cellSize);
+    }
+
+    /// <summary>
+    /// 칸에 있는 영웅을 반환 없으면 null
+    /// </summary>
+    public CHero GetHero(Vector2Int cell)
+    {
+        if (!IsInside(cell))
+        {
+            return null;
+        }
+
+        return _heroes[cell.x, cell.y];
+    }
+
+    /// <summary>
+    /// 칸에 영웅을 배치하고 위치를 칸 중앙으로 맞춘다.
+    /// </summary>
+    public void SetHero(Vector2Int cell, CHero hero)
+    {
+        if (!IsInside(cell) || hero == null)
+        {
+            return;
+        }
+
+        if (_heroes[cell.x, cell.y] == null)
+        {
+            _heroCount++;
+        }
+
+        _heroes[cell.x, cell.y] = hero;
+        hero.SetCell(new SCellRef(this, cell));
+        hero.transform.position = CellToWorld(cell);
+    }
+
+    /// <summary>
+    /// 칸을 비운다 (영웅 오브젝트는 건드리지 않음)
+    /// </summary>
+    public void ClearCell(Vector2Int cell)
+    {
+        if (!IsInside(cell) || _heroes[cell.x, cell.y] == null)
+        {
+            return;
+        }
+
+        _heroes[cell.x, cell.y] = null;
+        _heroCount--;
+    }
+
+    /// <summary>
+    /// 칸에 있는 아이템을 반환 없으면 null
+    /// </summary>
+    public CItem GetItem(Vector2Int cell)
+    {
+        if (!IsInside(cell))
+        {
+            return null;
+        }
+
+        return _items[cell.x, cell.y];
+    }
+
+    /// <summary>
+    /// 칸에 아이템을 놓고 위치를 칸 중앙으로 맞춘다.
+    /// </summary>
+    public void SetItem(Vector2Int cell, CItem item)
+    {
+        if (!IsInside(cell) || item == null)
+        {
+            return;
+        }
+
+        if (_items[cell.x, cell.y] == null)
+        {
+            _itemCount++;
+        }
+
+        _items[cell.x, cell.y] = item;
+        item.SetCell(new SCellRef(this, cell));
+        item.transform.position = CellToWorld(cell);
+    }
+
+    /// <summary>
+    /// 칸의 아이템을 비운다 (아이템 오브젝트는 건드리지 않음)
+    /// </summary>
+    public void ClearItem(Vector2Int cell)
+    {
+        if (!IsInside(cell) || _items[cell.x, cell.y] == null)
+        {
+            return;
+        }
+
+        _items[cell.x, cell.y] = null;
+        _itemCount--;
+    }
+
+    /// <summary>
+    /// 영웅도 아이템도 없는 칸 수
+    /// </summary>
+    public int GetEmptyCellCount()
+    {
+        return _width * _height - _heroCount - _itemCount;
+    }
+
+    /// <summary>
+    /// 앞쪽(아래 줄, 왼쪽)부터 빈 칸(영웅 / 아이템 모두 없음)을 찾는다.
+    /// </summary>
+    public bool TryFindEmptyCell(out Vector2Int cell)
+    {
+        for (int y = 0; y < _height; y++)
+        {
+            for (int x = 0; x < _width; x++)
+            {
+                if (_heroes[x, y] != null || _items[x, y] != null)
+                {
+                    continue;
+                }
+
+                cell = new Vector2Int(x, y);
+                return true;
+            }
+        }
+
+        cell = default;
+        return false;
+    }
+}
