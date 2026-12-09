@@ -67,14 +67,17 @@ public class CStageSelecter : MonoBehaviour
 
     public void BattleStart()
     {
+        // 선택한 스테이지 SO 전달
+        CSaveLoad.Instance?.SetStageSO(_stages[_index]);
+
+        // 씬 전환
         if (SceneTransitionManager.Instance != null)
         {
             SceneTransitionManager.Instance.LoadBattleScene();
-            // TODO : 스테이지SO, 난이도, 선택한 영웅 배열 배틀씬에 전달 필요
         }
         else
         {
-            Debug.LogWarning("씬 매니저 없음. 씬 전환 실패.");
+            Debug.LogWarning("씬 전환 매니저 없음. 씬 전환 실패");
         }
     }
     #endregion

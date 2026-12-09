@@ -36,11 +36,15 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
 
     #region 내부 변수
     private CSaveInfo _saveInfo = new();
+    private CStageSO _selectedStageSO;
+
+    // 저장/불러오기 플래그
     private bool _isDirty = true;
     #endregion
 
     #region 프로퍼티
     public CSaveInfo SaveInfo => _saveInfo;
+    public CStageSO SelectedStageSO => _selectedStageSO;
     #endregion
 
 
@@ -176,6 +180,11 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
         {
             _saveInfo.SelectHeros = heros;
         }
+    }
+
+    public void SetStageSO(CStageSO stage)
+    {
+        _selectedStageSO = stage;
     }
     #endregion
 }
