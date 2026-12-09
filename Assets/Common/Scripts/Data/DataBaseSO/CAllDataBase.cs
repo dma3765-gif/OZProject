@@ -121,7 +121,7 @@ public class CAllDataBase : PersistentSingleton<CAllDataBase>
         stat.Attack += stat.Attack * item.Attack;
         stat.Hp += stat.Hp * item.Hp;
         stat.Magic += stat.Magic * item.Magic;
-        stat.AttackSpeed += stat.Attack * item.AttackSpeed;
+        stat.AttackSpeed += stat.AttackSpeed * item.AttackSpeed;
 
         return stat;
     }

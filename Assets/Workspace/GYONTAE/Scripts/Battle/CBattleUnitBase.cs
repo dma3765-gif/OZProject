@@ -1,0 +1,283 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+/// <summary>
+/// 영웅 / 몬스터 공통 전투 유닛. 칸 단위로 이동하고, 사거리(칸) 안이면 공격한다.
+/// 종류별로 다른 건 능력치 계산뿐이라 Stat 만 abstract 로 받고, 전투 수치는 Stat 에서 공통으로 만든다.
+/// </summary>
+public abstract class CBattleUnitBase : MonoBehaviour
+{
+    // 상하좌우 4방향 이동
+    private static readonly Vector2Int[] Directions =
+    {
+        Vector2Int.right,
+        Vector2Int.left,
+        Vector2Int.up,
+        Vector2Int.down
+    };
+
+    // 사망 여부
+    public bool IsDead => _hp <= 0;
+
+    // 현재 월드 위치
+    public Vector3 Position => transform.position;
+
+    // 현재 체력
+    public int Hp => _hp;
+
+    // 현재 칸 (이동 중이면 도착할 칸)
+    public Vector2Int Cell => _cell;
+
+    // 칸 사이를 이동 중인지 (걷기 애니메이션 등)
+    public bool IsMoving => _isMoving;
+
+    // 이동 중인 방향 (출발 → 도착, 이동 중이 아니면 마지막 이동 방향)
+    public Vector3 MoveDirection => _moveTo - _moveFrom;
+
+    // 레벨 등이 적용된 현재 스탯 (영웅 / 몬스터가 각자 계산)
+    public abstract SStatData Stat { get; }
+
+    // 최대 체력
+    public int MaxHp => Mathf.Max(1, Mathf.RoundToInt(Stat.Hp));
+
+    // 1회 공격력
+    public int Attack => Mathf.RoundToInt(Stat.Attack);
+
+    // 공격 간격 (초) = 1 / 공격 속도
+    public float AttackInterval => CLevelStat.ToAttackInterval(Stat.AttackSpeed);
+
+    // 공격 사거리 (칸 수, 최소 1)
+    public float AttackRange => Mathf.Max(1, Stat.AttackRange);
+
+    // 이동 속도 (초당 칸 수)
+    public float MoveSpeed => Stat.MoveSpeed;
+
+    // 사망했을 때
+    public event Action<CBattleUnitBase> OnDied;
+
+    // 체력이 바뀌었을 때 (현재, 최대)
+    public event Action<int, int> OnHpChanged;
+
+    // 공격했을 때 (공격 대상) → 공격 애니메이션 등
+    public event Action<CBattleUnitBase> OnAttacked;
+
+    private CBattleField _field;
+    private Vector2Int _cell;
+    private int _hp;
+    private float _attackTimer;
+
+    private bool _isMoving;
+    private Vector3 _moveFrom;
+    private Vector3 _moveTo;
+    private float _moveProgress;
+
+    /// <summary>
+    /// 전투 그리드에 올리고 체력 / 쿨타임 / 이동 상태를 초기화한다. (풀 재사용 대비)
+    /// </summary>
+    protected void BeginBattle(CBattleField field, Vector2Int cell)
+    {
+        _field = field;
+        _cell = cell;
+        _hp = MaxHp;
+        _attackTimer = 0f;
+        _isMoving = false;
+
+        _field.SetUnit(_cell, this);
+        transform.position = _field.CellToWorld(_cell);
+
+        OnHpChanged?.Invoke(_hp, MaxHp);
+    }
+
+    /// <summary>
+    /// 전투 그리드에서 내린다.
+    /// </summary>
+    public void EndBattle()
+    {
+        if (_field != null)
+        {
+            _field.ClearCell(_cell, this);
+        }
+
+        _field = null;
+        _isMoving = false;
+    }
+
+    /// <summary>
+    /// 이동 중이면 이동을 마저 하고, 아니면 가장 가까운 적을 공격하거나 한 칸 다가간다.
+    /// </summary>
+    public void TickCombat<T>(float deltaTime, IReadOnlyList<T> enemies) where T : CBattleUnitBase
+    {
+        if (IsDead || _field == null)
+        {
+            return;
+        }
+
+        _attackTimer -= deltaTime;
+
+        if (_isMoving)
+        {
+            TickMove(deltaTime);
+            return;
+        }
+
+        T target = FindNearest(enemies);
+
+        if (target == null)
+        {
+            return;
+        }
+
+        if (IsInRange(target))
+        {
+            TryAttack(target);
+            return;
+        }
+
+        TryStepToward(target.Cell);
+    }
+
+    /// <summary>
+    /// 피해를 받고, 체력이 0 이 되면 칸을 비우고 사망을 알린다.
+    /// </summary>
+    public void TakeDamage(int damage)
+    {
+        if (IsDead || damage <= 0)
+        {
+            return;
+        }
+
+        _hp = Mathf.Max(0, _hp - damage);
+        OnHpChanged?.Invoke(_hp, MaxHp);
+
+        if (!IsDead)
+        {
+            return;
+        }
+
+        EndBattle();
+        OnDied?.Invoke(this);
+    }
+
+    /// <summary>
+    /// 칸 거리 기준으로 가장 가까운 살아 있는 적을 찾는다.
+    /// </summary>
+    private T FindNearest<T>(IReadOnlyList<T> enemies) where T : CBattleUnitBase
+    {
+        T nearest = null;
+        int bestSqr = int.MaxValue;
+
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            T enemy = enemies[i];
+
+            if (enemy == null || enemy.IsDead)
+            {
+                continue;
+            }
+
+            int sqr = (enemy.Cell - _cell).sqrMagnitude;
+
+            if (sqr >= bestSqr)
+            {
+                continue;
+            }
+
+            bestSqr = sqr;
+            nearest = enemy;
+        }
+
+        return nearest;
+    }
+
+    /// <summary>
+    /// 사거리 판정. 대각선도 1칸으로 친다. (가로/세로 차이 중 큰 값)
+    /// </summary>
+    private bool IsInRange(CBattleUnitBase target)
+    {
+        Vector2Int diff = target.Cell - _cell;
+        int distance = Mathf.Max(Mathf.Abs(diff.x), Mathf.Abs(diff.y));
+
+        return distance <= AttackRange;
+    }
+
+    /// <summary>
+    /// 쿨타임이 찼으면 공격한다.
+    /// </summary>
+    private void TryAttack(CBattleUnitBase target)
+    {
+        if (_attackTimer > 0f)
+        {
+            return;
+        }
+
+        _attackTimer = AttackInterval;
+
+        // 대상이 죽기 전에 알린다 → 대상 위치로 방향을 잡을 수 있게
+        OnAttacked?.Invoke(target);
+        target.TakeDamage(Attack);
+    }
+
+    /// <summary>
+    /// 상하좌우 빈 칸 중 목표에 가장 가까워지는 칸으로 한 칸 이동을 시작한다. 가까워지는 칸이 없으면 대기
+    /// </summary>
+    private void TryStepToward(Vector2Int targetCell)
+    {
+        if (MoveSpeed <= 0f)
+        {
+            return;
+        }
+
+        int bestSqr = (targetCell - _cell).sqrMagnitude;
+        Vector2Int bestCell = _cell;
+
+        for (int i = 0; i < Directions.Length; i++)
+        {
+            Vector2Int next = _cell + Directions[i];
+
+            if (!_field.IsEmpty(next))
+            {
+                continue;
+            }
+
+            int sqr = (targetCell - next).sqrMagnitude;
+
+            if (sqr >= bestSqr)
+            {
+                continue;
+            }
+
+            bestSqr = sqr;
+            bestCell = next;
+        }
+
+        if (bestCell == _cell)
+        {
+            return;
+        }
+
+        // 도착할 칸을 먼저 차지해 둔다 → 두 유닛이 같은 칸으로 들어가지 않게
+        _field.ClearCell(_cell, this);
+        _field.SetUnit(bestCell, this);
+
+        _moveFrom = transform.position;
+        _moveTo = _field.CellToWorld(bestCell);
+        _cell = bestCell;
+        _moveProgress = 0f;
+        _isMoving = true;
+    }
+
+    /// <summary>
+    /// 다음 칸까지 부드럽게 이동한다. (한 칸에 1 / MoveSpeed 초)
+    /// </summary>
+    private void TickMove(float deltaTime)
+    {
+        _moveProgress += deltaTime * MoveSpeed;
+        transform.position = Vector3.Lerp(_moveFrom, _moveTo, Mathf.Clamp01(_moveProgress));
+
+        if (_moveProgress >= 1f)
+        {
+            _isMoving = false;
+        }
+    }
+}

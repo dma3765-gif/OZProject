@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e405474b04f4836b084a988d8f221f8, type: 3}
+  m_Name: HeroAnim_Knight
+  m_EditorClassIdentifier: 
+  _hero: {fileID: 11400000, guid: 3970af45613b4bbf9eda9d3412486263, type: 2}
+  _walkFrames:
+  - {fileID: 21300000, guid: a64727d71eb89b74ab3bae211d16863f, type: 3}
+  - {fileID: 21300000, guid: ac4a9f120746dc941888c1874e78e31f, type: 3}
+  - {fileID: 21300000, guid: 35a50304364cb714980dece519001ee3, type: 3}
+  - {fileID: 21300000, guid: 6865f67fe78cac64abe2fe9482f36e79, type: 3}
+  _walkFps: 8
+  _attackFrames:
+  - {fileID: 21300000, guid: 96eb5653cec58d146994866c15862c29, type: 3}
+  - {fileID: 21300000, guid: 528a77987d6d9fd49b8a4355eb0e65c7, type: 3}
+  - {fileID: 21300000, guid: 9d970a2325c61f04eaaa7d244f1fb56b, type: 3}
+  - {fileID: 21300000, guid: 2e774a892fd570348a276e85521d97a7, type: 3}
+  - {fileID: 21300000, guid: 5e256c3cb20c42d4986d6a6cbb4fd6e8, type: 3}
+  - {fileID: 21300000, guid: 4754974284e90d84c8eb7a0402e63cb9, type: 3}
+  - {fileID: 21300000, guid: fd5de3d13a2c77e42995557e2508c977, type: 3}
+  - {fileID: 21300000, guid: 3a23bc798d9612541aed21c2566fed78, type: 3}
+  - {fileID: 21300000, guid: e620d6adb863b4f4a9bca2e3c18f5ecd, type: 3}
+  _attackFps: 12

@@ -12,16 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01f4ef4186ccacc41b61dcb57070a233, type: 3}
   m_Name: SOAudio
   m_EditorClassIdentifier: 
-  _entries:
-  - _id: TEST
-    _type: 0
-    _clip: {fileID: 8300000, guid: 0bf5dd5b84e4f2340b589863cbd73cee, type: 3}
-  - _id: TEST2
-    _type: 0
-    _clip: {fileID: 8300000, guid: 81d08b19207d1934db5527f2ff9af37d, type: 3}
-  - _id: TEST3
-    _type: 1
-    _clip: {fileID: 8300000, guid: 628fd7e5bdde639428870c947ca8a273, type: 3}
-  - _id: TEST4
-    _type: 1
-    _clip: {fileID: 8300000, guid: 074210a3419fb3841a26f9cc66fb3d05, type: 3}
+  _items: []
