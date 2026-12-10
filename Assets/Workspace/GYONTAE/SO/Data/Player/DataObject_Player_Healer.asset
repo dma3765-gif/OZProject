@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c01ce95fc52741948bbdfe62b599a00d, type: 3}
+  m_Name: DataObject_Player_Healer
+  m_EditorClassIdentifier: 
+  _id: Healer
+  _objectType: 1
+  _prefab: {fileID: 1794203846309464731, guid: f5fe235386909ee41a993633d663bf7a, type: 3}
+  _multiply: 1.5
+  _skill: {fileID: 0}
+  _statData:
+    Hp: 90
+    Attack: 6
+    Magic: 10
+    Defense: 0
+    MagicDefense: 0
+    AttackSpeed: 0.8
+    MpStart: 0
+    MpMax: 0
+    MpRegen: 0
+    MoveSpeed: 1.5
+    AttackRange: 3
+  _sprite: {fileID: 21300000, guid: d55b46fc37c5dbd4fb43079924973e0e, type: 3}

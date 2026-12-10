@@ -1,0 +1,57 @@
+using UnityEngine;
+
+/// <summary>
+/// 몬스터 본체. 능력치는 Enemy SO + 레벨로 계산하고, 이동 / 공격은 CBattleUnitBase 가 처리한다.
+/// </summary>
+public class CMonster : CBattleUnitBase
+{
+    // 몬스터 데이터 (팀 공용 Enemy SO)
+    public CDataSO_Object_Enemy Data => _data;
+
+    // 레벨
+    public int Level => _level;
+
+    // 레벨이 적용된 현재 스탯
+    public override SStatData Stat => _stat;
+
+    [Header("참조")]
+    [SerializeField] private SpriteRenderer _renderer;
+
+    private CDataSO_Object_Enemy _data;
+    private int _level;
+    private SStatData _stat;
+    private Sprite _defaultSprite;
+
+    /// <summary>
+    /// 스프라이트 렌더러가 비어 있으면 자식에서 찾고, 기본 스프라이트를 기억합니다.
+    /// </summary>
+    private void Awake()
+    {
+        if (_renderer == null)
+        {
+            _renderer = GetComponentInChildren<SpriteRenderer>();
+        }
+
+        if (_renderer != null)
+        {
+            _defaultSprite = _renderer.sprite;
+        }
+    }
+
+    /// <summary>
+    /// 생성 직후 데이터 / 레벨 / 스프라이트를 넣고 전투 그리드에 올린다. (풀 재사용 대비)
+    /// </summary>
+    public void Init(CDataSO_Object_Enemy data, int level, CBattleField field, Vector2Int cell)
+    {
+        _data = data;
+        _level = Mathf.Max(1, level);
+        _stat = CLevelStat.Apply(data.StatData, data.Multiply, _level);
+
+        if (_renderer != null)
+        {
+            _renderer.sprite = data.Sprite != null ? data.Sprite : _defaultSprite;
+        }
+
+        BeginBattle(field, cell);
+    }
+}
