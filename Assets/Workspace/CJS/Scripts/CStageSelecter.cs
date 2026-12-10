@@ -4,11 +4,11 @@ using UnityEngine.UI;
 
 public class CStageSelecter : MonoBehaviour
 {
-    #region ÀÎ½ºÆåÅÍ
-    [Header("½ºÅ×ÀÌÁöSO")]
+    #region ì¸ìŠ¤í™í„°
+    [Header("ìŠ¤í…Œì´ì§€SO")]
     [SerializeField] private CStageSO[] _stages;
 
-    [Header("¹öÆ°")]
+    [Header("ë²„íŠ¼")]
     [SerializeField] private Button _prevButton;
     [SerializeField] private Button _nextButton;
     [SerializeField] private Button _easyButton;
@@ -20,21 +20,21 @@ public class CStageSelecter : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _showDifficult;
     #endregion
 
-    #region ³»ºÎ º¯¼ö
+    #region ë‚´ë¶€ ë³€ìˆ˜
     private int _stageCount => _stages.Length;
     private int _index = 0;
     #endregion
 
 
-    #region À¯´ÏÆ¼ ÀÌº¥Æ®
+    #region ìœ ë‹ˆí‹° ì´ë²¤íŠ¸
     private void Awake()
     {
-        // TODO : ½ºÅ×ÀÌÁö ÀúÀå½Ã ÀÎµ¦½º ÁöÁ¤
+        // TODO : ìŠ¤í…Œì´ì§€ ì €ì¥ì‹œ ì¸ë±ìŠ¤ ì§€ì •
         ShowStageRefresh();
     }
     #endregion
 
-    #region public ¸Ş¼Òµå
+    #region public ë©”ì†Œë“œ
     public void NextStage()
     {
         _index++;
@@ -67,23 +67,23 @@ public class CStageSelecter : MonoBehaviour
 
     public void BattleStart()
     {
-        // ¼±ÅÃÇÑ ½ºÅ×ÀÌÁö SO Àü´Ş
+        // ì„ íƒí•œ ìŠ¤í…Œì´ì§€ SO ì „ë‹¬
         CSaveLoad.Instance?.SetStageSO(_stages[_index]);
 
-        // ¾À ÀüÈ¯
+        // ì”¬ ì „í™˜
         if (SceneTransitionManager.Instance != null)
         {
             SceneTransitionManager.Instance.LoadBattleScene();
         }
         else
         {
-            Debug.LogWarning("¾À ÀüÈ¯ ¸Å´ÏÀú ¾øÀ½. ¾À ÀüÈ¯ ½ÇÆĞ");
+            Debug.LogWarning("ì”¬ ì „í™˜ ë§¤ë‹ˆì € ì—†ìŒ. ì”¬ ì „í™˜ ì‹¤íŒ¨");
         }
     }
     #endregion
 
-    #region private ¸Ş¼Òµå
-    // ÇöÀç ÀÎµ¦½ºÀÇ ½ºÅ×ÀÌÁö Á¤º¸ Ç¥½Ã ¹× ½ºÅ×ÀÌÁö ÀÌµ¿ ¹öÆ° ºñ/È°¼ºÈ­
+    #region private ë©”ì†Œë“œ
+    // í˜„ì¬ ì¸ë±ìŠ¤ì˜ ìŠ¤í…Œì´ì§€ ì •ë³´ í‘œì‹œ ë° ìŠ¤í…Œì´ì§€ ì´ë™ ë²„íŠ¼ ë¹„/í™œì„±í™”
     private void ShowStageRefresh()
     {
         _showStageName.SetText(_stages[_index].Name);

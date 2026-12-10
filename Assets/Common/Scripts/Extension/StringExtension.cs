@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 /// <summary>
 /// 문자열 확장 메소드 모음

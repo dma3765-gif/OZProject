@@ -3,21 +3,21 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "DataSO/Object/Item", fileName = "DataObject_Item_")]
 public class CDataSO_Object_Item : CDataSO_Object
 {
-    #region ÀÎ½ºÆåÅÍ
-    [Header("ÇØ´ç ¿ÀºêÁ§Æ® ÇÁ¸®ÆÕ")]
+    #region ì¸ìŠ¤í™í„°
+    [Header("í•´ë‹¹ ì˜¤ë¸Œì íŠ¸ í”„ë¦¬íŒ¹")]
     [SerializeField] private GameObject _prefab;
 
-    [Header("·¹º§ ´ç ¹èÀ²")]
+    [Header("ë ˆë²¨ ë‹¹ ë°°ìœ¨")]
     [SerializeField, Min(0f)] private float _multiply;
 
-    [Header("°öÇÒ ½ºÅÈ")]
+    [Header("ê³±í•  ìŠ¤íƒ¯")]
     [SerializeField] private SStatData _statData;
 
-    [Header("¸®¼Ò½º")]
+    [Header("ë¦¬ì†ŒìŠ¤")]
     [SerializeField] private Sprite[] _sprites;
     #endregion
 
-    #region ÇÁ·ÎÆÛÆ¼
+    #region í”„ë¡œí¼í‹°
     public GameObject Prefab => _prefab;
     public SStatData StatData => _statData;
     public Sprite[] Sprites => _sprites;

@@ -2,18 +2,18 @@ using System;
 using UnityEngine;
 
 /// <summary>
-/// Å°·Î Á¶È¸ÇÒ ¼ö ÀÖ´Â ¿Àµğ¿À Ç×¸ñÀ» ¸ğ¾ÆµÎ´Â SO µ¥ÀÌÅÍ ¸ğµ¨
+/// í‚¤ë¡œ ì¡°íšŒí•  ìˆ˜ ìˆëŠ” ì˜¤ë””ì˜¤ í•­ëª©ì„ ëª¨ì•„ë‘ëŠ” SO ë°ì´í„° ëª¨ë¸
 /// </summary>
 public class AudioData : ScriptableObject
 {
-    #region ÀÎ½ºÆåÅÍ
+    #region ì¸ìŠ¤í™í„°
 
-    [Header("¿Àµğ¿À ¸ñ·Ï")]
+    [Header("ì˜¤ë””ì˜¤ ëª©ë¡")]
     [SerializeField] private AudioDataItem[] _items = Array.Empty<AudioDataItem>();
 
     #endregion
 
-    #region Ä¿½ºÅÒ ¸Ş¼Òµå (Public)
+    #region ì»¤ìŠ¤í…€ ë©”ì†Œë“œ (Public)
 
     public bool TryGetEntry(string id, out AudioDataItem audItem)
     {
@@ -34,12 +34,12 @@ public class AudioData : ScriptableObject
 }
 
 /// <summary>
-/// ¿Àµğ¿À SO µ¥ÀÌÅÍ ¸ğµ¨ÀÇ ¹è¿­ Ç×¸ñ ¸ğµ¨
+/// ì˜¤ë””ì˜¤ SO ë°ì´í„° ëª¨ë¸ì˜ ë°°ì—´ í•­ëª© ëª¨ë¸
 /// </summary>
 [Serializable]
 public class AudioDataItem
 {
-    #region ¼Ó¼º
+    #region ì†ì„±
 
     public string Id => _id;
     public EAudioType Type => _type;
@@ -47,7 +47,7 @@ public class AudioDataItem
 
     #endregion
 
-    #region ÀÎ½ºÆåÅÍ
+    #region ì¸ìŠ¤í™í„°
 
     [SerializeField] private string _id;
     [SerializeField] private EAudioType _type;
