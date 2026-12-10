@@ -2,37 +2,37 @@ using System;
 using UnityEngine;
 
 /// <summary>
-/// ÆÄÆ¼ ¿µ¿õ Áß ÇÏ³ª¸¦ ·£´ıÀ¸·Î »Ì¾Æ ´ë±â¼®¿¡ ¼ÒÈ¯ÇÑ´Ù.
+/// íŒŒí‹° ì˜ì›… ì¤‘ í•˜ë‚˜ë¥¼ ëœë¤ìœ¼ë¡œ ë½‘ì•„ ëŒ€ê¸°ì„ì— ì†Œí™˜í•œë‹¤.
 /// </summary>
 public class CHeroSummoner : MonoBehaviour
 {
-    // ¼ÒÈ¯ Å° (Å×½ºÆ® µµ¿ò¸» Ç¥½Ã¿ë)
+    // ì†Œí™˜ í‚¤ (í…ŒìŠ¤íŠ¸ ë„ì›€ë§ í‘œì‹œìš©)
     public KeyCode SummonKey => _summonKey;
 
-    // 1È¸ ¼ÒÈ¯ ºñ¿ë (ÀºÈ­) ¡æ UI Ç¥½Ã¿ë
+    // 1íšŒ ì†Œí™˜ ë¹„ìš© (ì€í™”) â†’ UI í‘œì‹œìš©
     public int SummonCost => _summonCost;
 
-    // ¼ÒÈ¯ ½ÇÆĞ (»çÀ¯ ¸Ş½ÃÁö) ¡æ UI ¾È³»¿ë
+    // ì†Œí™˜ ì‹¤íŒ¨ (ì‚¬ìœ  ë©”ì‹œì§€) â†’ UI ì•ˆë‚´ìš©
     public event Action<string> OnSummonFailed;
 
-    [Header("ÂüÁ¶")]
+    [Header("ì°¸ì¡°")]
     [SerializeField] private CPartyData _party;
     [SerializeField] private CHeroBoard _board;
 
-    [Header("ºñ¿ë")]
-    // ¼ÒÈ¯ 1È¸¿¡ ¾²´Â ÀºÈ­ (0 ÀÌÇÏ¸é ¹«·á)
+    [Header("ë¹„ìš©")]
+    // ì†Œí™˜ 1íšŒì— ì“°ëŠ” ì€í™” (0 ì´í•˜ë©´ ë¬´ë£Œ)
     [SerializeField] private int _summonCost = 1;
 
-    [Header("Å×½ºÆ®")]
-    // ÀüÅõ ¾À¸¸ ´Üµ¶ ½ÇÇàÇØ¼­ ÆÄÆ¼°¡ ºñ¾î ÀÖÀ» ¶§ ´ë½Å ¾µ ¸ñ·Ï
+    [Header("í…ŒìŠ¤íŠ¸")]
+    // ì „íˆ¬ ì”¬ë§Œ ë‹¨ë… ì‹¤í–‰í•´ì„œ íŒŒí‹°ê°€ ë¹„ì–´ ìˆì„ ë•Œ ëŒ€ì‹  ì“¸ ëª©ë¡
     [SerializeField] private CDataSO_Object_Player[] _fallbackPool;
     [SerializeField] private KeyCode _summonKey = KeyCode.Space;
 
-    [Header("µğ¹ö±×")]
+    [Header("ë””ë²„ê·¸")]
     [SerializeField] private bool _logSummon = true;
 
     /// <summary>
-    /// º¸µå ÂüÁ¶°¡ ¾øÀ¸¸é ¾À¿¡¼­ Ã£´Â´Ù.
+    /// ë³´ë“œ ì°¸ì¡°ê°€ ì—†ìœ¼ë©´ ì”¬ì—ì„œ ì°¾ëŠ”ë‹¤.
     /// </summary>
     private void Start()
     {
@@ -43,7 +43,7 @@ public class CHeroSummoner : MonoBehaviour
     }
 
     /// <summary>
-    /// Å×½ºÆ® Å° ÀÔ·ÂÀ¸·Î ¼ÒÈ¯ÇÑ´Ù.
+    /// í…ŒìŠ¤íŠ¸ í‚¤ ì…ë ¥ìœ¼ë¡œ ì†Œí™˜í•œë‹¤.
     /// </summary>
     private void Update()
     {
@@ -54,7 +54,7 @@ public class CHeroSummoner : MonoBehaviour
     }
 
     /// <summary>
-    /// ¹öÆ° OnClick ¿¬°á¿ë (UnityEvent ´Â void ¸Ş¼­µå¸¸ ¿¬°á °¡´É)
+    /// ë²„íŠ¼ OnClick ì—°ê²°ìš© (UnityEvent ëŠ” void ë©”ì„œë“œë§Œ ì—°ê²° ê°€ëŠ¥)
     /// </summary>
     public void Summon()
     {
@@ -62,13 +62,13 @@ public class CHeroSummoner : MonoBehaviour
     }
 
     /// <summary>
-    /// ÀºÈ­°¡ ÃæºĞÇÏ¸é ÆÄÆ¼¿¡¼­ ·£´ıÀ¸·Î 1¸í »Ì¾Æ ´ë±â¼®¿¡ ³õ°í ºñ¿ëÀ» Â÷°¨ÇÑ´Ù.
+    /// ì€í™”ê°€ ì¶©ë¶„í•˜ë©´ íŒŒí‹°ì—ì„œ ëœë¤ìœ¼ë¡œ 1ëª… ë½‘ì•„ ëŒ€ê¸°ì„ì— ë†“ê³  ë¹„ìš©ì„ ì°¨ê°í•œë‹¤.
     /// </summary>
     public bool TrySummon()
     {
         if (_board == null)
         {
-            Debug.LogWarning("[CHeroSummoner] CHeroBoard ¸¦ Ã£Áö ¸øÇß½À´Ï´Ù.", this);
+            Debug.LogWarning("[CHeroSummoner] CHeroBoard ë¥¼ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.", this);
             return false;
         }
 
@@ -76,7 +76,7 @@ public class CHeroSummoner : MonoBehaviour
 
         if (data == null)
         {
-            OnSummonFailed?.Invoke("ÆÄÆ¼°¡ ºñ¾î ÀÖ½À´Ï´Ù.");
+            OnSummonFailed?.Invoke("íŒŒí‹°ê°€ ë¹„ì–´ ìˆìŠµë‹ˆë‹¤.");
             return false;
         }
 
@@ -85,10 +85,10 @@ public class CHeroSummoner : MonoBehaviour
             return false;
         }
 
-        // ¹èÄ¡¿¡ ¼º°øÇßÀ» ¶§¸¸ Â÷°¨ ¡æ ´ë±â¼®ÀÌ °¡µæ Â÷¼­ ½ÇÆĞÇÏ¸é ÀºÈ­°¡ ÁÙÁö ¾Ê´Â´Ù
+        // ë°°ì¹˜ì— ì„±ê³µí–ˆì„ ë•Œë§Œ ì°¨ê° â†’ ëŒ€ê¸°ì„ì´ ê°€ë“ ì°¨ì„œ ì‹¤íŒ¨í•˜ë©´ ì€í™”ê°€ ì¤„ì§€ ì•ŠëŠ”ë‹¤
         if (!_board.TryPlaceToBench(data))
         {
-            OnSummonFailed?.Invoke("´ë±â¼®ÀÌ °¡µæ Ã¡½À´Ï´Ù.");
+            OnSummonFailed?.Invoke("ëŒ€ê¸°ì„ì´ ê°€ë“ ì°¼ìŠµë‹ˆë‹¤.");
             return false;
         }
 
@@ -99,14 +99,14 @@ public class CHeroSummoner : MonoBehaviour
 
         if (_logSummon)
         {
-            Debug.Log($"[CHeroSummoner] ¼ÒÈ¯: {data.Id} (ÀºÈ­ -{Mathf.Max(0, _summonCost)})");
+            Debug.Log($"[CHeroSummoner] ì†Œí™˜: {data.Id} (ì€í™” -{Mathf.Max(0, _summonCost)})");
         }
 
         return true;
     }
 
     /// <summary>
-    /// ¼ÒÈ¯ ºñ¿ë¸¸Å­ ÀºÈ­°¡ ÀÖ´ÂÁö È®ÀÎÇÏ°í, ºÎÁ·ÇÏ¸é ½ÇÆĞ »çÀ¯¸¦ ¾Ë¸°´Ù.
+    /// ì†Œí™˜ ë¹„ìš©ë§Œí¼ ì€í™”ê°€ ìˆëŠ”ì§€ í™•ì¸í•˜ê³ , ë¶€ì¡±í•˜ë©´ ì‹¤íŒ¨ ì‚¬ìœ ë¥¼ ì•Œë¦°ë‹¤.
     /// </summary>
     private bool HasEnoughSilver()
     {
@@ -117,14 +117,14 @@ public class CHeroSummoner : MonoBehaviour
 
         if (!CurrencyManager.HasInstance)
         {
-            Debug.LogWarning("[CHeroSummoner] CurrencyManager °¡ ¾À¿¡ ¾ø½À´Ï´Ù.", this);
-            OnSummonFailed?.Invoke("ÀçÈ­ ¸Å´ÏÀú°¡ ¾ø½À´Ï´Ù.");
+            Debug.LogWarning("[CHeroSummoner] CurrencyManager ê°€ ì”¬ì— ì—†ìŠµë‹ˆë‹¤.", this);
+            OnSummonFailed?.Invoke("ì¬í™” ë§¤ë‹ˆì €ê°€ ì—†ìŠµë‹ˆë‹¤.");
             return false;
         }
 
         if (CurrencyManager.Instance.Silver < _summonCost)
         {
-            OnSummonFailed?.Invoke($"ÀºÈ­°¡ ºÎÁ·ÇÕ´Ï´Ù. (ÇÊ¿ä {_summonCost} / º¸À¯ {CurrencyManager.Instance.Silver})");
+            OnSummonFailed?.Invoke($"ì€í™”ê°€ ë¶€ì¡±í•©ë‹ˆë‹¤. (í•„ìš” {_summonCost} / ë³´ìœ  {CurrencyManager.Instance.Silver})");
             return false;
         }
 
@@ -132,7 +132,7 @@ public class CHeroSummoner : MonoBehaviour
     }
 
     /// <summary>
-    /// ÆÄÆ¼¿¡¼­ »Ì°í, ÆÄÆ¼°¡ ºñ¾úÀ¸¸é Å×½ºÆ® ¸ñ·Ï¿¡¼­ »Ì´Â´Ù.
+    /// íŒŒí‹°ì—ì„œ ë½‘ê³ , íŒŒí‹°ê°€ ë¹„ì—ˆìœ¼ë©´ í…ŒìŠ¤íŠ¸ ëª©ë¡ì—ì„œ ë½‘ëŠ”ë‹¤.
     /// </summary>
     private CDataSO_Object_Player PickHero()
     {

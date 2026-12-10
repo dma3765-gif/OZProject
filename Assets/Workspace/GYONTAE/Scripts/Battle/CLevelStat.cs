@@ -1,13 +1,13 @@
 using UnityEngine;
 
 /// <summary>
-/// ÆÀ °ø¿ë SStatData ¿¡ ·¹º§ ¹èÀ²À» Àû¿ëÇÏ´Â ÇïÆÛ.
-/// ·¹º§ 1 Àº ±âº» ½ºÅÈ ±×´ë·Î, ·¹º§ÀÌ 1 ¿À¸¦ ¶§¸¶´Ù multiply ¹è.
+/// íŒ€ ê³µìš© SStatData ì— ë ˆë²¨ ë°°ìœ¨ì„ ì ìš©í•˜ëŠ” í—¬í¼.
+/// ë ˆë²¨ 1 ì€ ê¸°ë³¸ ìŠ¤íƒ¯ ê·¸ëŒ€ë¡œ, ë ˆë²¨ì´ 1 ì˜¤ë¥¼ ë•Œë§ˆë‹¤ multiply ë°°.
 /// </summary>
 public static class CLevelStat
 {
     /// <summary>
-    /// ±âº» ½ºÅÈ ¡¿ multiply^(level - 1) À» µ¹·ÁÁØ´Ù. (Mp / ÀÌµ¿¼Óµµ / »ç°Å¸®´Â ±×´ë·Î)
+    /// ê¸°ë³¸ ìŠ¤íƒ¯ Ã— multiply^(level - 1) ì„ ëŒë ¤ì¤€ë‹¤. (Mp / ì´ë™ì†ë„ / ì‚¬ê±°ë¦¬ëŠ” ê·¸ëŒ€ë¡œ)
     /// </summary>
     public static SStatData Apply(SStatData baseStat, float multiply, int level)
     {
@@ -32,7 +32,7 @@ public static class CLevelStat
     }
 
     /// <summary>
-    /// µÎ ½ºÅÈÀ» ´õÇÑ´Ù. (Hp / °ø°İ / ¸¶¹ı / ¹æ¾î / ¸¶¹ı ¹æ¾î / °ø°İ ¼Óµµ¸¸)
+    /// ë‘ ìŠ¤íƒ¯ì„ ë”í•œë‹¤. (Hp / ê³µê²© / ë§ˆë²• / ë°©ì–´ / ë§ˆë²• ë°©ì–´ / ê³µê²© ì†ë„ë§Œ)
     /// </summary>
     public static SStatData Add(SStatData a, SStatData b)
     {
@@ -48,7 +48,7 @@ public static class CLevelStat
     }
 
     /// <summary>
-    /// ºñÀ² º¸³Ê½º¸¦ °öÇÑ´Ù. stat ¡¿ (1 + ratio) ¡æ ratio 0.3 ÀÌ¸é 30% Áõ°¡
+    /// ë¹„ìœ¨ ë³´ë„ˆìŠ¤ë¥¼ ê³±í•œë‹¤. stat Ã— (1 + ratio) â†’ ratio 0.3 ì´ë©´ 30% ì¦ê°€
     /// </summary>
     public static SStatData ApplyRatio(SStatData stat, SStatData ratio)
     {
@@ -64,7 +64,7 @@ public static class CLevelStat
     }
 
     /// <summary>
-    /// °ø°İ ¼Óµµ(ÃÊ´ç °ø°İ È½¼ö)¸¦ °ø°İ °£°İ(ÃÊ)À¸·Î ¹Ù²Û´Ù. 0 ÀÌÇÏ¸é 1ÃÊ.
+    /// ê³µê²© ì†ë„(ì´ˆë‹¹ ê³µê²© íšŸìˆ˜)ë¥¼ ê³µê²© ê°„ê²©(ì´ˆ)ìœ¼ë¡œ ë°”ê¾¼ë‹¤. 0 ì´í•˜ë©´ 1ì´ˆ.
     /// </summary>
     public static float ToAttackInterval(float attackSpeed)
     {

@@ -1,32 +1,32 @@
 using UnityEngine;
 
 /// <summary>
-/// ¿µ¿õ ¸Ó¸® À§ º° Ç¥½Ã. 2¼º ´ÜÀ§·Î º° »öÀÌ ¹Ù²ï´Ù. (1~2: µ¿, 3~4: Àº, 5~6: ±İ)
+/// ì˜ì›… ë¨¸ë¦¬ ìœ„ ë³„ í‘œì‹œ. 2ì„± ë‹¨ìœ„ë¡œ ë³„ ìƒ‰ì´ ë°”ë€ë‹¤. (1~2: ë™, 3~4: ì€, 5~6: ê¸ˆ)
 /// </summary>
 public class CHeroStarView : MonoBehaviour
 {
-    // º° »ö ÇÏ³ª¿¡ µé¾î°¡´Â º° °³¼ö ¡æ ÀÌ °³¼ö¸¦ ³ÑÀ¸¸é ´ÙÀ½ »öÀ¸·Î ¹Ù²ï´Ù
+    // ë³„ ìƒ‰ í•˜ë‚˜ì— ë“¤ì–´ê°€ëŠ” ë³„ ê°œìˆ˜ â†’ ì´ ê°œìˆ˜ë¥¼ ë„˜ìœ¼ë©´ ë‹¤ìŒ ìƒ‰ìœ¼ë¡œ ë°”ë€ë‹¤
     private const int StarsPerTier = 2;
 
-    // º° Á¤·Ä ¼ø¼­ = ¿µ¿õ Á¤·Ä ¼ø¼­ + ÀÌ °ª ¡æ Ç×»ó ¿µ¿õ À§¿¡ º¸ÀÎ´Ù
+    // ë³„ ì •ë ¬ ìˆœì„œ = ì˜ì›… ì •ë ¬ ìˆœì„œ + ì´ ê°’ â†’ í•­ìƒ ì˜ì›… ìœ„ì— ë³´ì¸ë‹¤
     private const int SortingOffset = 1;
 
-    [Header("ÂüÁ¶")]
+    [Header("ì°¸ì¡°")]
     [SerializeField] private SpriteRenderer _heroRenderer;
 
-    [Header("º° ½ºÇÁ¶óÀÌÆ® (»ö ¼ø¼­: µ¿ ¡æ Àº ¡æ ±İ)")]
+    [Header("ë³„ ìŠ¤í”„ë¼ì´íŠ¸ (ìƒ‰ ìˆœì„œ: ë™ â†’ ì€ â†’ ê¸ˆ)")]
     [SerializeField] private Sprite[] _tierSprites;
 
-    [Header("¹èÄ¡")]
-    [SerializeField] private float _starSize = 0.45f;     // º° ÇÑ °³ ³ôÀÌ (¿µ¿õ ·ÎÄÃ ´ÜÀ§)
-    [SerializeField] private float _starSpacing = 0.05f;  // º° »çÀÌ °£°İ
-    [SerializeField] private float _topMargin = 0.1f;     // ¿µ¿õ ½ºÇÁ¶óÀÌÆ® À§ÂÊ ¿©¹é
+    [Header("ë°°ì¹˜")]
+    [SerializeField] private float _starSize = 0.45f;     // ë³„ í•œ ê°œ ë†’ì´ (ì˜ì›… ë¡œì»¬ ë‹¨ìœ„)
+    [SerializeField] private float _starSpacing = 0.05f;  // ë³„ ì‚¬ì´ ê°„ê²©
+    [SerializeField] private float _topMargin = 0.1f;     // ì˜ì›… ìŠ¤í”„ë¼ì´íŠ¸ ìœ„ìª½ ì—¬ë°±
 
     private SpriteRenderer[] _stars;
     private CHero _hero;
 
     /// <summary>
-    /// ¿µ¿õ ·»´õ·¯¸¦ Ã£°í º° ·»´õ·¯¸¦ ¹Ì¸® ¸¸µé¾î µÓ´Ï´Ù.
+    /// ì˜ì›… ë Œë”ëŸ¬ë¥¼ ì°¾ê³  ë³„ ë Œë”ëŸ¬ë¥¼ ë¯¸ë¦¬ ë§Œë“¤ì–´ ë‘¡ë‹ˆë‹¤.
     /// </summary>
     private void Awake()
     {
@@ -41,7 +41,7 @@ public class CHeroStarView : MonoBehaviour
     }
 
     /// <summary>
-    /// µå·¡±× / ÁÙ ÀÌµ¿À¸·Î ¿µ¿õ Á¤·Ä ¼ø¼­°¡ ¹Ù²î¾îµµ º°ÀÌ Ç×»ó À§¿¡ º¸ÀÌ°Ô ¸ÂÃä´Ï´Ù.
+    /// ë“œë˜ê·¸ / ì¤„ ì´ë™ìœ¼ë¡œ ì˜ì›… ì •ë ¬ ìˆœì„œê°€ ë°”ë€Œì–´ë„ ë³„ì´ í•­ìƒ ìœ„ì— ë³´ì´ê²Œ ë§ì¶¥ë‹ˆë‹¤.
     /// </summary>
     private void LateUpdate()
     {
@@ -58,7 +58,7 @@ public class CHeroStarView : MonoBehaviour
     }
 
     /// <summary>
-    /// ·¹º§¿¡ ¸Â°Ô º° °³¼ö¿Í »öÀ» ¹Ù²Û´Ù.
+    /// ë ˆë²¨ì— ë§ê²Œ ë³„ ê°œìˆ˜ì™€ ìƒ‰ì„ ë°”ê¾¼ë‹¤.
     /// </summary>
     public void SetLevel(int level)
     {
@@ -69,9 +69,9 @@ public class CHeroStarView : MonoBehaviour
             return;
         }
 
-        // 1~2 ¡æ µ¿, 3~4 ¡æ Àº, 5~6 ¡æ ±İ
+        // 1~2 â†’ ë™, 3~4 â†’ ì€, 5~6 â†’ ê¸ˆ
         int tier = (level - 1) / StarsPerTier;
-        // »ö ¾È¿¡¼­ º° °³¼ö 1~2
+        // ìƒ‰ ì•ˆì—ì„œ ë³„ ê°œìˆ˜ 1~2
         int count = (level - 1) % StarsPerTier + 1;
         Sprite sprite = GetTierSprite(tier);
 
@@ -92,7 +92,7 @@ public class CHeroStarView : MonoBehaviour
     }
 
     /// <summary>
-    /// º° ·»´õ·¯(»ö ÇÏ³ª´ç ÃÖ´ë °³¼ö¸¸Å­)¸¦ ÀÚ½ÄÀ¸·Î ¸¸µç´Ù. (Ç® Àç»ç¿ë ½Ã ´Ù½Ã ¸¸µéÁö ¾ÊÀ½)
+    /// ë³„ ë Œë”ëŸ¬(ìƒ‰ í•˜ë‚˜ë‹¹ ìµœëŒ€ ê°œìˆ˜ë§Œí¼)ë¥¼ ìì‹ìœ¼ë¡œ ë§Œë“ ë‹¤. (í’€ ì¬ì‚¬ìš© ì‹œ ë‹¤ì‹œ ë§Œë“¤ì§€ ì•ŠìŒ)
     /// </summary>
     private void CreateStars()
     {
@@ -113,7 +113,7 @@ public class CHeroStarView : MonoBehaviour
     }
 
     /// <summary>
-    /// »ö ´Ü°è¿¡ ¸Â´Â ½ºÇÁ¶óÀÌÆ®. ´Ü°è°¡ ¸ñ·Ïº¸´Ù Å©¸é ¸¶Áö¸· »öÀ» ¾´´Ù.
+    /// ìƒ‰ ë‹¨ê³„ì— ë§ëŠ” ìŠ¤í”„ë¼ì´íŠ¸. ë‹¨ê³„ê°€ ëª©ë¡ë³´ë‹¤ í¬ë©´ ë§ˆì§€ë§‰ ìƒ‰ì„ ì“´ë‹¤.
     /// </summary>
     private Sprite GetTierSprite(int tier)
     {
@@ -126,7 +126,7 @@ public class CHeroStarView : MonoBehaviour
     }
 
     /// <summary>
-    /// º¸ÀÌ´Â º°µéÀ» ¿µ¿õ ¸Ó¸® À§ °¡¿îµ¥¿¡ ³ª¶õÈ÷ ³õ´Â´Ù.
+    /// ë³´ì´ëŠ” ë³„ë“¤ì„ ì˜ì›… ë¨¸ë¦¬ ìœ„ ê°€ìš´ë°ì— ë‚˜ë€íˆ ë†“ëŠ”ë‹¤.
     /// </summary>
     private void Layout(int count, Sprite sprite)
     {
@@ -135,11 +135,11 @@ public class CHeroStarView : MonoBehaviour
             return;
         }
 
-        // ½ºÇÁ¶óÀÌÆ® ¿øº» Å©±â¿Í »ó°ü¾øÀÌ _starSize ³ôÀÌ·Î ¸ÂÃá´Ù
+        // ìŠ¤í”„ë¼ì´íŠ¸ ì›ë³¸ í¬ê¸°ì™€ ìƒê´€ì—†ì´ _starSize ë†’ì´ë¡œ ë§ì¶˜ë‹¤
         float scale = _starSize / sprite.bounds.size.y;
         float width = sprite.bounds.size.x * scale;
 
-        // ¿µ¿õ ±âº» ±×¸² À­º¯ ¡æ ¿µ¿õ Á¾·ù / ¾Ö´Ï¸ŞÀÌ¼Ç°ú »ó°ü¾øÀÌ °°Àº ³ôÀÌ (CHero °¡ ¾øÀ¸¸é ±×¸² ±âÁØ)
+        // ì˜ì›… ê¸°ë³¸ ê·¸ë¦¼ ìœ—ë³€ â†’ ì˜ì›… ì¢…ë¥˜ / ì• ë‹ˆë©”ì´ì…˜ê³¼ ìƒê´€ì—†ì´ ê°™ì€ ë†’ì´ (CHero ê°€ ì—†ìœ¼ë©´ ê·¸ë¦¼ ê¸°ì¤€)
         float top = _hero != null ? _hero.VisualTop : CSpriteUtil.GetTopLocalY(transform, _heroRenderer, 0.5f);
         float y = top + _topMargin + _starSize * 0.5f;
 

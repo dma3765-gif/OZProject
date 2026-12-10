@@ -1,15 +1,15 @@
 using UnityEngine;
 
 /// <summary>
-/// ¿µ¿õ ÀüÅõ ´ã´ç. ´É·ÂÄ¡´Â Player SO + ·¹º§ + ÀåÂø ¾ÆÀÌÅÛÀ¸·Î °è»êÇÏ°í, ÀÌµ¿ / °ø°İÀº CBattleUnitBase °¡ Ã³¸®ÇÑ´Ù.
+/// ì˜ì›… ì „íˆ¬ ë‹´ë‹¹. ëŠ¥ë ¥ì¹˜ëŠ” Player SO + ë ˆë²¨ + ì¥ì°© ì•„ì´í…œìœ¼ë¡œ ê³„ì‚°í•˜ê³ , ì´ë™ / ê³µê²©ì€ CBattleUnitBase ê°€ ì²˜ë¦¬í•œë‹¤.
 /// </summary>
 [RequireComponent(typeof(CHero))]
 public class CHeroCombat : CBattleUnitBase
 {
-    // ¿¬°áµÈ ¿µ¿õ º»Ã¼
+    // ì—°ê²°ëœ ì˜ì›… ë³¸ì²´
     public CHero Hero => _hero;
 
-    // ·¹º§ + ¾ÆÀÌÅÛÀÌ Àû¿ëµÈ ÇöÀç ½ºÅÈ
+    // ë ˆë²¨ + ì•„ì´í…œì´ ì ìš©ëœ í˜„ì¬ ìŠ¤íƒ¯
     public override SStatData Stat => _stat;
 
     private CHero _hero;
@@ -17,7 +17,7 @@ public class CHeroCombat : CBattleUnitBase
     private SStatData _stat;
 
     /// <summary>
-    /// ¿µ¿õ º»Ã¼¸¦ Ä³½ÌÇÕ´Ï´Ù.
+    /// ì˜ì›… ë³¸ì²´ë¥¼ ìºì‹±í•©ë‹ˆë‹¤.
     /// </summary>
     private void Awake()
     {
@@ -26,7 +26,7 @@ public class CHeroCombat : CBattleUnitBase
     }
 
     /// <summary>
-    /// ÀüÅõ ½ÃÀÛ ½Ã ·¹º§ + ¾ÆÀÌÅÛ ½ºÅÈÀ» °è»êÇÏ°í, ¹èÄ¡µÈ Ä­¿¡¼­ ÀüÅõ ±×¸®µå¿¡ ¿Ã¸°´Ù.
+    /// ì „íˆ¬ ì‹œì‘ ì‹œ ë ˆë²¨ + ì•„ì´í…œ ìŠ¤íƒ¯ì„ ê³„ì‚°í•˜ê³ , ë°°ì¹˜ëœ ì¹¸ì—ì„œ ì „íˆ¬ ê·¸ë¦¬ë“œì— ì˜¬ë¦°ë‹¤.
     /// </summary>
     public void ResetCombat(CBattleField field, Vector2Int cell)
     {
@@ -35,7 +35,7 @@ public class CHeroCombat : CBattleUnitBase
     }
 
     /// <summary>
-    /// ÀüÅõ°¡ ³¡³ª¸é ÀüÅõ ±×¸®µå¿¡¼­ ³»¸®°í ¿ø·¡ ¹èÄ¡ Ä­À¸·Î µ¹¾Æ°£´Ù.
+    /// ì „íˆ¬ê°€ ëë‚˜ë©´ ì „íˆ¬ ê·¸ë¦¬ë“œì—ì„œ ë‚´ë¦¬ê³  ì›ë˜ ë°°ì¹˜ ì¹¸ìœ¼ë¡œ ëŒì•„ê°„ë‹¤.
     /// </summary>
     public void ReturnToPlacement()
     {
@@ -52,7 +52,7 @@ public class CHeroCombat : CBattleUnitBase
     }
 
     /// <summary>
-    /// ¿µ¿õ ±âº» ½ºÅÈ¿¡ ·¹º§ ¹èÀ²À» Àû¿ëÇÑ µÚ, ÀåÂø ¾ÆÀÌÅÛÀÇ ºñÀ² º¸³Ê½º¸¦ °öÇÑ´Ù.
+    /// ì˜ì›… ê¸°ë³¸ ìŠ¤íƒ¯ì— ë ˆë²¨ ë°°ìœ¨ì„ ì ìš©í•œ ë’¤, ì¥ì°© ì•„ì´í…œì˜ ë¹„ìœ¨ ë³´ë„ˆìŠ¤ë¥¼ ê³±í•œë‹¤.
     /// </summary>
     private SStatData CalculateStat()
     {
@@ -69,7 +69,7 @@ public class CHeroCombat : CBattleUnitBase
     }
 
     /// <summary>
-    /// ÀåÂø ¾ÆÀÌÅÛ ½ºÅÈ(·¹º§ ¹èÀ² Àû¿ë)À» ¸ğµÎ ´õÇÑ ºñÀ² º¸³Ê½º. (¾ÆÀÌÅÛ SO ÀÇ "°öÇÒ ½ºÅÈ" ¡æ 0.3 = 30%)
+    /// ì¥ì°© ì•„ì´í…œ ìŠ¤íƒ¯(ë ˆë²¨ ë°°ìœ¨ ì ìš©)ì„ ëª¨ë‘ ë”í•œ ë¹„ìœ¨ ë³´ë„ˆìŠ¤. (ì•„ì´í…œ SO ì˜ "ê³±í•  ìŠ¤íƒ¯" â†’ 0.3 = 30%)
     /// </summary>
     private SStatData CalculateItemRatio()
     {

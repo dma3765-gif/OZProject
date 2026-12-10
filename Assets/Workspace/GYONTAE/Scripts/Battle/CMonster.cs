@@ -1,20 +1,20 @@
 using UnityEngine;
 
 /// <summary>
-/// ¸ó½ºÅÍ º»Ã¼. ´É·ÂÄ¡´Â Enemy SO + ·¹º§·Î °è»êÇÏ°í, ÀÌµ¿ / °ø°İÀº CBattleUnitBase °¡ Ã³¸®ÇÑ´Ù.
+/// ëª¬ìŠ¤í„° ë³¸ì²´. ëŠ¥ë ¥ì¹˜ëŠ” Enemy SO + ë ˆë²¨ë¡œ ê³„ì‚°í•˜ê³ , ì´ë™ / ê³µê²©ì€ CBattleUnitBase ê°€ ì²˜ë¦¬í•œë‹¤.
 /// </summary>
 public class CMonster : CBattleUnitBase
 {
-    // ¸ó½ºÅÍ µ¥ÀÌÅÍ (ÆÀ °ø¿ë Enemy SO)
+    // ëª¬ìŠ¤í„° ë°ì´í„° (íŒ€ ê³µìš© Enemy SO)
     public CDataSO_Object_Enemy Data => _data;
 
-    // ·¹º§
+    // ë ˆë²¨
     public int Level => _level;
 
-    // ·¹º§ÀÌ Àû¿ëµÈ ÇöÀç ½ºÅÈ
+    // ë ˆë²¨ì´ ì ìš©ëœ í˜„ì¬ ìŠ¤íƒ¯
     public override SStatData Stat => _stat;
 
-    [Header("ÂüÁ¶")]
+    [Header("ì°¸ì¡°")]
     [SerializeField] private SpriteRenderer _renderer;
 
     private CDataSO_Object_Enemy _data;
@@ -23,7 +23,7 @@ public class CMonster : CBattleUnitBase
     private Sprite _defaultSprite;
 
     /// <summary>
-    /// ½ºÇÁ¶óÀÌÆ® ·»´õ·¯°¡ ºñ¾î ÀÖÀ¸¸é ÀÚ½Ä¿¡¼­ Ã£°í, ±âº» ½ºÇÁ¶óÀÌÆ®¸¦ ±â¾ïÇÕ´Ï´Ù.
+    /// ìŠ¤í”„ë¼ì´íŠ¸ ë Œë”ëŸ¬ê°€ ë¹„ì–´ ìˆìœ¼ë©´ ìì‹ì—ì„œ ì°¾ê³ , ê¸°ë³¸ ìŠ¤í”„ë¼ì´íŠ¸ë¥¼ ê¸°ì–µí•©ë‹ˆë‹¤.
     /// </summary>
     private void Awake()
     {
@@ -39,7 +39,7 @@ public class CMonster : CBattleUnitBase
     }
 
     /// <summary>
-    /// »ı¼º Á÷ÈÄ µ¥ÀÌÅÍ / ·¹º§ / ½ºÇÁ¶óÀÌÆ®¸¦ ³Ö°í ÀüÅõ ±×¸®µå¿¡ ¿Ã¸°´Ù. (Ç® Àç»ç¿ë ´ëºñ)
+    /// ìƒì„± ì§í›„ ë°ì´í„° / ë ˆë²¨ / ìŠ¤í”„ë¼ì´íŠ¸ë¥¼ ë„£ê³  ì „íˆ¬ ê·¸ë¦¬ë“œì— ì˜¬ë¦°ë‹¤. (í’€ ì¬ì‚¬ìš© ëŒ€ë¹„)
     /// </summary>
     public void Init(CDataSO_Object_Enemy data, int level, CBattleField field, Vector2Int cell)
     {

@@ -4,104 +4,104 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 
 /// <summary>
-/// ÇÊµå + ´ë±â¼® ±×¸®µå¸¦ ¹­¾î ¿µ¿õ µå·¡±× ÆÇÁ¤(Evaluate)°ú ½ÇÇà(Execute)À» Ã³¸®ÇÑ´Ù.
-/// ¾ÆÀÌÅÛÀº CItemBoard °¡ ¸Ã°í, º¸µå´Â Ä­ Ã£±â / ÇÏÀÌ¶óÀÌÆ® / µå·¡±× Àá±İ / ¿µ¿õ ÀÌº¥Æ®¸¸ °øÀ¯ÇÑ´Ù.
-/// ½Ì±ÛÅæÀÌ ¾Æ´Ï¹Ç·Î ÇÁ¸®ÆÕÀ¸·Î ¾î´À ¾À¿¡³ª ¹èÄ¡ÇÒ ¼ö ÀÖ´Ù.
+/// í•„ë“œ + ëŒ€ê¸°ì„ ê·¸ë¦¬ë“œë¥¼ ë¬¶ì–´ ì˜ì›… ë“œë˜ê·¸ íŒì •(Evaluate)ê³¼ ì‹¤í–‰(Execute)ì„ ì²˜ë¦¬í•œë‹¤.
+/// ì•„ì´í…œì€ CItemBoard ê°€ ë§¡ê³ , ë³´ë“œëŠ” ì¹¸ ì°¾ê¸° / í•˜ì´ë¼ì´íŠ¸ / ë“œë˜ê·¸ ì ê¸ˆ / ì˜ì›… ì´ë²¤íŠ¸ë§Œ ê³µìœ í•œë‹¤.
+/// ì‹±ê¸€í†¤ì´ ì•„ë‹ˆë¯€ë¡œ í”„ë¦¬íŒ¹ìœ¼ë¡œ ì–´ëŠ ì”¬ì—ë‚˜ ë°°ì¹˜í•  ìˆ˜ ìˆë‹¤.
 /// </summary>
 public class CHeroBoard : MonoBehaviour
 {
-    // ÀüÅõ Áß ¿©ºÎ (ÀüÅõ Áß¿£ ÇÊµå Àá±İ)
+    // ì „íˆ¬ ì¤‘ ì—¬ë¶€ (ì „íˆ¬ ì¤‘ì—” í•„ë“œ ì ê¸ˆ)
     public bool IsBattle => _isBattle;
 
-    // ÇöÀç ÇÊµå ¹èÄ¡ ¼ö
+    // í˜„ì¬ í•„ë“œ ë°°ì¹˜ ìˆ˜
     public int FieldCount => _fieldGrid != null ? _fieldGrid.HeroCount : 0;
 
-    // ÇÊµå ÃÖ´ë ¹èÄ¡ ¼ö
+    // í•„ë“œ ìµœëŒ€ ë°°ì¹˜ ìˆ˜
     public int MaxFieldCount => _maxFieldCount;
 
-    // µå·¡±× ÁßÀÎ ¿µ¿õ (¾øÀ¸¸é null)
+    // ë“œë˜ê·¸ ì¤‘ì¸ ì˜ì›… (ì—†ìœ¼ë©´ null)
     public CHero DraggingHero => _draggingHero;
 
-    // ´ë±â¼® ±×¸®µå (¾ÆÀÌÅÛ º¸µå µî ´Ù¸¥ ½Ã½ºÅÛÀÌ ºó Ä­À» Ã£À» ¶§ »ç¿ë)
+    // ëŒ€ê¸°ì„ ê·¸ë¦¬ë“œ (ì•„ì´í…œ ë³´ë“œ ë“± ë‹¤ë¥¸ ì‹œìŠ¤í…œì´ ë¹ˆ ì¹¸ì„ ì°¾ì„ ë•Œ ì‚¬ìš©)
     public CHeroGrid BenchGrid => _benchGrid;
 
-    // Ç® »ç¿ë ¿©ºÎ (°°Àº º¸µå¿¡ ºÙÀº ½Ã½ºÅÛÀÌ °°Àº ±ÔÄ¢À¸·Î »ı¼º / ¹İÈ¯ÇÏµµ·Ï)
+    // í’€ ì‚¬ìš© ì—¬ë¶€ (ê°™ì€ ë³´ë“œì— ë¶™ì€ ì‹œìŠ¤í…œì´ ê°™ì€ ê·œì¹™ìœ¼ë¡œ ìƒì„± / ë°˜í™˜í•˜ë„ë¡)
     public bool UsePool => _usePool;
 
-    // ¿µ¿õ / ¾ÆÀÌÅÛ Áß ¹«¾ğ°¡¸¦ µå·¡±× ÁßÀÎÁö
+    // ì˜ì›… / ì•„ì´í…œ ì¤‘ ë¬´ì–¸ê°€ë¥¼ ë“œë˜ê·¸ ì¤‘ì¸ì§€
     public bool IsDragLocked => _dragLockOwner != null;
 
-    // ¼ÒÈ¯À¸·Î ´ë±â¼®¿¡ ¿µ¿õÀÌ ¹èÄ¡µÊ
+    // ì†Œí™˜ìœ¼ë¡œ ëŒ€ê¸°ì„ì— ì˜ì›…ì´ ë°°ì¹˜ë¨
     public event Action<CHero> OnHeroPlaced;
 
-    // µå·¡±× ½ÃÀÛ
+    // ë“œë˜ê·¸ ì‹œì‘
     public event Action<CHero> OnDragStarted;
 
-    // µå·¡±× Á¾·á (ÇÕ¼ºµÈ °æ¿ì ¿µ¿õÀº ÀÌ¹Ì ÆÄ±« / Ç® ¹İ³³ Ã³¸®µÊ)
+    // ë“œë˜ê·¸ ì¢…ë£Œ (í•©ì„±ëœ ê²½ìš° ì˜ì›…ì€ ì´ë¯¸ íŒŒê´´ / í’€ ë°˜ë‚© ì²˜ë¦¬ë¨)
     public event Action<CHero, EDropResult> OnDragEnded;
 
-    // ÀÌµ¿ (¿µ¿õ, ÀÌÀü Ä­, »õ Ä­)
+    // ì´ë™ (ì˜ì›…, ì´ì „ ì¹¸, ìƒˆ ì¹¸)
     public event Action<CHero, SCellRef, SCellRef> OnHeroMoved;
 
-    // ±³Ã¼ (µå·¡±×ÇÑ ¿µ¿õ, ¹Ğ·Á³­ ¿µ¿õ)
+    // êµì²´ (ë“œë˜ê·¸í•œ ì˜ì›…, ë°€ë ¤ë‚œ ì˜ì›…)
     public event Action<CHero, CHero> OnHeroSwapped;
 
-    // ÇÕ¼º (»õ·Î »ı¼ºµÈ ¿µ¿õ)
+    // í•©ì„± (ìƒˆë¡œ ìƒì„±ëœ ì˜ì›…)
     public event Action<CHero> OnHeroMerged;
 
-    // ÇÊµå ÃÖ´ë ¹èÄ¡ ¼ö º¯°æ (Áø¿µ È®Àå)
+    // í•„ë“œ ìµœëŒ€ ë°°ì¹˜ ìˆ˜ ë³€ê²½ (ì§„ì˜ í™•ì¥)
     public event Action<int> OnMaxFieldCountChanged;
 
-    // ÃÖ´ë ·¹º§ (ÀÌ ·¹º§³¢¸®´Â ÇÕ¼º ºÒ°¡)
+    // ìµœëŒ€ ë ˆë²¨ (ì´ ë ˆë²¨ë¼ë¦¬ëŠ” í•©ì„± ë¶ˆê°€)
     public int MaxLevel => _maxLevel;
 
-    // ÀüÅõ »óÅÂ°¡ ¹Ù²ñ (ÀüÅõ Áß ¿©ºÎ)
+    // ì „íˆ¬ ìƒíƒœê°€ ë°”ë€œ (ì „íˆ¬ ì¤‘ ì—¬ë¶€)
     public event Action<bool> OnBattleChanged;
 
-    // ÇÕ¼º Á÷Àü (µå·¡±×ÇÑ ¿µ¿õ, ´ë»ó ¿µ¿õ) ¡æ µÎ ¿µ¿õÀÌ »ç¶óÁö±â Àü¿¡ ºÙ¾î ÀÖ´Â °ÍÀ» Ã¬±æ ±âÈ¸
+    // í•©ì„± ì§ì „ (ë“œë˜ê·¸í•œ ì˜ì›…, ëŒ€ìƒ ì˜ì›…) â†’ ë‘ ì˜ì›…ì´ ì‚¬ë¼ì§€ê¸° ì „ì— ë¶™ì–´ ìˆëŠ” ê²ƒì„ ì±™ê¸¸ ê¸°íšŒ
     public event Action<CHero, CHero> OnHeroMerging;
 
-    // ¿µ¿õ Á¦°Å Á÷Àü (»ç¸Á, ÆÇ¸Å µî) ¡æ ¿µ¿õÀÌ »ç¶óÁö±â Àü¿¡ ºÙ¾î ÀÖ´Â °ÍÀ» Ã¬±æ ±âÈ¸
+    // ì˜ì›… ì œê±° ì§ì „ (ì‚¬ë§, íŒë§¤ ë“±) â†’ ì˜ì›…ì´ ì‚¬ë¼ì§€ê¸° ì „ì— ë¶™ì–´ ìˆëŠ” ê²ƒì„ ì±™ê¸¸ ê¸°íšŒ
     public event Action<CHero> OnHeroRemoving;
 
-    [Header("ÂüÁ¶")]
+    [Header("ì°¸ì¡°")]
     [SerializeField] private Camera _camera;
     [SerializeField] private CHeroGrid _fieldGrid;
     [SerializeField] private CHeroGrid _benchGrid;
     [SerializeField] private CDropHighlight _highlight;
 
-    [Header("¹èÄ¡ ±ÔÄ¢")]
+    [Header("ë°°ì¹˜ ê·œì¹™")]
     [SerializeField] private int _maxFieldCount = 4;
 
-    [Header("ÇÕ¼º")]
+    [Header("í•©ì„±")]
     [SerializeField] private int _maxLevel = 3;
 
-    [Header("±âº» ÇÁ¸®ÆÕ (µ¥ÀÌÅÍ¿¡ CHero ÇÁ¸®ÆÕÀÌ ¾øÀ» ¶§)")]
+    [Header("ê¸°ë³¸ í”„ë¦¬íŒ¹ (ë°ì´í„°ì— CHero í”„ë¦¬íŒ¹ì´ ì—†ì„ ë•Œ)")]
     [SerializeField] private CHero _defaultHeroPrefab;
 
-    [Header("°ø¿ë ±â´É (Common)")]
-    // CObjectPoolManager °¡ ¾À¿¡ ÀÖÀ¸¸é ¿µ¿õ »ı¼º / Á¦°Å¿¡ Ç®À» ¾´´Ù (¾øÀ¸¸é Instantiate / Destroy)
+    [Header("ê³µìš© ê¸°ëŠ¥ (Common)")]
+    // CObjectPoolManager ê°€ ì”¬ì— ìˆìœ¼ë©´ ì˜ì›… ìƒì„± / ì œê±°ì— í’€ì„ ì“´ë‹¤ (ì—†ìœ¼ë©´ Instantiate / Destroy)
     [SerializeField] private bool _usePool = true;
 
-    // AudioManager È¿°úÀ½ ID (ºñ¿ö µÎ¸é Àç»ıÇÏÁö ¾ÊÀ½)
+    // AudioManager íš¨ê³¼ìŒ ID (ë¹„ì›Œ ë‘ë©´ ì¬ìƒí•˜ì§€ ì•ŠìŒ)
     [SerializeField] private string _moveSfxId = "";
     [SerializeField] private string _swapSfxId = "";
     [SerializeField] private string _mergeSfxId = "";
 
-    [Header("µğ¹ö±×")]
+    [Header("ë””ë²„ê·¸")]
     [SerializeField] private bool _logDrop = true;
 
     private CHero _draggingHero;
     private bool _isBattle;
 
-    // Áö±İ µå·¡±× ÁßÀÎ ´ë»ó (¿µ¿õ / ¾ÆÀÌÅÛ) ¡æ ÇÑ ¹ø¿¡ ÇÏ³ª¸¸ µå·¡±×
+    // ì§€ê¸ˆ ë“œë˜ê·¸ ì¤‘ì¸ ëŒ€ìƒ (ì˜ì›… / ì•„ì´í…œ) â†’ í•œ ë²ˆì— í•˜ë‚˜ë§Œ ë“œë˜ê·¸
     private object _dragLockOwner;
 
-    // ¿µ¿õ ÇÕ¼ºÀ» ¸·À» ¼ö ÀÖ´Â Ãß°¡ ±ÔÄ¢ (¾ÆÀÌÅÛ º¸µå µîÀÌ µî·Ï)
+    // ì˜ì›… í•©ì„±ì„ ë§‰ì„ ìˆ˜ ìˆëŠ” ì¶”ê°€ ê·œì¹™ (ì•„ì´í…œ ë³´ë“œ ë“±ì´ ë“±ë¡)
     private readonly List<IHeroMergeRule> _mergeRules = new List<IHeroMergeRule>();
 
     /// <summary>
-    /// Ä«¸Ş¶ó¸¦ Ã£°í ¾À ÁØºñ »óÅÂ¸¦ È®ÀÎÇÑ´Ù.
+    /// ì¹´ë©”ë¼ë¥¼ ì°¾ê³  ì”¬ ì¤€ë¹„ ìƒíƒœë¥¼ í™•ì¸í•œë‹¤.
     /// </summary>
     private void Start()
     {
@@ -115,7 +115,7 @@ public class CHeroBoard : MonoBehaviour
     }
 
     /// <summary>
-    /// ´ë±â¼® ºó Ä­¿¡ ¿µ¿õÀ» »ı¼ºÇÑ´Ù. ²Ë Â÷¸é false
+    /// ëŒ€ê¸°ì„ ë¹ˆ ì¹¸ì— ì˜ì›…ì„ ìƒì„±í•œë‹¤. ê½‰ ì°¨ë©´ false
     /// </summary>
     public bool TryPlaceToBench(CDataSO_Object_Player data, int level = 1)
     {
@@ -135,7 +135,7 @@ public class CHeroBoard : MonoBehaviour
     }
 
     /// <summary>
-    /// ¿µ¿õÀ» º¸µå¿¡¼­ Á¦°ÅÇÏ°í ÆÄ±«ÇÑ´Ù. (»ç¸Á, ÆÇ¸Å µî)
+    /// ì˜ì›…ì„ ë³´ë“œì—ì„œ ì œê±°í•˜ê³  íŒŒê´´í•œë‹¤. (ì‚¬ë§, íŒë§¤ ë“±)
     /// </summary>
     public void RemoveHero(CHero hero)
     {
@@ -158,13 +158,13 @@ public class CHeroBoard : MonoBehaviour
             cell.Grid.ClearCell(cell.Cell);
         }
 
-        // ¿µ¿õÀÌ »ç¶óÁö±â Àü¿¡ ¾Ë¸°´Ù (ÀåÂø ¾ÆÀÌÅÛ È¸¼ö µî)
+        // ì˜ì›…ì´ ì‚¬ë¼ì§€ê¸° ì „ì— ì•Œë¦°ë‹¤ (ì¥ì°© ì•„ì´í…œ íšŒìˆ˜ ë“±)
         OnHeroRemoving?.Invoke(hero);
         CPoolSpawner.Despawn(hero.gameObject);
     }
 
     /// <summary>
-    /// ÀüÅõ »óÅÂ¸¦ ¹Ù²Û´Ù. ÀüÅõ ½ÃÀÛ ½Ã ÇÊµå ¿µ¿õ µå·¡±×´Â °­Á¦·Î Ãë¼ÒÇÏ°í, ´Ù¸¥ ½Ã½ºÅÛ¿¡µµ ¾Ë¸°´Ù.
+    /// ì „íˆ¬ ìƒíƒœë¥¼ ë°”ê¾¼ë‹¤. ì „íˆ¬ ì‹œì‘ ì‹œ í•„ë“œ ì˜ì›… ë“œë˜ê·¸ëŠ” ê°•ì œë¡œ ì·¨ì†Œí•˜ê³ , ë‹¤ë¥¸ ì‹œìŠ¤í…œì—ë„ ì•Œë¦°ë‹¤.
     /// </summary>
     public void SetBattle(bool isBattle)
     {
@@ -179,7 +179,7 @@ public class CHeroBoard : MonoBehaviour
     }
 
     /// <summary>
-    /// µå·¡±× Àá±İÀ» Àâ´Â´Ù. ´Ù¸¥ µå·¡±×°¡ ÁøÇà ÁßÀÌ¸é false (¿µ¿õ / ¾ÆÀÌÅÛ µ¿½Ã µå·¡±× ¹æÁö)
+    /// ë“œë˜ê·¸ ì ê¸ˆì„ ì¡ëŠ”ë‹¤. ë‹¤ë¥¸ ë“œë˜ê·¸ê°€ ì§„í–‰ ì¤‘ì´ë©´ false (ì˜ì›… / ì•„ì´í…œ ë™ì‹œ ë“œë˜ê·¸ ë°©ì§€)
     /// </summary>
     public bool TryAcquireDragLock(object owner)
     {
@@ -193,7 +193,7 @@ public class CHeroBoard : MonoBehaviour
     }
 
     /// <summary>
-    /// Àâ°í ÀÖ´ø µå·¡±× Àá±İÀ» Ç¬´Ù. ´Ù¸¥ ´ë»óÀÌ ÀâÀº Àá±İÀº °Çµå¸®Áö ¾Ê´Â´Ù.
+    /// ì¡ê³  ìˆë˜ ë“œë˜ê·¸ ì ê¸ˆì„ í‘¼ë‹¤. ë‹¤ë¥¸ ëŒ€ìƒì´ ì¡ì€ ì ê¸ˆì€ ê±´ë“œë¦¬ì§€ ì•ŠëŠ”ë‹¤.
     /// </summary>
     public void ReleaseDragLock(object owner)
     {
@@ -204,7 +204,7 @@ public class CHeroBoard : MonoBehaviour
     }
 
     /// <summary>
-    /// ¿µ¿õ ÇÕ¼º ±ÔÄ¢À» Ãß°¡ÇÑ´Ù. (¾ÆÀÌÅÛÀÌ ³ÑÄ¥ ¶§ ÇÕ¼º ¸·±â µî)
+    /// ì˜ì›… í•©ì„± ê·œì¹™ì„ ì¶”ê°€í•œë‹¤. (ì•„ì´í…œì´ ë„˜ì¹  ë•Œ í•©ì„± ë§‰ê¸° ë“±)
     /// </summary>
     public void RegisterMergeRule(IHeroMergeRule rule)
     {
@@ -215,7 +215,7 @@ public class CHeroBoard : MonoBehaviour
     }
 
     /// <summary>
-    /// ¿µ¿õ ÇÕ¼º ±ÔÄ¢À» »«´Ù.
+    /// ì˜ì›… í•©ì„± ê·œì¹™ì„ ëº€ë‹¤.
     /// </summary>
     public void UnregisterMergeRule(IHeroMergeRule rule)
     {
@@ -223,7 +223,7 @@ public class CHeroBoard : MonoBehaviour
     }
 
     /// <summary>
-    /// µå·¡±×¸¦ ½ÃÀÛÇÒ ¼ö ÀÖÀ¸¸é ½ÃÀÛÇÑ´Ù.
+    /// ë“œë˜ê·¸ë¥¼ ì‹œì‘í•  ìˆ˜ ìˆìœ¼ë©´ ì‹œì‘í•œë‹¤.
     /// </summary>
     public bool TryBeginDrag(CHero hero)
     {
@@ -237,7 +237,7 @@ public class CHeroBoard : MonoBehaviour
             return false;
         }
 
-        // ÀüÅõ Áß¿¡´Â ÇÊµå ¿µ¿õÀ» µé ¼ö ¾ø´Ù
+        // ì „íˆ¬ ì¤‘ì—ëŠ” í•„ë“œ ì˜ì›…ì„ ë“¤ ìˆ˜ ì—†ë‹¤
         if (_isBattle && IsOnField(hero))
         {
             return false;
@@ -255,7 +255,7 @@ public class CHeroBoard : MonoBehaviour
     }
 
     /// <summary>
-    /// µå·¡±× Áß ¿µ¿õÀÌ Æ÷ÀÎÅÍ¸¦ µû¶ó°¡°Ô ÇÏ°í, ³õÀ» Ä­ÀÇ °á°ú¸¦ ¹Ì¸® º¸¿© ÁØ´Ù.
+    /// ë“œë˜ê·¸ ì¤‘ ì˜ì›…ì´ í¬ì¸í„°ë¥¼ ë”°ë¼ê°€ê²Œ í•˜ê³ , ë†“ì„ ì¹¸ì˜ ê²°ê³¼ë¥¼ ë¯¸ë¦¬ ë³´ì—¬ ì¤€ë‹¤.
     /// </summary>
     public void UpdateDrag(CHero hero, Vector2 screenPosition)
     {
@@ -266,7 +266,7 @@ public class CHeroBoard : MonoBehaviour
         
         Vector3 world = GetPointerWorld(screenPosition);
 
-        // z´Â À¯Áö (2D Á¤·ÄÀº sortingOrder·Î Ã³¸®)
+        // zëŠ” ìœ ì§€ (2D ì •ë ¬ì€ sortingOrderë¡œ ì²˜ë¦¬)
         hero.transform.position = new Vector3(world.x, world.y, hero.transform.position.z);
 
         SCellRef target = FindCell(world);
@@ -274,7 +274,7 @@ public class CHeroBoard : MonoBehaviour
     }
 
     /// <summary>
-    /// Æ÷ÀÎÅÍ¸¦ ³õÀº Ä­ ±âÁØÀ¸·Î ÆÇÁ¤ ÈÄ ½ÇÇàÇÑ´Ù.
+    /// í¬ì¸í„°ë¥¼ ë†“ì€ ì¹¸ ê¸°ì¤€ìœ¼ë¡œ íŒì • í›„ ì‹¤í–‰í•œë‹¤.
     /// </summary>
     public void EndDrag(CHero hero, Vector2 screenPosition)
     {
@@ -288,7 +288,7 @@ public class CHeroBoard : MonoBehaviour
     }
 
     /// <summary>
-    /// µå·¡±×¸¦ Ãë¼ÒÇÏ°í ¿ø·¡ Ä­À¸·Î µÇµ¹¸°´Ù.
+    /// ë“œë˜ê·¸ë¥¼ ì·¨ì†Œí•˜ê³  ì›ë˜ ì¹¸ìœ¼ë¡œ ë˜ëŒë¦°ë‹¤.
     /// </summary>
     public void CancelDrag(CHero hero)
     {
@@ -301,7 +301,7 @@ public class CHeroBoard : MonoBehaviour
     }
 
     /// <summary>
-    /// ¿µ¿õÀ» ´ë»ó Ä­¿¡ ³õ¾ÒÀ» ¶§ÀÇ °á°ú¸¦ ÆÇÁ¤ÇÑ´Ù. (¹Ì¸®º¸±â¿Í ½ÇÁ¦ ½ÇÇàÀÌ °°Àº ÆÇÁ¤À» ¾´´Ù)
+    /// ì˜ì›…ì„ ëŒ€ìƒ ì¹¸ì— ë†“ì•˜ì„ ë•Œì˜ ê²°ê³¼ë¥¼ íŒì •í•œë‹¤. (ë¯¸ë¦¬ë³´ê¸°ì™€ ì‹¤ì œ ì‹¤í–‰ì´ ê°™ì€ íŒì •ì„ ì“´ë‹¤)
     /// </summary>
     public EDropResult Evaluate(CHero hero, SCellRef target)
     {
@@ -319,7 +319,7 @@ public class CHeroBoard : MonoBehaviour
 
         bool isToField = target.Grid.GridType == EGridType.Field;
 
-        // ÀüÅõ Áß¿£ ÇÊµå¿¡ ³õÀ» ¼ö ¾ø´Ù
+        // ì „íˆ¬ ì¤‘ì—” í•„ë“œì— ë†“ì„ ìˆ˜ ì—†ë‹¤
         if (_isBattle && isToField)
         {
             return EDropResult.Return;
@@ -330,7 +330,7 @@ public class CHeroBoard : MonoBehaviour
 
         if (other == null && otherItem == null)
         {
-            // ´ë±â¼® ¡æ ÇÊµå ÀÌµ¿¸¸ ÇÊµå ¼ö°¡ ´Ã¾î³­´Ù ¡æ Á¦ÇÑ È®ÀÎ
+            // ëŒ€ê¸°ì„ â†’ í•„ë“œ ì´ë™ë§Œ í•„ë“œ ìˆ˜ê°€ ëŠ˜ì–´ë‚œë‹¤ â†’ ì œí•œ í™•ì¸
             bool isFromField = from.Grid.GridType == EGridType.Field;
 
             if (isToField && !isFromField && FieldCount >= _maxFieldCount)
@@ -341,24 +341,24 @@ public class CHeroBoard : MonoBehaviour
             return EDropResult.Move;
         }
 
-        // ¾ÆÀÌÅÛÀÌ ³õÀÎ Ä­ (Ç×»ó ´ë±â¼®) ¡æ ´ë±â¼®³¢¸®¸¸ ÀÚ¸® ±³Ã¼ (¾ÆÀÌÅÛÀº ÇÊµå¿¡ ³õÀ» ¼ö ¾ø´Ù)
+        // ì•„ì´í…œì´ ë†“ì¸ ì¹¸ (í•­ìƒ ëŒ€ê¸°ì„) â†’ ëŒ€ê¸°ì„ë¼ë¦¬ë§Œ ìë¦¬ êµì²´ (ì•„ì´í…œì€ í•„ë“œì— ë†“ì„ ìˆ˜ ì—†ë‹¤)
         if (other == null)
         {
             return from.Grid.GridType == EGridType.Bench ? EDropResult.Swap : EDropResult.Return;
         }
 
-        // °°Àº ¿µ¿õ + °°Àº ·¹º§ + ÃÖ´ë ·¹º§ ¹Ì¸¸ ¡æ ÇÕ¼º (Ãß°¡ ±ÔÄ¢ÀÌ ¸·À¸¸é µÇµ¹¸²)
+        // ê°™ì€ ì˜ì›… + ê°™ì€ ë ˆë²¨ + ìµœëŒ€ ë ˆë²¨ ë¯¸ë§Œ â†’ í•©ì„± (ì¶”ê°€ ê·œì¹™ì´ ë§‰ìœ¼ë©´ ë˜ëŒë¦¼)
         if (other.Data == hero.Data && other.Level == hero.Level && hero.Level < _maxLevel)
         {
             return PassesMergeRules(hero, other) ? EDropResult.Merge : EDropResult.Return;
         }
 
-        // ´Ù¸¥ ¿µ¿õ / ´Ù¸¥ ·¹º§ / ÃÖ´ë ·¹º§ ¡æ ±³Ã¼ (ÇÊµå ¼ö´Â ±×´ë·Î)
+        // ë‹¤ë¥¸ ì˜ì›… / ë‹¤ë¥¸ ë ˆë²¨ / ìµœëŒ€ ë ˆë²¨ â†’ êµì²´ (í•„ë“œ ìˆ˜ëŠ” ê·¸ëŒ€ë¡œ)
         return EDropResult.Swap;
     }
 
     /// <summary>
-    /// µå·¡±× »óÅÂ¸¦ Á¤¸®ÇÏ°í °á°ú¸¦ ½ÇÇàÇÑ´Ù.
+    /// ë“œë˜ê·¸ ìƒíƒœë¥¼ ì •ë¦¬í•˜ê³  ê²°ê³¼ë¥¼ ì‹¤í–‰í•œë‹¤.
     /// </summary>
     private void FinishDrag(CHero hero, SCellRef target, EDropResult result)
     {
@@ -371,20 +371,20 @@ public class CHeroBoard : MonoBehaviour
 
         if (_logDrop)
         {
-            Debug.Log($"[CHeroBoard] {hero.Data.Id} ¡æ {result}");
+            Debug.Log($"[CHeroBoard] {hero.Data.Id} â†’ {result}");
         }
 
         OnDragEnded?.Invoke(hero, result);
     }
 
     /// <summary>
-    /// ÆÇÁ¤ °á°ú´ë·Î ±×¸®µå µ¥ÀÌÅÍ¿Í ¿ÀºêÁ§Æ®¸¦ ¹Ù²Û´Ù.
+    /// íŒì • ê²°ê³¼ëŒ€ë¡œ ê·¸ë¦¬ë“œ ë°ì´í„°ì™€ ì˜¤ë¸Œì íŠ¸ë¥¼ ë°”ê¾¼ë‹¤.
     /// </summary>
     private void Execute(CHero hero, SCellRef target, EDropResult result)
     {
         SCellRef from = hero.CurrentCell;
 
-        // ¾À Á¾·á µîÀ¸·Î ¿ø·¡ ±×¸®µå°¡ »ç¶óÁ³À¸¸é Ã³¸®ÇÏÁö ¾Ê´Â´Ù
+        // ì”¬ ì¢…ë£Œ ë“±ìœ¼ë¡œ ì›ë˜ ê·¸ë¦¬ë“œê°€ ì‚¬ë¼ì¡Œìœ¼ë©´ ì²˜ë¦¬í•˜ì§€ ì•ŠëŠ”ë‹¤
         if (!from.IsValid)
         {
             return;
@@ -404,7 +404,7 @@ public class CHeroBoard : MonoBehaviour
             case EDropResult.Swap:
                 if (other == null)
                 {
-                    // ¾ÆÀÌÅÛ°ú ÀÚ¸® ±³Ã¼ ¡æ ¾ÆÀÌÅÛÀÌ ¿µ¿õÀÇ ¿ø·¡ Ä­À¸·Î °£´Ù
+                    // ì•„ì´í…œê³¼ ìë¦¬ êµì²´ â†’ ì•„ì´í…œì´ ì˜ì›…ì˜ ì›ë˜ ì¹¸ìœ¼ë¡œ ê°„ë‹¤
                     CItem otherItem = target.Grid.GetItem(target.Cell);
                     target.Grid.ClearItem(target.Cell);
                     from.Grid.ClearCell(from.Cell);
@@ -418,7 +418,7 @@ public class CHeroBoard : MonoBehaviour
                 }
 
                 CSfxPlayer.Play(_swapSfxId);
-                // ¾ÆÀÌÅÛ°ú ±³Ã¼ÇÑ °æ¿ì other ´Â null
+                // ì•„ì´í…œê³¼ êµì²´í•œ ê²½ìš° other ëŠ” null
                 OnHeroSwapped?.Invoke(hero, other);
                 break;
 
@@ -426,7 +426,7 @@ public class CHeroBoard : MonoBehaviour
                 CDataSO_Object_Player mergedData = hero.Data;
                 int mergedLevel = hero.Level + 1;
 
-                // µÎ ¿µ¿õÀÌ »ç¶óÁö±â Àü¿¡ ¾Ë¸°´Ù (ÀåÂø ¾ÆÀÌÅÛ È¸¼ö µî)
+                // ë‘ ì˜ì›…ì´ ì‚¬ë¼ì§€ê¸° ì „ì— ì•Œë¦°ë‹¤ (ì¥ì°© ì•„ì´í…œ íšŒìˆ˜ ë“±)
                 OnHeroMerging?.Invoke(hero, other);
 
                 from.Grid.ClearCell(from.Cell);
@@ -434,7 +434,7 @@ public class CHeroBoard : MonoBehaviour
                 CPoolSpawner.Despawn(hero.gameObject);
                 CPoolSpawner.Despawn(other.gameObject);
 
-                // °á°ú´Â ³õÀÎ Ä­¿¡ »ı¼º (¾ÆÀÌÅÛ ÀÌÀüÀº OnHeroMerged ¸¦ ¹ŞÀº ÂÊ¿¡¼­)
+                // ê²°ê³¼ëŠ” ë†“ì¸ ì¹¸ì— ìƒì„± (ì•„ì´í…œ ì´ì „ì€ OnHeroMerged ë¥¼ ë°›ì€ ìª½ì—ì„œ)
                 CHero mergedHero = CreateHero(mergedData, mergedLevel, target.Grid, target.Cell);
 
                 CSfxPlayer.Play(_mergeSfxId);
@@ -442,14 +442,14 @@ public class CHeroBoard : MonoBehaviour
                 break;
 
             default:
-                // Return ¡æ ¿ø·¡ Ä­ Áß¾ÓÀ¸·Î µÇµ¹¸°´Ù
+                // Return â†’ ì›ë˜ ì¹¸ ì¤‘ì•™ìœ¼ë¡œ ë˜ëŒë¦°ë‹¤
                 from.Grid.SetHero(from.Cell, hero);
                 break;
         }
     }
 
     /// <summary>
-    /// ¿µ¿õÀ» »ı¼ºÇØ Ä­¿¡ ¹èÄ¡ÇÑ´Ù.
+    /// ì˜ì›…ì„ ìƒì„±í•´ ì¹¸ì— ë°°ì¹˜í•œë‹¤.
     /// </summary>
     private CHero CreateHero(CDataSO_Object_Player data, int level, CHeroGrid grid, Vector2Int cell)
     {
@@ -460,7 +460,7 @@ public class CHeroBoard : MonoBehaviour
     }
 
     /// <summary>
-    /// µ¥ÀÌÅÍ ÇÁ¸®ÆÕ¿¡ CHero °¡ ÀÖÀ¸¸é ±× ÇÁ¸®ÆÕ, ¾øÀ¸¸é ±âº» ¿µ¿õ ÇÁ¸®ÆÕÀ» ¾´´Ù.
+    /// ë°ì´í„° í”„ë¦¬íŒ¹ì— CHero ê°€ ìˆìœ¼ë©´ ê·¸ í”„ë¦¬íŒ¹, ì—†ìœ¼ë©´ ê¸°ë³¸ ì˜ì›… í”„ë¦¬íŒ¹ì„ ì“´ë‹¤.
     /// </summary>
     private CHero GetHeroPrefab(CDataSO_Object_Player data)
     {
@@ -473,7 +473,7 @@ public class CHeroBoard : MonoBehaviour
     }
 
     /// <summary>
-    /// ¿ùµå ÁÂÇ¥°¡ ¼ÓÇÑ ±×¸®µå(ÇÊµå ¡æ ´ë±â¼® ¼ø)ÀÇ Ä­À» Ã£´Â´Ù. ¾øÀ¸¸é IsValid == false
+    /// ì›”ë“œ ì¢Œí‘œê°€ ì†í•œ ê·¸ë¦¬ë“œ(í•„ë“œ â†’ ëŒ€ê¸°ì„ ìˆœ)ì˜ ì¹¸ì„ ì°¾ëŠ”ë‹¤. ì—†ìœ¼ë©´ IsValid == false
     /// </summary>
     public SCellRef FindCell(Vector3 world)
     {
@@ -491,7 +491,7 @@ public class CHeroBoard : MonoBehaviour
     }
 
     /// <summary>
-    /// ±×¸®µå ÇÏ³ª¿¡¼­ ¿ùµå ÁÂÇ¥°¡ ¼ÓÇÑ Ä­À» Ã£´Â´Ù.
+    /// ê·¸ë¦¬ë“œ í•˜ë‚˜ì—ì„œ ì›”ë“œ ì¢Œí‘œê°€ ì†í•œ ì¹¸ì„ ì°¾ëŠ”ë‹¤.
     /// </summary>
     private bool TryFindCellInGrid(CHeroGrid grid, Vector3 world, out SCellRef cellRef)
     {
@@ -512,7 +512,7 @@ public class CHeroBoard : MonoBehaviour
     }
 
     /// <summary>
-    /// ´ë»ó Ä­¿¡ °á°ú »öÀ¸·Î ÇÏÀÌ¶óÀÌÆ®¸¦ Ç¥½ÃÇÑ´Ù.
+    /// ëŒ€ìƒ ì¹¸ì— ê²°ê³¼ ìƒ‰ìœ¼ë¡œ í•˜ì´ë¼ì´íŠ¸ë¥¼ í‘œì‹œí•œë‹¤.
     /// </summary>
     public void ShowHighlight(SCellRef target, EDropResult result)
     {
@@ -531,7 +531,7 @@ public class CHeroBoard : MonoBehaviour
     }
 
     /// <summary>
-    /// ÇÏÀÌ¶óÀÌÆ®¸¦ ¼û±ä´Ù.
+    /// í•˜ì´ë¼ì´íŠ¸ë¥¼ ìˆ¨ê¸´ë‹¤.
     /// </summary>
     public void HideHighlight()
     {
@@ -544,32 +544,32 @@ public class CHeroBoard : MonoBehaviour
     }
 
     /// <summary>
-    /// ´Ù¸¥ ¾À¿¡ ¹èÄ¡ÇØµµ µ¿ÀÛÇÏµµ·Ï ÇÊ¿äÇÑ ÁØºñ¹°À» È®ÀÎÇÑ´Ù.
+    /// ë‹¤ë¥¸ ì”¬ì— ë°°ì¹˜í•´ë„ ë™ì‘í•˜ë„ë¡ í•„ìš”í•œ ì¤€ë¹„ë¬¼ì„ í™•ì¸í•œë‹¤.
     /// </summary>
     private void CheckSceneSetup()
     {
         if (_camera == null)
         {
-            Debug.LogWarning("[CHeroBoard] Ä«¸Ş¶ó°¡ ¾ø½À´Ï´Ù.", this);
+            Debug.LogWarning("[CHeroBoard] ì¹´ë©”ë¼ê°€ ì—†ìŠµë‹ˆë‹¤.", this);
         }
         else if (_camera.GetComponent<Physics2DRaycaster>() == null)
         {
-            Debug.LogWarning("[CHeroBoard] Ä«¸Ş¶ó¿¡ Physics2DRaycaster °¡ ¾ø¾î µå·¡±×°¡ µ¿ÀÛÇÏÁö ¾Ê½À´Ï´Ù.", this);
+            Debug.LogWarning("[CHeroBoard] ì¹´ë©”ë¼ì— Physics2DRaycaster ê°€ ì—†ì–´ ë“œë˜ê·¸ê°€ ë™ì‘í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.", this);
         }
 
         if (EventSystem.current == null)
         {
-            Debug.LogWarning("[CHeroBoard] ¾À¿¡ EventSystem ÀÌ ¾ø½À´Ï´Ù.", this);
+            Debug.LogWarning("[CHeroBoard] ì”¬ì— EventSystem ì´ ì—†ìŠµë‹ˆë‹¤.", this);
         }
 
         if (_fieldGrid == null || _benchGrid == null)
         {
-            Debug.LogWarning("[CHeroBoard] ÇÊµå / ´ë±â¼® ±×¸®µå ÂüÁ¶°¡ ºñ¾î ÀÖ½À´Ï´Ù.", this);
+            Debug.LogWarning("[CHeroBoard] í•„ë“œ / ëŒ€ê¸°ì„ ê·¸ë¦¬ë“œ ì°¸ì¡°ê°€ ë¹„ì–´ ìˆìŠµë‹ˆë‹¤.", this);
         }
     }
 
     /// <summary>
-    /// ¿µ¿õÀÌ ÇÊµå Ä­¿¡ ¹èÄ¡µÇ¾î ÀÖ´ÂÁö ¿©ºÎ
+    /// ì˜ì›…ì´ í•„ë“œ ì¹¸ì— ë°°ì¹˜ë˜ì–´ ìˆëŠ”ì§€ ì—¬ë¶€
     /// </summary>
     public bool IsOnField(CHero hero)
     {
@@ -577,7 +577,7 @@ public class CHeroBoard : MonoBehaviour
     }
 
     /// <summary>
-    /// µî·ÏµÈ ÇÕ¼º ±ÔÄ¢À» ¸ğµÎ Åë°úÇÏ´ÂÁö È®ÀÎÇÑ´Ù.
+    /// ë“±ë¡ëœ í•©ì„± ê·œì¹™ì„ ëª¨ë‘ í†µê³¼í•˜ëŠ”ì§€ í™•ì¸í•œë‹¤.
     /// </summary>
     private bool PassesMergeRules(CHero hero, CHero other)
     {
@@ -593,7 +593,7 @@ public class CHeroBoard : MonoBehaviour
     }
 
     /// <summary>
-    /// Áø¿µÀ» È®ÀåÇÕ´Ï´Ù. ¹èÄ¡ °¡´É ÀÎ¿ø¸¸ ´Ã¾î³ª¸ç ¾Æ±º ±×¸®µå Ä­ ¼ö¸¦ ³ÑÁö ¾Ê´Â´Ù.
+    /// ì§„ì˜ì„ í™•ì¥í•©ë‹ˆë‹¤. ë°°ì¹˜ ê°€ëŠ¥ ì¸ì›ë§Œ ëŠ˜ì–´ë‚˜ë©° ì•„êµ° ê·¸ë¦¬ë“œ ì¹¸ ìˆ˜ë¥¼ ë„˜ì§€ ì•ŠëŠ”ë‹¤.
     /// </summary>
     public bool TryExpandField(int amount)
     {
@@ -615,11 +615,11 @@ public class CHeroBoard : MonoBehaviour
     }
 
     /// <summary>
-    /// È­¸é ÁÂÇ¥¸¦ ±×¸®µå Æò¸é(z = 0) À§ÀÇ ¿ùµå ÁÂÇ¥·Î ¹Ù²ß´Ï´Ù.
+    /// í™”ë©´ ì¢Œí‘œë¥¼ ê·¸ë¦¬ë“œ í‰ë©´(z = 0) ìœ„ì˜ ì›”ë“œ ì¢Œí‘œë¡œ ë°”ê¿‰ë‹ˆë‹¤.
     /// </summary>
     public Vector3 GetPointerWorld(Vector2 screenPosition)
     {
-        // Ä«¸Ş¶ó¿¡¼­ z = 0 Æò¸é±îÁöÀÇ °Å¸® ¡æ Orthographic / Perspective ¸ğµÎ µ¿ÀÛ
+        // ì¹´ë©”ë¼ì—ì„œ z = 0 í‰ë©´ê¹Œì§€ì˜ ê±°ë¦¬ â†’ Orthographic / Perspective ëª¨ë‘ ë™ì‘
         float distance = -_camera.transform.position.z;
         Vector3 world = _camera.ScreenToWorldPoint(new Vector3(screenPosition.x, screenPosition.y, distance));
         world.z = 0f;
