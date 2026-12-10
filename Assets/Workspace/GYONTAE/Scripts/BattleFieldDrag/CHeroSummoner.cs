@@ -32,7 +32,7 @@ public class CHeroSummoner : MonoBehaviour
     [SerializeField] private bool _logSummon = true;
 
     /// <summary>
-    /// 보드 참조가 없으면 씬에서 찾는다.
+    /// 보드 참조가 없으면 씬에서 찾고, 파티가 비어 있으면 세이브의 선택 영웅으로 채운다.
     /// </summary>
     private void Start()
     {
@@ -40,6 +40,8 @@ public class CHeroSummoner : MonoBehaviour
         {
             _board = FindFirstObjectByType<CHeroBoard>();
         }
+
+        LoadPartyFromSave();
     }
 
     /// <summary>
@@ -129,6 +131,22 @@ public class CHeroSummoner : MonoBehaviour
         }
 
         return true;
+    }
+
+    /// <summary>
+    /// 관리 화면을 거치지 않고 전투에 들어온 경우 → 세이브 파일의 선택 영웅을 공용 데이터베이스에서 찾아 파티에 넣는다.
+    /// </summary>
+    private void LoadPartyFromSave()
+    {
+        if (!CAllDataBase.HasInstance)
+        {
+            return;
+        }
+
+        if (CPartySave.TryLoad(_party, CAllDataBase.Instance.Players) && _logSummon)
+        {
+            Debug.Log($"[CHeroSummoner] 세이브 파일에서 파티 {_party.HeroCount}명을 불러왔습니다.");
+        }
     }
 
     /// <summary>

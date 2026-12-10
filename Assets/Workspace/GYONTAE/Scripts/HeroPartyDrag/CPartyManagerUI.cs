@@ -68,7 +68,10 @@ public class CPartyManagerUI : MonoBehaviour
             return;
         }
 
+        CPartySave.TryLoad(_party, _database);
+
         _party.OnPartyChanged += Refresh;
+        _party.OnPartyChanged += SaveParty;
         Refresh();
     }
 
@@ -80,6 +83,7 @@ public class CPartyManagerUI : MonoBehaviour
         if (_party != null)
         {
             _party.OnPartyChanged -= Refresh;
+            _party.OnPartyChanged -= SaveParty;
         }
 
         ResetDrag();
@@ -212,7 +216,18 @@ public class CPartyManagerUI : MonoBehaviour
             return;
         }
 
+        // 전투에 들어가기 전에 편성을 파일로 저장
+        CPartySave.Store(_party, true);
+
         SceneTransitionManager.Instance.LoadBattleScene();
+    }
+
+    /// <summary>
+    /// 편성이 바뀔 때마다 세이브 데이터에 반영한다. (파일 저장은 스테이지 시작 때)
+    /// </summary>
+    private void SaveParty()
+    {
+        CPartySave.Store(_party);
     }
 
     /// <summary>

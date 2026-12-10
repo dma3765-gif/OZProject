@@ -45,4 +45,17 @@ public class CStageData : ScriptableObject
     [Header("웨이브")]
     [SerializeField] private SWaveInfo[] _waves;
     [SerializeField] private float _waveDelay = 2f;
+
+    /// <summary>
+    /// 에셋 없이 실행 중에 스테이지 데이터를 만든다. (CStageSO 라운드 변환용, 다 쓰면 Destroy 해야 함)
+    /// </summary>
+    public static CStageData CreateRuntime(string stageId, SWaveInfo[] waves, float waveDelay = 0f)
+    {
+        CStageData stage = CreateInstance<CStageData>();
+        stage.name = stageId;
+        stage._stageId = stageId;
+        stage._waves = waves;
+        stage._waveDelay = waveDelay;
+        return stage;
+    }
 }

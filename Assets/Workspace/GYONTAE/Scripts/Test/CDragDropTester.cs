@@ -22,7 +22,7 @@ public class CDragDropTester : MonoBehaviour
 
     // 상태 창 크기 (화면 왼쪽 아래 = 인벤토리 영역 왼쪽 빈 곳)
     private const float StatusWidth = 320f;
-    private const float StatusHeight = 190f;
+    private const float StatusHeight = 210f;
 
     // 도움말 창 크기 (펼쳤을 때만, 화면 왼쪽 위)
     private const float HelpWidth = 620f;
@@ -33,6 +33,7 @@ public class CDragDropTester : MonoBehaviour
     [SerializeField] private CItemBoard _itemBoard;
     [SerializeField] private CBattleManager _battle;
     [SerializeField] private CHeroSummoner _summoner;     // 랜덤 소환 (Space) 은 소환기가 담당
+    [SerializeField] private CStageRoundRunner _runner;   // CStageSO 라운드 진행 (없으면 라운드 표시 생략)
 
     [Header("소환 (1성 데이터 목록)")]
     [SerializeField] private CDataSO_Object_Player[] _spawnPool;
@@ -88,6 +89,11 @@ public class CDragDropTester : MonoBehaviour
         if (_summoner == null)
         {
             _summoner = FindFirstObjectByType<CHeroSummoner>();
+        }
+
+        if (_runner == null)
+        {
+            _runner = FindFirstObjectByType<CStageRoundRunner>();
         }
 
         _labelFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -276,6 +282,12 @@ public class CDragDropTester : MonoBehaviour
 
         string stageId = _battle.Stage != null ? _battle.Stage.StageId : "(없음)";
         GUILayout.Label($"전투: {_battle.State} / 스테이지 {stageId} / 웨이브 {_battle.WaveIndex + 1} / 몬스터 {_battle.AliveMonsterCount}");
+
+        if (_runner != null && _runner.Stage != null)
+        {
+            string cleared = _runner.IsStageCleared ? " (클리어)" : "";
+            GUILayout.Label($"라운드 {_runner.RoundIndex + 1} / {_runner.RoundCount}{cleared}   목숨 {_runner.Lives} / {_runner.MaxLives}");
+        }
 
         if (GUILayout.Button($"전투 시작 [{_startBattleKey}]"))
         {

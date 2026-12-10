@@ -7,9 +7,6 @@ using UnityEngine.UI;
 /// </summary>
 public class CPartySlotUI : CPartyDragSourceUI, IDropHandler
 {
-    // 슬롯 번호
-    public int SlotIndex => _slotIndex;
-
     [Header("UI 참조")]
     [SerializeField] private Image _icon;
     [SerializeField] private Text _nameText;
