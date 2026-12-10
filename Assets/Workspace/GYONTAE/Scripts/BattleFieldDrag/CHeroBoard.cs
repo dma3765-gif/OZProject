@@ -1,14 +1,13 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 /// <summary>
-/// 필드 + 대기석 그리드를 묶어 영웅 드래그 판정(Evaluate)과 실행(Execute)을 처리한다.
-/// 아이템은 CItemBoard 가 맡고, 보드는 칸 찾기 / 하이라이트 / 드래그 잠금 / 영웅 이벤트만 공유한다.
+/// 필드 + 대기석에서 영웅 배치를 처리한다. (드래그 흐름, 판정 결과 실행, 생성 / 제거, 진영 확장, 전투 잠금)
+/// ㄴ 판정은 CHeroDropRule, 칸 찾기 / 하이라이트 / 드래그 잠금은 CBoardServices 에 맡긴다.
+/// 다른 시스템(아이템 보드)에는 IBoardServices / IHeroBoardEvents 로만 노출한다.
 /// 싱글톤이 아니므로 프리팹으로 어느 씬에나 배치할 수 있다.
 /// </summary>
-public class CHeroBoard : MonoBehaviour
+public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
 {
     // 전투 중 여부 (전투 중엔 필드 잠금)
     public bool IsBattle => _isBattle;
@@ -19,17 +18,11 @@ public class CHeroBoard : MonoBehaviour
     // 필드 최대 배치 수
     public int MaxFieldCount => _maxFieldCount;
 
-    // 드래그 중인 영웅 (없으면 null)
-    public CHero DraggingHero => _draggingHero;
-
     // 대기석 그리드 (아이템 보드 등 다른 시스템이 빈 칸을 찾을 때 사용)
     public CHeroGrid BenchGrid => _benchGrid;
 
     // 풀 사용 여부 (같은 보드에 붙은 시스템이 같은 규칙으로 생성 / 반환하도록)
     public bool UsePool => _usePool;
-
-    // 영웅 / 아이템 중 무언가를 드래그 중인지
-    public bool IsDragLocked => _dragLockOwner != null;
 
     // 소환으로 대기석에 영웅이 배치됨
     public event Action<CHero> OnHeroPlaced;
@@ -51,9 +44,6 @@ public class CHeroBoard : MonoBehaviour
 
     // 필드 최대 배치 수 변경 (진영 확장)
     public event Action<int> OnMaxFieldCountChanged;
-
-    // 최대 레벨 (이 레벨끼리는 합성 불가)
-    public int MaxLevel => _maxLevel;
 
     // 전투 상태가 바뀜 (전투 중 여부)
     public event Action<bool> OnBattleChanged;
@@ -91,28 +81,36 @@ public class CHeroBoard : MonoBehaviour
     [Header("디버그")]
     [SerializeField] private bool _logDrop = true;
 
+    // 판정 규칙 → 아이템 보드가 OnEnable 에서 합성 규칙을 등록하므로 필드 초기화로 바로 만든다
+    private readonly CHeroDropRule _dropRule = new CHeroDropRule();
+
+    private CBoardServices _services;
     private CHero _draggingHero;
     private bool _isBattle;
 
-    // 지금 드래그 중인 대상 (영웅 / 아이템) → 한 번에 하나만 드래그
-    private object _dragLockOwner;
-
-    // 영웅 합성을 막을 수 있는 추가 규칙 (아이템 보드 등이 등록)
-    private readonly List<IHeroMergeRule> _mergeRules = new List<IHeroMergeRule>();
-
     /// <summary>
-    /// 카메라를 찾고 씬 준비 상태를 확인한다.
+    /// 카메라를 찾고 보드 공용 기능을 만든다. (아이템 보드가 Start 전에 써도 되도록 Awake 에서)
     /// </summary>
-    private void Start()
+    private void Awake()
     {
         if (_camera == null)
         {
             _camera = Camera.main;
         }
 
-        CheckSceneSetup();
+        _services = new CBoardServices(_camera, _fieldGrid, _benchGrid, _highlight);
+    }
+
+    /// <summary>
+    /// 씬 준비 상태를 확인하고 하이라이트를 숨긴다.
+    /// </summary>
+    private void Start()
+    {
+        _services.CheckSceneSetup(this);
         HideHighlight();
     }
+
+    #region 영웅 배치 (Public)
 
     /// <summary>
     /// 대기석 빈 칸에 영웅을 생성한다. 꽉 차면 false
@@ -179,60 +177,37 @@ public class CHeroBoard : MonoBehaviour
     }
 
     /// <summary>
-    /// 드래그 잠금을 잡는다. 다른 드래그가 진행 중이면 false (영웅 / 아이템 동시 드래그 방지)
+    /// 진영을 확장한다. 배치 가능 인원만 늘어나며 아군 그리드 칸 수를 넘지 않는다.
     /// </summary>
-    public bool TryAcquireDragLock(object owner)
+    public bool TryExpandField(int amount)
     {
-        if (owner == null || _dragLockOwner != null)
+        if (amount <= 0 || _fieldGrid == null)
         {
             return false;
         }
 
-        _dragLockOwner = owner;
+        int maxCells = _fieldGrid.Width * _fieldGrid.Height;
+
+        if (_maxFieldCount >= maxCells)
+        {
+            return false;
+        }
+
+        _maxFieldCount = Mathf.Min(_maxFieldCount + amount, maxCells);
+        OnMaxFieldCountChanged?.Invoke(_maxFieldCount);
         return true;
     }
 
-    /// <summary>
-    /// 잡고 있던 드래그 잠금을 푼다. 다른 대상이 잡은 잠금은 건드리지 않는다.
-    /// </summary>
-    public void ReleaseDragLock(object owner)
-    {
-        if (_dragLockOwner == owner)
-        {
-            _dragLockOwner = null;
-        }
-    }
+    #endregion
 
-    /// <summary>
-    /// 영웅 합성 규칙을 추가한다. (아이템이 넘칠 때 합성 막기 등)
-    /// </summary>
-    public void RegisterMergeRule(IHeroMergeRule rule)
-    {
-        if (rule != null && !_mergeRules.Contains(rule))
-        {
-            _mergeRules.Add(rule);
-        }
-    }
-
-    /// <summary>
-    /// 영웅 합성 규칙을 뺀다.
-    /// </summary>
-    public void UnregisterMergeRule(IHeroMergeRule rule)
-    {
-        _mergeRules.Remove(rule);
-    }
+    #region 영웅 드래그 (Public)
 
     /// <summary>
     /// 드래그를 시작할 수 있으면 시작한다.
     /// </summary>
     public bool TryBeginDrag(CHero hero)
     {
-        if (hero == null || _camera == null)
-        {
-            return false;
-        }
-
-        if (!hero.CurrentCell.IsValid)
+        if (hero == null || !_services.HasCamera || !hero.CurrentCell.IsValid)
         {
             return false;
         }
@@ -263,7 +238,7 @@ public class CHeroBoard : MonoBehaviour
         {
             return;
         }
-        
+
         Vector3 world = GetPointerWorld(screenPosition);
 
         // z는 유지 (2D 정렬은 sortingOrder로 처리)
@@ -300,61 +275,92 @@ public class CHeroBoard : MonoBehaviour
         FinishDrag(hero, default, EDropResult.Return);
     }
 
+    #endregion
+
+    #region IBoardServices / IHeroBoardEvents
+
     /// <summary>
-    /// 영웅을 대상 칸에 놓았을 때의 결과를 판정한다. (미리보기와 실제 실행이 같은 판정을 쓴다)
+    /// 영웅이 필드 칸에 배치되어 있는지 여부
     /// </summary>
-    public EDropResult Evaluate(CHero hero, SCellRef target)
+    public bool IsOnField(CHero hero)
     {
-        if (hero == null || !target.IsValid)
-        {
-            return EDropResult.Return;
-        }
+        return CBoardServices.IsOnField(hero);
+    }
 
-        SCellRef from = hero.CurrentCell;
+    /// <summary>
+    /// 화면 좌표를 그리드 평면(z = 0) 위의 월드 좌표로 바꾼다.
+    /// </summary>
+    public Vector3 GetPointerWorld(Vector2 screenPosition)
+    {
+        return _services.GetPointerWorld(screenPosition);
+    }
 
-        if (target.IsSame(from))
-        {
-            return EDropResult.Return;
-        }
+    /// <summary>
+    /// 월드 좌표가 속한 그리드(필드 → 대기석 순)의 칸을 찾는다.
+    /// </summary>
+    public SCellRef FindCell(Vector3 world)
+    {
+        return _services.FindCell(world);
+    }
 
-        bool isToField = target.Grid.GridType == EGridType.Field;
+    /// <summary>
+    /// 대상 칸에 결과 색으로 하이라이트를 표시한다.
+    /// </summary>
+    public void ShowHighlight(SCellRef target, EDropResult result)
+    {
+        _services.ShowHighlight(target, result);
+    }
 
-        // 전투 중엔 필드에 놓을 수 없다
-        if (_isBattle && isToField)
-        {
-            return EDropResult.Return;
-        }
+    /// <summary>
+    /// 하이라이트를 숨긴다.
+    /// </summary>
+    public void HideHighlight()
+    {
+        _services?.HideHighlight();
+    }
 
-        CHero other = target.Grid.GetHero(target.Cell);
-        CItem otherItem = target.Grid.GetItem(target.Cell);
+    /// <summary>
+    /// 드래그 잠금을 잡는다. 다른 드래그가 진행 중이면 false (영웅 / 아이템 동시 드래그 방지)
+    /// </summary>
+    public bool TryAcquireDragLock(object owner)
+    {
+        return _services.TryAcquireDragLock(owner);
+    }
 
-        if (other == null && otherItem == null)
-        {
-            // 대기석 → 필드 이동만 필드 수가 늘어난다 → 제한 확인
-            bool isFromField = from.Grid.GridType == EGridType.Field;
+    /// <summary>
+    /// 잡고 있던 드래그 잠금을 푼다.
+    /// </summary>
+    public void ReleaseDragLock(object owner)
+    {
+        _services.ReleaseDragLock(owner);
+    }
 
-            if (isToField && !isFromField && FieldCount >= _maxFieldCount)
-            {
-                return EDropResult.Return;
-            }
+    /// <summary>
+    /// 영웅 합성 규칙을 추가한다. (아이템이 넘칠 때 합성 막기 등)
+    /// </summary>
+    public void RegisterMergeRule(IHeroMergeRule rule)
+    {
+        _dropRule.AddMergeRule(rule);
+    }
 
-            return EDropResult.Move;
-        }
+    /// <summary>
+    /// 영웅 합성 규칙을 뺀다.
+    /// </summary>
+    public void UnregisterMergeRule(IHeroMergeRule rule)
+    {
+        _dropRule.RemoveMergeRule(rule);
+    }
 
-        // 아이템이 놓인 칸 (항상 대기석) → 대기석끼리만 자리 교체 (아이템은 필드에 놓을 수 없다)
-        if (other == null)
-        {
-            return from.Grid.GridType == EGridType.Bench ? EDropResult.Swap : EDropResult.Return;
-        }
+    #endregion
 
-        // 같은 영웅 + 같은 레벨 + 최대 레벨 미만 → 합성 (추가 규칙이 막으면 되돌림)
-        if (other.Data == hero.Data && other.Level == hero.Level && hero.Level < _maxLevel)
-        {
-            return PassesMergeRules(hero, other) ? EDropResult.Merge : EDropResult.Return;
-        }
+    #region 판정 / 실행 (Private)
 
-        // 다른 영웅 / 다른 레벨 / 최대 레벨 → 교체 (필드 수는 그대로)
-        return EDropResult.Swap;
+    /// <summary>
+    /// 현재 보드 상태로 드롭 결과를 판정한다. (판정 규칙은 CHeroDropRule)
+    /// </summary>
+    private EDropResult Evaluate(CHero hero, SCellRef target)
+    {
+        return _dropRule.Evaluate(hero, target, _isBattle, FieldCount, _maxFieldCount, _maxLevel);
     }
 
     /// <summary>
@@ -402,43 +408,11 @@ public class CHeroBoard : MonoBehaviour
                 break;
 
             case EDropResult.Swap:
-                if (other == null)
-                {
-                    // 아이템과 자리 교체 → 아이템이 영웅의 원래 칸으로 간다
-                    CItem otherItem = target.Grid.GetItem(target.Cell);
-                    target.Grid.ClearItem(target.Cell);
-                    from.Grid.ClearCell(from.Cell);
-                    from.Grid.SetItem(from.Cell, otherItem);
-                    target.Grid.SetHero(target.Cell, hero);
-                }
-                else
-                {
-                    from.Grid.SetHero(from.Cell, other);
-                    target.Grid.SetHero(target.Cell, hero);
-                }
-
-                CSfxPlayer.Play(_swapSfxId);
-                // 아이템과 교체한 경우 other 는 null
-                OnHeroSwapped?.Invoke(hero, other);
+                ExecuteSwap(hero, from, target, other);
                 break;
 
             case EDropResult.Merge:
-                CDataSO_Object_Player mergedData = hero.Data;
-                int mergedLevel = hero.Level + 1;
-
-                // 두 영웅이 사라지기 전에 알린다 (장착 아이템 회수 등)
-                OnHeroMerging?.Invoke(hero, other);
-
-                from.Grid.ClearCell(from.Cell);
-                target.Grid.ClearCell(target.Cell);
-                CPoolSpawner.Despawn(hero.gameObject);
-                CPoolSpawner.Despawn(other.gameObject);
-
-                // 결과는 놓인 칸에 생성 (아이템 이전은 OnHeroMerged 를 받은 쪽에서)
-                CHero mergedHero = CreateHero(mergedData, mergedLevel, target.Grid, target.Cell);
-
-                CSfxPlayer.Play(_mergeSfxId);
-                OnHeroMerged?.Invoke(mergedHero);
+                ExecuteMerge(hero, from, target, other);
                 break;
 
             default:
@@ -446,6 +420,53 @@ public class CHeroBoard : MonoBehaviour
                 from.Grid.SetHero(from.Cell, hero);
                 break;
         }
+    }
+
+    /// <summary>
+    /// 자리 교체. 상대가 아이템이면 아이템이 영웅의 원래 칸으로 간다.
+    /// </summary>
+    private void ExecuteSwap(CHero hero, SCellRef from, SCellRef target, CHero other)
+    {
+        if (other == null)
+        {
+            CItem otherItem = target.Grid.GetItem(target.Cell);
+            target.Grid.ClearItem(target.Cell);
+            from.Grid.ClearCell(from.Cell);
+            from.Grid.SetItem(from.Cell, otherItem);
+            target.Grid.SetHero(target.Cell, hero);
+        }
+        else
+        {
+            from.Grid.SetHero(from.Cell, other);
+            target.Grid.SetHero(target.Cell, hero);
+        }
+
+        CSfxPlayer.Play(_swapSfxId);
+        // 아이템과 교체한 경우 other 는 null
+        OnHeroSwapped?.Invoke(hero, other);
+    }
+
+    /// <summary>
+    /// 두 영웅을 없애고 놓인 칸에 한 단계 높은 영웅을 만든다.
+    /// </summary>
+    private void ExecuteMerge(CHero hero, SCellRef from, SCellRef target, CHero other)
+    {
+        CDataSO_Object_Player mergedData = hero.Data;
+        int mergedLevel = hero.Level + 1;
+
+        // 두 영웅이 사라지기 전에 알린다 (장착 아이템 회수 등)
+        OnHeroMerging?.Invoke(hero, other);
+
+        from.Grid.ClearCell(from.Cell);
+        target.Grid.ClearCell(target.Cell);
+        CPoolSpawner.Despawn(hero.gameObject);
+        CPoolSpawner.Despawn(other.gameObject);
+
+        // 결과는 놓인 칸에 생성 (아이템 이전은 OnHeroMerged 를 받은 쪽에서)
+        CHero mergedHero = CreateHero(mergedData, mergedLevel, target.Grid, target.Cell);
+
+        CSfxPlayer.Play(_mergeSfxId);
+        OnHeroMerged?.Invoke(mergedHero);
     }
 
     /// <summary>
@@ -472,157 +493,5 @@ public class CHeroBoard : MonoBehaviour
         return _defaultHeroPrefab;
     }
 
-    /// <summary>
-    /// 월드 좌표가 속한 그리드(필드 → 대기석 순)의 칸을 찾는다. 없으면 IsValid == false
-    /// </summary>
-    public SCellRef FindCell(Vector3 world)
-    {
-        if (TryFindCellInGrid(_fieldGrid, world, out SCellRef cell))
-        {
-            return cell;
-        }
-
-        if (TryFindCellInGrid(_benchGrid, world, out cell))
-        {
-            return cell;
-        }
-
-        return default;
-    }
-
-    /// <summary>
-    /// 그리드 하나에서 월드 좌표가 속한 칸을 찾는다.
-    /// </summary>
-    private bool TryFindCellInGrid(CHeroGrid grid, Vector3 world, out SCellRef cellRef)
-    {
-        cellRef = default;
-
-        if (grid == null)
-        {
-            return false;
-        }
-
-        if (!grid.TryWorldToCell(world, out Vector2Int cell))
-        {
-            return false;
-        }
-
-        cellRef = new SCellRef(grid, cell);
-        return true;
-    }
-
-    /// <summary>
-    /// 대상 칸에 결과 색으로 하이라이트를 표시한다.
-    /// </summary>
-    public void ShowHighlight(SCellRef target, EDropResult result)
-    {
-        if (_highlight == null)
-        {
-            return;
-        }
-
-        if (!target.IsValid)
-        {
-            _highlight.Hide();
-            return;
-        }
-
-        _highlight.Show(target.Grid.CellToWorld(target.Cell), target.Grid.CellSize, result);
-    }
-
-    /// <summary>
-    /// 하이라이트를 숨긴다.
-    /// </summary>
-    public void HideHighlight()
-    {
-        if (_highlight == null)
-        {
-            return;
-        }
-
-        _highlight.Hide();
-    }
-
-    /// <summary>
-    /// 다른 씬에 배치해도 동작하도록 필요한 준비물을 확인한다.
-    /// </summary>
-    private void CheckSceneSetup()
-    {
-        if (_camera == null)
-        {
-            Debug.LogWarning("[CHeroBoard] 카메라가 없습니다.", this);
-        }
-        else if (_camera.GetComponent<Physics2DRaycaster>() == null)
-        {
-            Debug.LogWarning("[CHeroBoard] 카메라에 Physics2DRaycaster 가 없어 드래그가 동작하지 않습니다.", this);
-        }
-
-        if (EventSystem.current == null)
-        {
-            Debug.LogWarning("[CHeroBoard] 씬에 EventSystem 이 없습니다.", this);
-        }
-
-        if (_fieldGrid == null || _benchGrid == null)
-        {
-            Debug.LogWarning("[CHeroBoard] 필드 / 대기석 그리드 참조가 비어 있습니다.", this);
-        }
-    }
-
-    /// <summary>
-    /// 영웅이 필드 칸에 배치되어 있는지 여부
-    /// </summary>
-    public bool IsOnField(CHero hero)
-    {
-        return hero != null && hero.CurrentCell.IsValid && hero.CurrentCell.Grid.GridType == EGridType.Field;
-    }
-
-    /// <summary>
-    /// 등록된 합성 규칙을 모두 통과하는지 확인한다.
-    /// </summary>
-    private bool PassesMergeRules(CHero hero, CHero other)
-    {
-        for (int i = 0; i < _mergeRules.Count; i++)
-        {
-            if (!_mergeRules[i].CanMerge(hero, other))
-            {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    /// <summary>
-    /// 진영을 확장합니다. 배치 가능 인원만 늘어나며 아군 그리드 칸 수를 넘지 않는다.
-    /// </summary>
-    public bool TryExpandField(int amount)
-    {
-        if (amount <= 0 || _fieldGrid == null)
-        {
-            return false;
-        }
-
-        int maxCells = _fieldGrid.Width * _fieldGrid.Height;
-
-        if (_maxFieldCount >= maxCells)
-        {
-            return false;
-        }
-
-        _maxFieldCount = Mathf.Min(_maxFieldCount + amount, maxCells);
-        OnMaxFieldCountChanged?.Invoke(_maxFieldCount);
-        return true;
-    }
-
-    /// <summary>
-    /// 화면 좌표를 그리드 평면(z = 0) 위의 월드 좌표로 바꿉니다.
-    /// </summary>
-    public Vector3 GetPointerWorld(Vector2 screenPosition)
-    {
-        // 카메라에서 z = 0 평면까지의 거리 → Orthographic / Perspective 모두 동작
-        float distance = -_camera.transform.position.z;
-        Vector3 world = _camera.ScreenToWorldPoint(new Vector3(screenPosition.x, screenPosition.y, distance));
-        world.z = 0f;
-        return world;
-    }  
+    #endregion
 }

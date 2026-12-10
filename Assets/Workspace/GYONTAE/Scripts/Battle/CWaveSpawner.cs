@@ -14,9 +14,6 @@ public class CWaveSpawner : MonoBehaviour
     // 현재 웨이브 번호 (0부터, 시작 전 -1)
     public int WaveIndex => _waveIndex;
 
-    // 전체 웨이브 수
-    public int WaveCount => _waves != null ? _waves.Length : 0;
-
     // 살아 있는 몬스터 목록 (읽기 전용)
     public IReadOnlyList<CMonster> Monsters => _monsters;
 
@@ -197,9 +194,12 @@ public class CWaveSpawner : MonoBehaviour
 
         GameObject go = CPoolSpawner.Spawn(prefab, _field.CellToWorld(battleCell), transform, _usePool);
 
+        // 몬스터 프리팹에 CMonster 가 있어야 싸운다 (영웅 프리팹의 CHeroCombat 과 같은 규칙)
         if (!go.TryGetComponent(out CMonster monster))
         {
-            monster = go.AddComponent<CMonster>();
+            Debug.LogWarning($"[Wave] {prefab.name} 에 CMonster 가 없어 소환을 건너뜁니다. (몬스터 프리팹 확인)", prefab);
+            CPoolSpawner.Despawn(go);
+            return;
         }
 
         monster.Init(data, info.Level, _field, battleCell);

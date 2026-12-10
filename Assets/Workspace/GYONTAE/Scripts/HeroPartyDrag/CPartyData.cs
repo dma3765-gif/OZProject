@@ -7,9 +7,6 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "PartyData", menuName = "Party Data/Test")]
 public class CPartyData : ScriptableObject
 {
-    // 파티 슬롯 수
-    public int SlotCount => _slotCount;
-
     // 파티에 등록된 영웅 수
     public int HeroCount
     {
@@ -174,6 +171,58 @@ public class CPartyData : ScriptableObject
         }
 
         return null;
+    }
+
+    /// <summary>
+    /// 슬롯 순서대로 영웅 ID 배열을 만든다. 빈 슬롯은 빈 문자열 (세이브 저장용)
+    /// </summary>
+    public string[] GetHeroIds()
+    {
+        string[] ids = new string[_slotCount];
+
+        for (int i = 0; i < ids.Length; i++)
+        {
+            CDataSO_Object_Player data = GetSlot(i);
+            ids[i] = data != null ? data.Id : "";
+        }
+
+        return ids;
+    }
+
+    /// <summary>
+    /// 저장된 영웅 ID 로 파티를 다시 채운다. 데이터베이스에 없는 ID 는 건너뛴다.
+    /// </summary>
+    public bool TryLoadFromIds(string[] ids, CDataBaseSO_Players database)
+    {
+        if (ids == null || database == null || _slots == null)
+        {
+            return false;
+        }
+
+        bool loaded = false;
+
+        for (int i = 0; i < ids.Length && i < _slots.Length; i++)
+        {
+            if (string.IsNullOrEmpty(ids[i]) || !database.TryGetData(ids[i], out CDataSO_Object_Player data))
+            {
+                continue;
+            }
+
+            if (IndexOf(data) >= 0)
+            {
+                continue;
+            }
+
+            _slots[i] = data;
+            loaded = true;
+        }
+
+        if (loaded)
+        {
+            OnPartyChanged?.Invoke();
+        }
+
+        return loaded;
     }
 
     /// <summary>
