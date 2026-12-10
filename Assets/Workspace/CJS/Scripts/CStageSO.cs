@@ -5,7 +5,7 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "StageSO", fileName = "Stage_")]
 public class CStageSO : ScriptableObject
 {
-    #region ¿­°ÅÇü ¹× ±¸Á¶Ã¼
+    #region ì—´ê±°í˜• ë° êµ¬ì¡°ì²´
     public enum EStageType
     {
         Normal = 0,
@@ -23,7 +23,7 @@ public class CStageSO : ScriptableObject
     [Serializable]
     public struct SStageEnemyInfo
     {
-        [Header("x¹üÀ§ 5 ~ 14, y¹üÀ§ 0 ~ 7")]
+        [Header("xë²”ìœ„ 5 ~ 14, yë²”ìœ„ 0 ~ 7")]
         public Vector2 _spwanPoint;
         public string _id;
         public int _level;
@@ -40,7 +40,7 @@ public class CStageSO : ScriptableObject
     #endregion
 
 
-    #region ÀÎ½ºÆåÅÍ
+    #region ì¸ìŠ¤íŽ™í„°
     [SerializeField] private string _name;
     [SerializeField] private EDifficult _difficult;
     [SerializeField] private int _clearGold;
@@ -48,14 +48,14 @@ public class CStageSO : ScriptableObject
     #endregion
 
 
-    #region ÇÁ·ÎÆÛÆ¼
+    #region í”„ë¡œí¼í‹°
     public string Name => _name;
     public EDifficult Difficult => _difficult;
     public int ClearGold => _clearGold;
     public SStageInfo[] StageInfos => _stageInfos;
     #endregion
 
-    #region public ¸Þ¼Òµå
+    #region public ë©”ì†Œë“œ
     public void SetDifficult(EDifficult difficult)
     {
         _difficult = difficult;

@@ -8,14 +8,14 @@ public class CUniTaskOnes
     private CancellationTokenSource _cts;
 
     /// <summary>
-    /// À¯´ÏÅ×½ºÅ© ½ÃÀÛ ÇÔ¼ö. ¶÷´Ù½Ä.
+    /// ìœ ë‹ˆí…ŒìŠ¤í¬ ì‹œì‘ í•¨ìˆ˜. ëŒë‹¤ì‹.
     /// </summary>
     /// <param name="sequence"></param>
     public void Run(Func<CancellationToken, UniTask> sequence)
     {
         if (_cts != null)
         {
-            // ÀÛ¾÷À» Ãë¼ÒÇÏ°í »õ·Î ½ÃÀÛÇÒÁö, ÀÛ¾÷ÁßÀÌ¸é ¹«½ÃÇÒÁö ¼±ÅÃ
+            // ì‘ì—…ì„ ì·¨ì†Œí•˜ê³  ìƒˆë¡œ ì‹œì‘í• ì§€, ì‘ì—…ì¤‘ì´ë©´ ë¬´ì‹œí• ì§€ ì„ íƒ
             //Cancel();
             return;
         }
@@ -24,7 +24,7 @@ public class CUniTaskOnes
         Runner(sequence, _cts.Token).Forget();
     }
 
-    // ½ÇÁ¦ ºñµ¿±â ÀÛ¾÷
+    // ì‹¤ì œ ë¹„ë™ê¸° ì‘ì—…
     private async UniTask Runner
         (
         Func<CancellationToken, UniTask> sequence,
@@ -34,7 +34,7 @@ public class CUniTaskOnes
 
         try
         {
-            // ÇÔ¼ö ½ÇÇà
+            // í•¨ìˆ˜ ì‹¤í–‰
             if (sequence != null)
             {
                 await sequence(ct);
@@ -42,7 +42,7 @@ public class CUniTaskOnes
         }
         catch (OperationCanceledException)
         {
-            // Ãë¼Ò ½Ã ¿©±â·Î µé¾î¿È
+            // ì·¨ì†Œ ì‹œ ì—¬ê¸°ë¡œ ë“¤ì–´ì˜´
         }
         catch (Exception ex)
         {
@@ -50,13 +50,13 @@ public class CUniTaskOnes
         }
         finally
         {
-            // ¿À·ù°¡ ¹ß»ıÇØµµ ³¡³ª¸é ÅäÅ« ¹İ³³
+            // ì˜¤ë¥˜ê°€ ë°œìƒí•´ë„ ëë‚˜ë©´ í† í° ë°˜ë‚©
             Cancel();
         }
     }
 
     /// <summary>
-    /// À¯´ÏÅ×½ºÅ© Ãë¼Ò ¹× Á¤¸®
+    /// ìœ ë‹ˆí…ŒìŠ¤í¬ ì·¨ì†Œ ë° ì •ë¦¬
     /// </summary>
     public void Cancel()
     {

@@ -1,35 +1,35 @@
 using System;
 
 /// <summary>
-/// °ñµå¿Í ÀºÈ­¸¦ °ü¸®ÇÏ´Â ¸Å´ÏÀú
+/// ê³¨ë“œì™€ ì€í™”ë¥¼ ê´€ë¦¬í•˜ëŠ” ë§¤ë‹ˆì €
 /// </summary>
 public class CurrencyManager : PersistentSingleton<CurrencyManager>
 {
-    #region ¼Ó¼º
+    #region ì†ì„±
 
     public int Gold => _gold;
     public int Silver => _silver;
 
     #endregion
 
-    #region ÀÌº¥Æ®
+    #region ì´ë²¤íŠ¸
 
     public event Action<int> OnGoldChanged;
     public event Action<int> OnSilverChanged;
 
     #endregion
 
-    #region ³»ºÎ º¯¼ö
+    #region ë‚´ë¶€ ë³€ìˆ˜
 
     private int _gold;
     private int _silver;
 
     #endregion
 
-    #region Ä¿½ºÅÒ ¸Ş¼Òµå (Public)
+    #region ì»¤ìŠ¤í…€ ë©”ì†Œë“œ (Public)
 
     /// <summary>
-    /// °ñµå¸¦ Áõ°¡
+    /// ê³¨ë“œë¥¼ ì¦ê°€
     /// </summary>
     public bool AddGold(int amount)
     {
@@ -44,7 +44,7 @@ public class CurrencyManager : PersistentSingleton<CurrencyManager>
     }
 
     /// <summary>
-    /// °ñµå¸¦ Â÷°¨
+    /// ê³¨ë“œë¥¼ ì°¨ê°
     /// </summary>
     public bool TrySpendGold(int amount)
     {
@@ -59,7 +59,7 @@ public class CurrencyManager : PersistentSingleton<CurrencyManager>
     }
 
     /// <summary>
-    /// ½ºÅ×ÀÌÁö ½ÃÀÛ ÀºÈ­¸¦ ¼³Á¤
+    /// ìŠ¤í…Œì´ì§€ ì‹œì‘ ì€í™”ë¥¼ ì„¤ì •
     /// </summary>
     public void InitializeSilver(int amount)
     {
@@ -68,7 +68,7 @@ public class CurrencyManager : PersistentSingleton<CurrencyManager>
     }
 
     /// <summary>
-    /// ÀºÈ­¸¦ Áõ°¡
+    /// ì€í™”ë¥¼ ì¦ê°€
     /// </summary>
     public bool AddSilver(int amount)
     {
@@ -83,7 +83,7 @@ public class CurrencyManager : PersistentSingleton<CurrencyManager>
     }
 
     /// <summary>
-    /// ÀºÈ­¸¦ Â÷°¨
+    /// ì€í™”ë¥¼ ì°¨ê°
     /// </summary>
     public bool TrySpendSilver(int amount)
     {

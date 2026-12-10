@@ -3,7 +3,7 @@ using UnityEngine;
 #region Enum
 
 /// <summary>
-/// ½ºÅ³ È¿°ú Á¾·ù
+/// ìŠ¤í‚¬ íš¨ê³¼ ì¢…ë¥˜
 /// </summary>
 public enum ESkillEffect
 {
@@ -19,21 +19,21 @@ public enum ESkillEffect
 [CreateAssetMenu(fileName = "SOSkill", menuName = "OZ Project/Combat/Passive Skill")]
 public sealed class CDataSO_Object_Skill : ScriptableObject
 {
-    #region ÀÎ½ºÆåÅÍ
+    #region ì¸ìŠ¤íŽ™í„°
 
-    [Header("±âº» Á¤º¸")]
+    [Header("ê¸°ë³¸ ì •ë³´")]
     [SerializeField] private string _displayName;
     [SerializeField] private ESkillEffect _effect;
     [SerializeField, Min(0.05f)] private float _intervalSeconds = 4f;
 
-    [Header("ÀÏ¹Ý ½ºÅ³")]
+    [Header("ì¼ë°˜ ìŠ¤í‚¬")]
     [SerializeField, Min(1)] private int _forwardRange = 3;
     [SerializeField, Min(0)] private int _areaRadius = 0;
     [SerializeField, Min(0)] private float _durationSeconds = 1f;
     [SerializeField, Min(0)]
     private float[] _bonusPowerByStar = { 10f, 15f, 20f, 25f, 30f, 35f };
 
-    [Header("¼ºÀå ½ºÅ³")]
+    [Header("ì„±ìž¥ ìŠ¤í‚¬")]
     [SerializeField, Min(1)]
     private int _castsToEvolve = 3;
     [SerializeField] private string _evolvedDisplayName;
@@ -46,7 +46,7 @@ public sealed class CDataSO_Object_Skill : ScriptableObject
 
     #endregion
 
-    #region ¼Ó¼º
+    #region ì†ì„±
 
     public string DisplayName => _displayName;
     public ESkillEffect Effect => _effect;

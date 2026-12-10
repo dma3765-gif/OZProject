@@ -3,44 +3,49 @@ using UnityEngine.UI;
 
 
 /// <summary>
-/// Å¸ÀÌÆ² ¹öÆ° ÀÌº¥Æ®¿Í ¾À ÀÌµ¿ Ã³¸®
+/// íƒ€ì´í‹€ ë²„íŠ¼ ì´ë²¤íŠ¸ì™€ ì”¬ ì´ë™ ì²˜ë¦¬
 /// </summary>
 public sealed class TitleSceneController : MonoBehaviour
 {
-    #region ÀÎ½ºÆåÅÍ
+    #region ì¸ìŠ¤í™í„°
 
-    [Header("Å¸ÀÌÆ² ¹öÆ°")]
+    [Header("íƒ€ì´í‹€ ë²„íŠ¼")]
     [SerializeField] private Button _startButton;
     [SerializeField] private Button _settingsButton;
     [SerializeField] private Button _quitButton;
 
     #endregion
 
-    #region ÀÌº¥Æ® ÇÔ¼ö
+    #region ì´ë²¤íŠ¸ í•¨ìˆ˜
+
+    private void Start()
+    {
+        AudioManager.Instance.Play(AudioKey.Title);
+    }
 
     /// <summary>
-    /// È°¼ºÈ­ ½Ã Å¸ÀÌÆ² ¹öÆ° ÀÌº¥Æ® µî·Ï
+    /// í™œì„±í™” ì‹œ íƒ€ì´í‹€ ë²„íŠ¼ ì´ë²¤íŠ¸ ë“±ë¡
     /// </summary>
     private void OnEnable()
     {
         if (_startButton != null)
             _startButton.onClick.AddListener(OnStartButtonClicked);
         else
-            TraceEx.Log("[TitleSceneController] ½ÃÀÛ ¹öÆ° ¿¬°á ¾øÀ½", 2);
+            TraceEx.Log("[TitleSceneController] ì‹œì‘ ë²„íŠ¼ ì—°ê²° ì—†ìŒ", 2);
 
         if (_settingsButton != null)
             _settingsButton.onClick.AddListener(OnSettingsButtonClicked);
         else
-            TraceEx.Log("[TitleSceneController] ¼³Á¤ ¹öÆ° ¿¬°á ¾øÀ½", 2);
+            TraceEx.Log("[TitleSceneController] ì„¤ì • ë²„íŠ¼ ì—°ê²° ì—†ìŒ", 2);
 
         if (_quitButton != null)
             _quitButton.onClick.AddListener(OnQuitButtonClicked);
         else
-            TraceEx.Log("[TitleSceneController] Á¾·á ¹öÆ° ¿¬°á ¾øÀ½", 2);
+            TraceEx.Log("[TitleSceneController] ì¢…ë£Œ ë²„íŠ¼ ì—°ê²° ì—†ìŒ", 2);
     }
 
     /// <summary>
-    /// ºñÈ°¼ºÈ­ ½Ã Å¸ÀÌÆ² ¹öÆ° ÀÌº¥Æ® ÇØÁ¦
+    /// ë¹„í™œì„±í™” ì‹œ íƒ€ì´í‹€ ë²„íŠ¼ ì´ë²¤íŠ¸ í•´ì œ
     /// </summary>
     private void OnDisable()
     {
@@ -54,14 +59,15 @@ public sealed class TitleSceneController : MonoBehaviour
 
     #endregion
 
-    #region Ä¿½ºÅÒ ¸Ş¼Òµå (Public)
+    #region ì»¤ìŠ¤í…€ ë©”ì†Œë“œ (Public)
 
     /// <summary>
-    /// ½ÃÀÛ ¹öÆ° Å¬¸¯ ½Ã ¸ŞÀÎ ¾ÀÀ¸·Î ÀÌµ¿
+    /// ì‹œì‘ ë²„íŠ¼ í´ë¦­ ì‹œ ë©”ì¸ ì”¬ìœ¼ë¡œ ì´ë™
     /// </summary>
     public void OnStartButtonClicked()
     {
-        TraceEx.Log("[TitleSceneController] ½ÃÀÛ ¹öÆ° Å¬¸¯", 2);
+        PlayButtonClickSound();
+        TraceEx.Log("[TitleSceneController] ì‹œì‘ ë²„íŠ¼ í´ë¦­", 2);
 
         if (SceneTransitionManager.HasInstance)
         {
@@ -69,32 +75,39 @@ public sealed class TitleSceneController : MonoBehaviour
             return;
         }
 
-        TraceEx.Log("[TitleSceneController] SceneTransitionManager ÀÎ½ºÅÏ½º ¾øÀ½", 2);
+        TraceEx.Log("[TitleSceneController] SceneTransitionManager ì¸ìŠ¤í„´ìŠ¤ ì—†ìŒ", 2);
     }
 
     /// <summary>
-    /// ¼³Á¤ ¹öÆ° Å¬¸¯ ½Ã °ø¿ë ¼³Á¤Ã¢ È£Ãâ À§Ä¡
+    /// ì„¤ì • ë²„íŠ¼ í´ë¦­ ì‹œ ê³µìš© ì„¤ì •ì°½ í˜¸ì¶œ ìœ„ì¹˜
     /// </summary>
     public void OnSettingsButtonClicked()
     {
-        TraceEx.Log("[TitleSceneController] ¼³Á¤ ¹öÆ° Å¬¸¯", 2);
+        PlayButtonClickSound();
+        TraceEx.Log("[TitleSceneController] ì„¤ì • ë²„íŠ¼ í´ë¦­", 2);
 
-        // ¼³Á¤Ã¢ ÇÁ¸®ÆÕ ¿¬°á ¿¹Á¤
+        // ì„¤ì •ì°½ í”„ë¦¬íŒ¹ ì—°ê²° ì˜ˆì •
         // Instantiate(_settingsWindowPrefab, _settingsWindowParent);
     }
 
     /// <summary>
-    /// Á¾·á ¹öÆ° Å¬¸¯ ½Ã ¿¡µğÅÍ ¶Ç´Â ºôµå Á¾·á
+    /// ì¢…ë£Œ ë²„íŠ¼ í´ë¦­ ì‹œ ì—ë””í„° ë˜ëŠ” ë¹Œë“œ ì¢…ë£Œ
     /// </summary>
     public void OnQuitButtonClicked()
     {
-        TraceEx.Log("[TitleSceneController] Á¾·á ¹öÆ° Å¬¸¯", 2);
+        PlayButtonClickSound();
+        TraceEx.Log("[TitleSceneController] ì¢…ë£Œ ë²„íŠ¼ í´ë¦­", 2);
 
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #else
             Application.Quit();
 #endif
+    }
+
+    public void PlayButtonClickSound()
+    {
+        AudioManager.Instance.Play(AudioKey.UIButton01);
     }
 
     #endregion

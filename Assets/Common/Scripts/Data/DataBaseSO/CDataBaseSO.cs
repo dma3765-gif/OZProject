@@ -16,23 +16,23 @@ public class CDataBaseSO<T> : ScriptableObject, ISerializationCallbackReceiver w
     public T this[int index] => _datas[index];
 
     /// <summary>
-    /// °Ë»ö ÈÄ µ¥ÀÌÅÍ °Ë»ö ¼º°ø ¿©ºÎ¸¦ ¹İÈ¯
+    /// ê²€ìƒ‰ í›„ ë°ì´í„° ê²€ìƒ‰ ì„±ê³µ ì—¬ë¶€ë¥¼ ë°˜í™˜
     /// </summary>
-    /// <param name="id">id·Î °Ë»ö</param>
-    /// <param name="data">°Ë»öÇÑ µ¥ÀÌÅÍ</param>
+    /// <param name="id">idë¡œ ê²€ìƒ‰</param>
+    /// <param name="data">ê²€ìƒ‰í•œ ë°ì´í„°</param>
     /// <returns></returns>
     public bool TryGetData(string id, out T data)
     {
-        // ¸®ÅÏ ÇÏ±â Àü¿¡ È®ÀÎ
+        // ë¦¬í„´ í•˜ê¸° ì „ì— í™•ì¸
         EnsureLookup();
 
         return _lookup.TryGetValue(id, out data);
     }
 
-    // µñ¼Å³Ê¸®¸¦ Áö¿ì°í »õ·Î °»½Å
+    // ë”•ì…”ë„ˆë¦¬ë¥¼ ì§€ìš°ê³  ìƒˆë¡œ ê°±ì‹ 
     private void EnsureLookup()
     {
-        // ÀÌ¹Ì ÃÖ½Å
+        // ì´ë¯¸ ìµœì‹ 
         if (!_isDirty && _lookup != null)
         {
             return;
@@ -57,7 +57,7 @@ public class CDataBaseSO<T> : ScriptableObject, ISerializationCallbackReceiver w
         _isDirty = false;
     }
 
-    // µ¥ÀÌÅÍ ¸ñ·ÏÀÇ º¯È­ °¨Áö
+    // ë°ì´í„° ëª©ë¡ì˜ ë³€í™” ê°ì§€
     protected virtual void OnValidate()
     {
         HashSet<string> ids = new HashSet<string>();
@@ -75,13 +75,13 @@ public class CDataBaseSO<T> : ScriptableObject, ISerializationCallbackReceiver w
 
             if (string.IsNullOrWhiteSpace(id))
             {
-                Debug.LogWarning($"{name} / {i}¹øÂ° Data.Id°¡ ºñ¾îÀÖÀ½");
+                Debug.LogWarning($"{name} / {i}ë²ˆì§¸ Data.Idê°€ ë¹„ì–´ìˆìŒ");
                 continue;
             }
 
             if (!ids.Add(id))
             {
-                Debug.LogWarning($"{name} / Áßº¹ {id} ¹ß°ßµÊ");
+                Debug.LogWarning($"{name} / ì¤‘ë³µ {id} ë°œê²¬ë¨");
             }
         }
 

@@ -3,24 +3,24 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "DataSO/Object/Enemy", fileName = "DataObject_Enemy_")]
 public class CDataSO_Object_Enemy : CDataSO_Object
 {
-    #region ÀÎ½ºÆåÅÍ
-    [Header("ÇØ´ç ¿ÀºêÁ§Æ® ÇÁ¸®ÆÕ")]
+    #region ì¸ìŠ¤í™í„°
+    [Header("í•´ë‹¹ ì˜¤ë¸Œì íŠ¸ í”„ë¦¬íŒ¹")]
     [SerializeField] private GameObject _prefab;
 
-    [Header("·¹º§ ´ç ¹èÀ²")]
+    [Header("ë ˆë²¨ ë‹¹ ë°°ìœ¨")]
     [SerializeField, Min(0f)] private float _multiply;
 
-    [Header("½ºÅ³")]
+    [Header("ìŠ¤í‚¬")]
     [SerializeField] private CDataSO_Object_Skill _skill;
 
-    [Header("±âº» ½ºÅÈ")]
+    [Header("ê¸°ë³¸ ìŠ¤íƒ¯")]
     [SerializeField] private SStatData _statData;
 
-    [Header("¸®¼Ò½º")]
+    [Header("ë¦¬ì†ŒìŠ¤")]
     [SerializeField] private Sprite _sprite;
     #endregion
 
-    #region ÇÁ·ÎÆÛÆ¼
+    #region í”„ë¡œí¼í‹°
     public GameObject Prefab => _prefab;
     public float Multiply => _multiply;
     public SStatData StatData => _statData;
