@@ -47,6 +47,7 @@ public class CBattleHUDBinder : MonoBehaviour
 
         _runner.OnRoundChanged += HandleRoundChanged;
         _runner.OnLivesChanged += HandleLivesChanged;
+        _runner.OnStageCleared += HandleStageCleared;
     }
 
     /// <summary>
@@ -101,6 +102,7 @@ public class CBattleHUDBinder : MonoBehaviour
 
         _runner.OnRoundChanged -= HandleRoundChanged;
         _runner.OnLivesChanged -= HandleLivesChanged;
+        _runner.OnStageCleared -= HandleStageCleared;
     }
 
     /// <summary>
@@ -134,8 +136,31 @@ public class CBattleHUDBinder : MonoBehaviour
             return;
         }
 
-        _hud.SetStageRound(_runner.StageNumber, _runner.RoundIndex + 1, _runner.RoundCount, _runner.Stage.ClearGold);
+        _hud.SetStageRound(_runner.StageNumber, _runner.RoundIndex + 1, _runner.RoundCount);
         _hud.SetNextActionPreview(ToNextAction(_runner.GetNextRoundType()));
+    }
+
+    private void HandleStageCleared(int clearGold)
+    {
+        if (_hud == null || _runner == null || _runner.Stage == null)
+        {
+            return;
+        }
+
+        _hud.ShowStageClearPopup(_runner.RoundCount, ToDifficultyLabel(_runner.Stage.Difficult), clearGold);
+    }
+
+    private static string ToDifficultyLabel(CStageSO.EDifficult difficult)
+    {
+        switch (difficult)
+        {
+            case CStageSO.EDifficult.Easy:
+                return "난이도 쉬움";
+            case CStageSO.EDifficult.Hard:
+                return "난이도 어려움";
+            default:
+                return "난이도 보통";
+        }
     }
 
     /// <summary>
