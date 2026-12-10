@@ -182,6 +182,10 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
         }
     }
 
+    /// <summary>
+    /// 스테이지 정보 배틀씬에 전달용 저장
+    /// </summary>
+    /// <param name="stage"></param>
     public void SetStageSO(CStageSO stage)
     {
         _selectedStageSO = stage;
