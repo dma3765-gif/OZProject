@@ -2,23 +2,23 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// ¿µ¿õ ¸ñ·Ï Ä«µå. µå·¡±× / ¿ìÅ¬¸¯ Àü´ŞÀº CPartyDragSourceUI, ÆÄÆ¼¿¡ ÀÖ´Â ¿µ¿õÀº Èå¸®°Ô Ç¥½ÃÇÑ´Ù.
+/// ì˜ì›… ëª©ë¡ ì¹´ë“œ. ë“œë˜ê·¸ / ìš°í´ë¦­ ì „ë‹¬ì€ CPartyDragSourceUI, íŒŒí‹°ì— ìˆëŠ” ì˜ì›…ì€ íë¦¬ê²Œ í‘œì‹œí•œë‹¤.
 /// </summary>
 public class CHeroCardUI : CPartyDragSourceUI
 {
-    [Header("UI ÂüÁ¶")]
+    [Header("UI ì°¸ì¡°")]
     [SerializeField] private Image _icon;
     [SerializeField] private Text _nameText;
     [SerializeField] private CanvasGroup _canvasGroup;
 
-    [Header("Ç¥½Ã ¼³Á¤")]
+    [Header("í‘œì‹œ ì„¤ì •")]
     [SerializeField] private float _inPartyAlpha = 0.4f;
 
-    // ¸ñ·Ï¿¡¼­ µç ¿µ¿õ ¡æ Ãâ¹ß ½½·Ô ¾øÀ½
+    // ëª©ë¡ì—ì„œ ë“  ì˜ì›… â†’ ì¶œë°œ ìŠ¬ë¡¯ ì—†ìŒ
     protected override int DragFromSlot => -1;
 
     /// <summary>
-    /// Ä«µå¿¡ ¿µ¿õ µ¥ÀÌÅÍ¸¦ ¼³Á¤ÇÑ´Ù.
+    /// ì¹´ë“œì— ì˜ì›… ë°ì´í„°ë¥¼ ì„¤ì •í•œë‹¤.
     /// </summary>
     public void Init(CPartyManagerUI manager, CDataSO_Object_Player data)
     {
@@ -37,7 +37,7 @@ public class CHeroCardUI : CPartyDragSourceUI
     }
 
     /// <summary>
-    /// ÆÄÆ¼ µî·Ï ¿©ºÎ¿¡ µû¶ó Ä«µå¸¦ Èå¸®°Ô Ç¥½ÃÇÑ´Ù.
+    /// íŒŒí‹° ë“±ë¡ ì—¬ë¶€ì— ë”°ë¼ ì¹´ë“œë¥¼ íë¦¬ê²Œ í‘œì‹œí•œë‹¤.
     /// </summary>
     public void SetInParty(bool isInParty)
     {

@@ -1,18 +1,18 @@
 using UnityEngine;
 
 /// <summary>
-/// ¿µ¿õ µå·¡±× ÀÔ·ÂÀ» º¸µå¿¡ Àü´ŞÇÑ´Ù. (ÀÔ·Â °øÅë Ã³¸®´Â CDraggableBase, ÆÇÁ¤ / ½ÇÇàÀº CHeroBoard)
+/// ì˜ì›… ë“œë˜ê·¸ ì…ë ¥ì„ ë³´ë“œì— ì „ë‹¬í•œë‹¤. (ì…ë ¥ ê³µí†µ ì²˜ë¦¬ëŠ” CDraggableBase, íŒì • / ì‹¤í–‰ì€ CHeroBoard)
 /// </summary>
 [RequireComponent(typeof(CHero))]
 public class CDraggableHero : CDraggableBase
 {
     private CHero _hero;
 
-    // ÀÔ·ÂÀ» Àü´ŞÇÒ º¸µå°¡ ¿¬°áµÇ¾î ÀÖ´ÂÁö
+    // ì…ë ¥ì„ ì „ë‹¬í•  ë³´ë“œê°€ ì—°ê²°ë˜ì–´ ìˆëŠ”ì§€
     protected override bool HasBoard => _hero.Board != null;
 
     /// <summary>
-    /// ¿µ¿õ ÄÄÆ÷³ÍÆ®¸¦ Ä³½ÌÇÑ´Ù.
+    /// ì˜ì›… ì»´í¬ë„ŒíŠ¸ë¥¼ ìºì‹±í•œë‹¤.
     /// </summary>
     private void Awake()
     {
@@ -20,7 +20,7 @@ public class CDraggableHero : CDraggableBase
     }
 
     /// <summary>
-    /// º¸µå¿¡ µå·¡±× ½ÃÀÛÀ» ¿äÃ»ÇÑ´Ù.
+    /// ë³´ë“œì— ë“œë˜ê·¸ ì‹œì‘ì„ ìš”ì²­í•œë‹¤.
     /// </summary>
     protected override bool TryBeginDrag()
     {
@@ -28,7 +28,7 @@ public class CDraggableHero : CDraggableBase
     }
 
     /// <summary>
-    /// º¸µå¿¡ µå·¡±× Áß Æ÷ÀÎÅÍ À§Ä¡¸¦ Àü´ŞÇÑ´Ù.
+    /// ë³´ë“œì— ë“œë˜ê·¸ ì¤‘ í¬ì¸í„° ìœ„ì¹˜ë¥¼ ì „ë‹¬í•œë‹¤.
     /// </summary>
     protected override void UpdateDrag(Vector2 screenPosition)
     {
@@ -36,7 +36,7 @@ public class CDraggableHero : CDraggableBase
     }
 
     /// <summary>
-    /// º¸µå¿¡ µå·¡±× Á¾·á À§Ä¡¸¦ Àü´ŞÇÑ´Ù.
+    /// ë³´ë“œì— ë“œë˜ê·¸ ì¢…ë£Œ ìœ„ì¹˜ë¥¼ ì „ë‹¬í•œë‹¤.
     /// </summary>
     protected override void EndDrag(Vector2 screenPosition)
     {
@@ -44,7 +44,7 @@ public class CDraggableHero : CDraggableBase
     }
 
     /// <summary>
-    /// º¸µå¿¡ µå·¡±× Ãë¼Ò¸¦ ¿äÃ»ÇÑ´Ù.
+    /// ë³´ë“œì— ë“œë˜ê·¸ ì·¨ì†Œë¥¼ ìš”ì²­í•œë‹¤.
     /// </summary>
     protected override void CancelDrag()
     {

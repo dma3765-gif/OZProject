@@ -3,60 +3,60 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// ÀüÅõ ÁøÇà »óÅÂ
+/// ì „íˆ¬ ì§„í–‰ ìƒíƒœ
 /// </summary>
 public enum EBattleState
 {
     /// <summary>
-    /// ÀüÅõ ½ÃÀÛ Àü (¹èÄ¡ ´Ü°è)
+    /// ì „íˆ¬ ì‹œì‘ ì „ (ë°°ì¹˜ ë‹¨ê³„)
     /// </summary>
     Ready = 0,
 
     /// <summary>
-    /// ÀüÅõ Áß
+    /// ì „íˆ¬ ì¤‘
     /// </summary>
     Playing,
 
     /// <summary>
-    /// ¸ğµç ¿şÀÌºê Ã³Ä¡
+    /// ëª¨ë“  ì›¨ì´ë¸Œ ì²˜ì¹˜
     /// </summary>
     Win,
 
     /// <summary>
-    /// ÇÊµå ¿µ¿õ Àü¸ê
+    /// í•„ë“œ ì˜ì›… ì „ë©¸
     /// </summary>
     Lose
 }
 
 /// <summary>
-/// ÀüÅõ ÁøÇà ´ã´ç. ¿µ¿õ ¼öÁı, À¯´Ö °»½Å ¼ø¼­, ½ÂÆĞ ÆÇÁ¤¸¸ ¸Ã°í ¿şÀÌºê / ¸ó½ºÅÍ´Â CWaveSpawner ¿¡ ¸Ã±ä´Ù.
+/// ì „íˆ¬ ì§„í–‰ ë‹´ë‹¹. ì˜ì›… ìˆ˜ì§‘, ìœ ë‹› ê°±ì‹  ìˆœì„œ, ìŠ¹íŒ¨ íŒì •ë§Œ ë§¡ê³  ì›¨ì´ë¸Œ / ëª¬ìŠ¤í„°ëŠ” CWaveSpawner ì— ë§¡ê¸´ë‹¤.
 /// </summary>
 public class CBattleManager : MonoBehaviour
 {
-    // ÇöÀç ÀüÅõ »óÅÂ
+    // í˜„ì¬ ì „íˆ¬ ìƒíƒœ
     public EBattleState State => _state;
 
-    // ÇöÀç ½ºÅ×ÀÌÁö
+    // í˜„ì¬ ìŠ¤í…Œì´ì§€
     public CStageData Stage => _stage;
 
-    // ÇöÀç ¿şÀÌºê ¹øÈ£ (0ºÎÅÍ, ½ÃÀÛ Àü -1)
+    // í˜„ì¬ ì›¨ì´ë¸Œ ë²ˆí˜¸ (0ë¶€í„°, ì‹œì‘ ì „ -1)
     public int WaveIndex => _spawner != null ? _spawner.WaveIndex : -1;
 
-    // »ì¾Æ ÀÖ´Â ¸ó½ºÅÍ ¼ö
+    // ì‚´ì•„ ìˆëŠ” ëª¬ìŠ¤í„° ìˆ˜
     public int AliveMonsterCount => _spawner != null ? _spawner.AliveMonsterCount : 0;
 
-    // »óÅÂ°¡ ¹Ù²î¾úÀ» ¶§ (ÀÌÀü, ÇöÀç)
+    // ìƒíƒœê°€ ë°”ë€Œì—ˆì„ ë•Œ (ì´ì „, í˜„ì¬)
     public event Action<EBattleState, EBattleState> OnStateChanged;
 
-    [Header("ÂüÁ¶")]
+    [Header("ì°¸ì¡°")]
     [SerializeField] private CHeroBoard _board;
     [SerializeField] private CHeroGrid _fieldGrid;
     [SerializeField] private CWaveSpawner _spawner;
 
-    [Header("½ºÅ×ÀÌÁö")]
+    [Header("ìŠ¤í…Œì´ì§€")]
     [SerializeField] private CStageData _stage;
 
-    [Header("µğ¹ö±×")]
+    [Header("ë””ë²„ê·¸")]
     [SerializeField] private bool _logState = true;
     [SerializeField] private bool _showSpawnGizmo = true;
 
@@ -66,7 +66,7 @@ public class CBattleManager : MonoBehaviour
     private EBattleState _state = EBattleState.Ready;
 
     /// <summary>
-    /// °°Àº ¿ÀºêÁ§Æ®ÀÇ ¿şÀÌºê ½ºÆ÷³Ê¸¦ Ã£¾Æ µÓ´Ï´Ù.
+    /// ê°™ì€ ì˜¤ë¸Œì íŠ¸ì˜ ì›¨ì´ë¸Œ ìŠ¤í¬ë„ˆë¥¼ ì°¾ì•„ ë‘¡ë‹ˆë‹¤.
     /// </summary>
     private void Awake()
     {
@@ -77,7 +77,7 @@ public class CBattleManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ÀüÅõ ÁßÀÌ¸é ¼ÒÈ¯ ¡æ À¯´Ö °»½Å ¡æ ½ÂÆĞ ÆÇÁ¤ ¼ø¼­·Î ÁøÇàÇÕ´Ï´Ù. (½ÃÀÛ ÀÔ·ÂÀº UI / Å×½ºÅÍ°¡ StartBattle È£Ãâ)
+    /// ì „íˆ¬ ì¤‘ì´ë©´ ì†Œí™˜ â†’ ìœ ë‹› ê°±ì‹  â†’ ìŠ¹íŒ¨ íŒì • ìˆœì„œë¡œ ì§„í–‰í•©ë‹ˆë‹¤. (ì‹œì‘ ì…ë ¥ì€ UI / í…ŒìŠ¤í„°ê°€ StartBattle í˜¸ì¶œ)
     /// </summary>
     private void Update()
     {
@@ -94,7 +94,7 @@ public class CBattleManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ¿µ¿õ »ç¸Á ±¸µ¶À» ÇØÁ¦ÇÕ´Ï´Ù.
+    /// ì˜ì›… ì‚¬ë§ êµ¬ë…ì„ í•´ì œí•©ë‹ˆë‹¤.
     /// </summary>
     private void OnDestroy()
     {
@@ -102,7 +102,7 @@ public class CBattleManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ¼±ÅÃÇßÀ» ¶§ ÇöÀç ½ºÅ×ÀÌÁöÀÇ ¼ÒÈ¯ À§Ä¡¸¦ ¾À ºä¿¡ Ç¥½ÃÇÕ´Ï´Ù. (¿şÀÌºê¸¶´Ù »öÀÌ ´Ù¸§)
+    /// ì„ íƒí–ˆì„ ë•Œ í˜„ì¬ ìŠ¤í…Œì´ì§€ì˜ ì†Œí™˜ ìœ„ì¹˜ë¥¼ ì”¬ ë·°ì— í‘œì‹œí•©ë‹ˆë‹¤. (ì›¨ì´ë¸Œë§ˆë‹¤ ìƒ‰ì´ ë‹¤ë¦„)
     /// </summary>
     private void OnDrawGizmosSelected()
     {
@@ -134,13 +134,13 @@ public class CBattleManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ÁøÇàÇÒ ½ºÅ×ÀÌÁö¸¦ ¹Ù²Û´Ù. ÀüÅõ Áß¿¡´Â ¹Ù²Ü ¼ö ¾ø´Ù. (½ºÅ×ÀÌÁö ¼±ÅÃ ¿¬°á¿ë)
+    /// ì§„í–‰í•  ìŠ¤í…Œì´ì§€ë¥¼ ë°”ê¾¼ë‹¤. ì „íˆ¬ ì¤‘ì—ëŠ” ë°”ê¿€ ìˆ˜ ì—†ë‹¤. (ìŠ¤í…Œì´ì§€ ì„ íƒ ì—°ê²°ìš©)
     /// </summary>
     public void SetStage(CStageData stage)
     {
         if (_state == EBattleState.Playing)
         {
-            Debug.LogWarning("[Battle] ÀüÅõ Áß¿¡´Â ½ºÅ×ÀÌÁö¸¦ ¹Ù²Ü ¼ö ¾ø½À´Ï´Ù.");
+            Debug.LogWarning("[Battle] ì „íˆ¬ ì¤‘ì—ëŠ” ìŠ¤í…Œì´ì§€ë¥¼ ë°”ê¿€ ìˆ˜ ì—†ìŠµë‹ˆë‹¤.");
             return;
         }
 
@@ -148,7 +148,7 @@ public class CBattleManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ÇÊµå ¿µ¿õÀ» ¸ğ¾Æ Ã¹ ¿şÀÌºêºÎÅÍ ÀüÅõ¸¦ ½ÃÀÛÇÑ´Ù. (¹öÆ° OnClick ¿¬°á¿ë)
+    /// í•„ë“œ ì˜ì›…ì„ ëª¨ì•„ ì²« ì›¨ì´ë¸Œë¶€í„° ì „íˆ¬ë¥¼ ì‹œì‘í•œë‹¤. (ë²„íŠ¼ OnClick ì—°ê²°ìš©)
     /// </summary>
     public void StartBattle()
     {
@@ -159,26 +159,26 @@ public class CBattleManager : MonoBehaviour
 
         if (_fieldGrid == null || _spawner == null || _spawner.MonsterArea == null)
         {
-            Debug.LogWarning("[Battle] ÇÊµå ±×¸®µå / ¿şÀÌºê ½ºÆ÷³Ê / ¸ó½ºÅÍ ¿µ¿ª ¼³Á¤ÀÌ ºñ¾î ÀÖ½À´Ï´Ù.");
+            Debug.LogWarning("[Battle] í•„ë“œ ê·¸ë¦¬ë“œ / ì›¨ì´ë¸Œ ìŠ¤í¬ë„ˆ / ëª¬ìŠ¤í„° ì˜ì—­ ì„¤ì •ì´ ë¹„ì–´ ìˆìŠµë‹ˆë‹¤.");
             return;
         }
 
         if (_stage == null || _stage.Waves == null || _stage.Waves.Length == 0)
         {
-            Debug.LogWarning("[Battle] ½ºÅ×ÀÌÁö ¼³Á¤ÀÌ ºñ¾î ÀÖ½À´Ï´Ù.");
+            Debug.LogWarning("[Battle] ìŠ¤í…Œì´ì§€ ì„¤ì •ì´ ë¹„ì–´ ìˆìŠµë‹ˆë‹¤.");
             return;
         }
 
         _spawner.Clear();
 
-        // ¾Æ±º ÇÊµå + ¸ó½ºÅÍ ¿µ¿ªÀ» ÇÏ³ª·Î ÀÌÀº ÀüÅõ ±×¸®µå¸¦ »õ·Î ¸¸µç´Ù
+        // ì•„êµ° í•„ë“œ + ëª¬ìŠ¤í„° ì˜ì—­ì„ í•˜ë‚˜ë¡œ ì´ì€ ì „íˆ¬ ê·¸ë¦¬ë“œë¥¼ ìƒˆë¡œ ë§Œë“ ë‹¤
         _field = new CBattleField(_fieldGrid, _spawner.MonsterArea);
 
         CollectHeroes();
 
         if (_heroes.Count == 0)
         {
-            Debug.LogWarning("[Battle] ÇÊµå¿¡ ¿µ¿õÀÌ ¾ø½À´Ï´Ù.");
+            Debug.LogWarning("[Battle] í•„ë“œì— ì˜ì›…ì´ ì—†ìŠµë‹ˆë‹¤.");
             return;
         }
 
@@ -192,7 +192,7 @@ public class CBattleManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ÇÊµå ±×¸®µåÀÇ ¿µ¿õ¸¸ ÀüÅõ ±×¸®µå¿¡ ¿Ã¸°´Ù. (´ë±â¼® ¿µ¿õÀº ½Î¿ìÁö ¾ÊÀ½)
+    /// í•„ë“œ ê·¸ë¦¬ë“œì˜ ì˜ì›…ë§Œ ì „íˆ¬ ê·¸ë¦¬ë“œì— ì˜¬ë¦°ë‹¤. (ëŒ€ê¸°ì„ ì˜ì›…ì€ ì‹¸ìš°ì§€ ì•ŠìŒ)
     /// </summary>
     private void CollectHeroes()
     {
@@ -209,10 +209,10 @@ public class CBattleManager : MonoBehaviour
                     continue;
                 }
 
-                // ¿µ¿õ ÇÁ¸®ÆÕ¿¡ CHeroCombat ÀÌ ºÙ¾î ÀÖ¾î¾ß ½Î¿î´Ù
+                // ì˜ì›… í”„ë¦¬íŒ¹ì— CHeroCombat ì´ ë¶™ì–´ ìˆì–´ì•¼ ì‹¸ìš´ë‹¤
                 if (!hero.TryGetComponent(out CHeroCombat combat))
                 {
-                    Debug.LogWarning($"[Battle] {hero.name} ¿¡ CHeroCombat ÀÌ ¾ø¾î ÀüÅõ¿¡¼­ Á¦¿ÜÇÕ´Ï´Ù. (¿µ¿õ ÇÁ¸®ÆÕ È®ÀÎ)", hero);
+                    Debug.LogWarning($"[Battle] {hero.name} ì— CHeroCombat ì´ ì—†ì–´ ì „íˆ¬ì—ì„œ ì œì™¸í•©ë‹ˆë‹¤. (ì˜ì›… í”„ë¦¬íŒ¹ í™•ì¸)", hero);
                     continue;
                 }
 
@@ -224,13 +224,13 @@ public class CBattleManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ¿µ¿õ ¡æ ¸ó½ºÅÍ ¼ø¼­·Î ÀüÅõ¸¦ °»½ÅÇÑ´Ù.
+    /// ì˜ì›… â†’ ëª¬ìŠ¤í„° ìˆœì„œë¡œ ì „íˆ¬ë¥¼ ê°±ì‹ í•œë‹¤.
     /// </summary>
     private void TickUnits(float deltaTime)
     {
         IReadOnlyList<CMonster> monsters = _spawner.Monsters;
 
-        // »ç¸Á Ã³¸®·Î ¸®½ºÆ®°¡ ÁÙ¾îµé ¼ö ÀÖÀ¸´Ï µÚ¿¡¼­ºÎÅÍ µ·´Ù
+        // ì‚¬ë§ ì²˜ë¦¬ë¡œ ë¦¬ìŠ¤íŠ¸ê°€ ì¤„ì–´ë“¤ ìˆ˜ ìˆìœ¼ë‹ˆ ë’¤ì—ì„œë¶€í„° ëˆë‹¤
         for (int i = _heroes.Count - 1; i >= 0; i--)
         {
             if (i >= _heroes.Count)
@@ -253,7 +253,7 @@ public class CBattleManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ¿µ¿õ Àü¸êÀÌ¸é ÆĞ¹è, ¸ğµç ¿şÀÌºê¸¦ Ã³Ä¡ÇÏ¸é ½Â¸®
+    /// ì˜ì›… ì „ë©¸ì´ë©´ íŒ¨ë°°, ëª¨ë“  ì›¨ì´ë¸Œë¥¼ ì²˜ì¹˜í•˜ë©´ ìŠ¹ë¦¬
     /// </summary>
     private void CheckResult()
     {
@@ -270,7 +270,7 @@ public class CBattleManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ÀüÅõ¸¦ ³¡³»°í »ì¾Æ³²Àº ¿µ¿õÀ» ¿ø·¡ Ä­À¸·Î µ¹·Áº¸³½ µÚ º¸µå Àá±İÀ» Ç¬´Ù.
+    /// ì „íˆ¬ë¥¼ ëë‚´ê³  ì‚´ì•„ë‚¨ì€ ì˜ì›…ì„ ì›ë˜ ì¹¸ìœ¼ë¡œ ëŒë ¤ë³´ë‚¸ ë’¤ ë³´ë“œ ì ê¸ˆì„ í‘¼ë‹¤.
     /// </summary>
     private void EndBattle(EBattleState result)
     {
@@ -294,7 +294,7 @@ public class CBattleManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ¿µ¿õ »ç¸Á ¡æ ¸ñ·Ï¿¡¼­ »©°í º¸µå¿¡¼­ Á¦°Å
+    /// ì˜ì›… ì‚¬ë§ â†’ ëª©ë¡ì—ì„œ ë¹¼ê³  ë³´ë“œì—ì„œ ì œê±°
     /// </summary>
     private void HandleHeroDied(CBattleUnitBase unit)
     {
@@ -305,7 +305,7 @@ public class CBattleManager : MonoBehaviour
 
         if (_logState)
         {
-            Debug.Log($"[Battle] ¿µ¿õ »ç¸Á : {combat.Hero.Data.Id}");
+            Debug.Log($"[Battle] ì˜ì›… ì‚¬ë§ : {combat.Hero.Data.Id}");
         }
 
         if (_board != null)
@@ -318,7 +318,7 @@ public class CBattleManager : MonoBehaviour
     }
 
     /// <summary>
-    /// ¿µ¿õ »ç¸Á ±¸µ¶À» ¸ğµÎ Ç®°í ¸ñ·ÏÀ» ºñ¿î´Ù.
+    /// ì˜ì›… ì‚¬ë§ êµ¬ë…ì„ ëª¨ë‘ í’€ê³  ëª©ë¡ì„ ë¹„ìš´ë‹¤.
     /// </summary>
     private void UnbindHeroes()
     {
@@ -336,7 +336,7 @@ public class CBattleManager : MonoBehaviour
     }
 
     /// <summary>
-    /// »óÅÂ ÀüÈ¯ ´ÜÀÏ ÁøÀÔÁ¡
+    /// ìƒíƒœ ì „í™˜ ë‹¨ì¼ ì§„ì…ì 
     /// </summary>
     private void SetState(EBattleState next)
     {
@@ -350,7 +350,7 @@ public class CBattleManager : MonoBehaviour
 
         if (_logState)
         {
-            Debug.Log($"[Battle] {prev} ¡æ {_state}");
+            Debug.Log($"[Battle] {prev} â†’ {_state}");
         }
 
         OnStateChanged?.Invoke(prev, _state);

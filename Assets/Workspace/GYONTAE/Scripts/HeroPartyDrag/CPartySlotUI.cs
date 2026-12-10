@@ -3,28 +3,25 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
-/// ÆÄÆ¼ ½½·Ô ÇÏ³ª. µå·ÓÀ» ¹Ş°í, ½½·Ô¿¡ ÀÖ´Â ¿µ¿õµµ µå·¡±×ÇÒ ¼ö ÀÖ´Ù. (µå·¡±× / ¿ìÅ¬¸¯ Àü´ŞÀº CPartyDragSourceUI)
+/// íŒŒí‹° ìŠ¬ë¡¯ í•˜ë‚˜. ë“œë¡­ì„ ë°›ê³ , ìŠ¬ë¡¯ì— ìˆëŠ” ì˜ì›…ë„ ë“œë˜ê·¸í•  ìˆ˜ ìˆë‹¤. (ë“œë˜ê·¸ / ìš°í´ë¦­ ì „ë‹¬ì€ CPartyDragSourceUI)
 /// </summary>
 public class CPartySlotUI : CPartyDragSourceUI, IDropHandler
 {
-    // ½½·Ô ¹øÈ£
-    public int SlotIndex => _slotIndex;
-
-    [Header("UI ÂüÁ¶")]
+    [Header("UI ì°¸ì¡°")]
     [SerializeField] private Image _icon;
     [SerializeField] private Text _nameText;
 
     private int _slotIndex = -1;
 
-    // ½½·Ô¿¡¼­ µç ¿µ¿õ ¡æ ÀÌ ½½·Ô¿¡¼­ Ãâ¹ß
+    // ìŠ¬ë¡¯ì—ì„œ ë“  ì˜ì›… â†’ ì´ ìŠ¬ë¡¯ì—ì„œ ì¶œë°œ
     protected override int DragFromSlot => _slotIndex;
 
     /// <summary>
-    /// ÀÌ ½½·Ô¿¡ ³õÀÓ ¡æ ¸Å´ÏÀú¿¡ Àü´Ş (OnEndDrag º¸´Ù ¸ÕÀú È£ÃâµÈ´Ù)
+    /// ì´ ìŠ¬ë¡¯ì— ë†“ì„ â†’ ë§¤ë‹ˆì €ì— ì „ë‹¬ (OnEndDrag ë³´ë‹¤ ë¨¼ì € í˜¸ì¶œëœë‹¤)
     /// </summary>
     public void OnDrop(PointerEventData eventData)
     {
-        // ¿ìÅ¬¸¯ µå·¡±×·Î ³õÀº °Ç ¹«½Ã (µå·¡±×´Â ÁÂÅ¬¸¯¸¸)
+        // ìš°í´ë¦­ ë“œë˜ê·¸ë¡œ ë†“ì€ ê±´ ë¬´ì‹œ (ë“œë˜ê·¸ëŠ” ì¢Œí´ë¦­ë§Œ)
         if (Manager == null || eventData.button != PointerEventData.InputButton.Left)
         {
             return;
@@ -34,7 +31,7 @@ public class CPartySlotUI : CPartyDragSourceUI, IDropHandler
     }
 
     /// <summary>
-    /// ¸Å´ÏÀú¿Í ½½·Ô ¹øÈ£¸¦ ¼³Á¤ÇÑ´Ù.
+    /// ë§¤ë‹ˆì €ì™€ ìŠ¬ë¡¯ ë²ˆí˜¸ë¥¼ ì„¤ì •í•œë‹¤.
     /// </summary>
     public void Init(CPartyManagerUI manager, int slotIndex)
     {
@@ -43,7 +40,7 @@ public class CPartySlotUI : CPartyDragSourceUI, IDropHandler
     }
 
     /// <summary>
-    /// ½½·Ô¿¡ Ç¥½ÃÇÒ ¿µ¿õÀ» ¼³Á¤ÇÑ´Ù. null ÀÌ¸é ºó ½½·Ô
+    /// ìŠ¬ë¡¯ì— í‘œì‹œí•  ì˜ì›…ì„ ì„¤ì •í•œë‹¤. null ì´ë©´ ë¹ˆ ìŠ¬ë¡¯
     /// </summary>
     public void SetData(CDataSO_Object_Player data)
     {

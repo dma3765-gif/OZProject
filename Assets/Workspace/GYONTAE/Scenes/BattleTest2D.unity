@@ -10445,6 +10445,9 @@ GameObject:
   - component: {fileID: 1900000002}
   - component: {fileID: 1900000003}
   - component: {fileID: 1900000004}
+  - component: {fileID: 1900000005}
+  - component: {fileID: 1900000006}
+  - component: {fileID: 1900000007}
   m_Layer: 0
   m_Name: BattleManager
   m_TagString: Untagged
@@ -12814,6 +12817,61 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1900000005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8dc1a9a191f9429dba141251b1076b10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _battle: {fileID: 1900000003}
+  _testStage: {fileID: 0}
+  _converter:
+    _monsterStartX: 5
+    _spawnInterval: 0.3
+    _enemyDatabase: {fileID: 11400000, guid: 111e8167fe32a594facc7c0b6b2e46d2, type: 2}
+    _extraEnemies:
+    - {fileID: 11400000, guid: 4496c3b95db440a2930f02c472c98dd3, type: 2}
+    - {fileID: 11400000, guid: 5e433564d0874ed9ac9d5cc931c4d1b7, type: 2}
+    - {fileID: 11400000, guid: 3bd4d20142ab45948822f37367dfc050, type: 2}
+    - {fileID: 11400000, guid: 59b0f8c3ec544e82a4e195d7a25cb76e, type: 2}
+    - {fileID: 11400000, guid: 0ae6bb3875ec4d7b97f5e5aa5e2d71a1, type: 2}
+  _maxLives: 3
+  _logRound: 1
+--- !u!114 &1900000006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 154767dc752640b094be89ab73b28ce7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _hud: {fileID: 0}
+  _board: {fileID: 1033546418}
+  _runner: {fileID: 1900000005}
+--- !u!114 &1900000007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38b22816a3a44415a129c8226404e37b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _runner: {fileID: 1900000005}
+  _logReward: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

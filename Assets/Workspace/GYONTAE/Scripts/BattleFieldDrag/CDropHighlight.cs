@@ -1,14 +1,14 @@
 using UnityEngine;
 
 /// <summary>
-/// µå·¡±× Áß ³õÀ» Ä­À» °á°úº° »öÀ¸·Î Ç¥½ÃÇÑ´Ù. (Ä­ Å©±â¸¸Å­ ´Ã¸° ½ºÇÁ¶óÀÌÆ®)
+/// ë“œë˜ê·¸ ì¤‘ ë†“ì„ ì¹¸ì„ ê²°ê³¼ë³„ ìƒ‰ìœ¼ë¡œ í‘œì‹œí•œë‹¤. (ì¹¸ í¬ê¸°ë§Œí¼ ëŠ˜ë¦° ìŠ¤í”„ë¼ì´íŠ¸)
 /// </summary>
 public class CDropHighlight : MonoBehaviour
 {
-    [Header("ÂüÁ¶")]
+    [Header("ì°¸ì¡°")]
     [SerializeField] private SpriteRenderer _renderer;
 
-    [Header("°á°úº° »ö»ó")]
+    [Header("ê²°ê³¼ë³„ ìƒ‰ìƒ")]
     [SerializeField] private Color _moveColor = new Color(0.3f, 1.0f, 0.3f, 0.5f);
     [SerializeField] private Color _swapColor = new Color(0.3f, 0.6f, 1.0f, 0.5f);
     [SerializeField] private Color _mergeColor = new Color(1.0f, 0.85f, 0.2f, 0.5f);
@@ -16,7 +16,7 @@ public class CDropHighlight : MonoBehaviour
     [SerializeField] private Color _returnColor = new Color(1.0f, 0.3f, 0.3f, 0.5f);
 
     /// <summary>
-    /// ·»´õ·¯°¡ ºñ¾î ÀÖÀ¸¸é ÀÚ±â °ÍÀ» »ç¿ëÇÑ´Ù.
+    /// ë Œë”ëŸ¬ê°€ ë¹„ì–´ ìˆìœ¼ë©´ ìê¸° ê²ƒì„ ì‚¬ìš©í•œë‹¤.
     /// </summary>
     private void Awake()
     {
@@ -27,7 +27,7 @@ public class CDropHighlight : MonoBehaviour
     }
 
     /// <summary>
-    /// Ä­ À§Ä¡¿¡ °á°ú »öÀ¸·Î Ç¥½ÃÇÑ´Ù.
+    /// ì¹¸ ìœ„ì¹˜ì— ê²°ê³¼ ìƒ‰ìœ¼ë¡œ í‘œì‹œí•œë‹¤.
     /// </summary>
     public void Show(Vector3 position, float cellSize, EDropResult result)
     {
@@ -43,7 +43,7 @@ public class CDropHighlight : MonoBehaviour
     }
 
     /// <summary>
-    /// ÇÏÀÌ¶óÀÌÆ®¸¦ ¼û±ä´Ù.
+    /// í•˜ì´ë¼ì´íŠ¸ë¥¼ ìˆ¨ê¸´ë‹¤.
     /// </summary>
     public void Hide()
     {
@@ -51,7 +51,7 @@ public class CDropHighlight : MonoBehaviour
     }
 
     /// <summary>
-    /// °á°ú¿¡ ¸Â´Â »öÀ» ¹İÈ¯ÇÑ´Ù.
+    /// ê²°ê³¼ì— ë§ëŠ” ìƒ‰ì„ ë°˜í™˜í•œë‹¤.
     /// </summary>
     private Color GetColor(EDropResult result)
     {

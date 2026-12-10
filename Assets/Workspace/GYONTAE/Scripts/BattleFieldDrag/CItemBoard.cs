@@ -1,20 +1,13 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// 아이템 드래그 / 장착 / 합성을 담당한다. CHeroBoard 와 같은 오브젝트에 붙어 그리드 / 하이라이트 / 드래그 잠금을 함께 쓴다.
-/// 영웅 쪽 일(합성 / 제거 / 전투 시작)은 CHeroBoard 이벤트를 구독해서 아이템을 챙긴다.
+/// 아이템 배치를 처리한다. (생성, 드래그 흐름, 판정 결과 실행)
+/// ㄴ 판정은 CItemDropRule, 영웅 합성 / 제거 때 아이템 옮기기는 CHeroItemTransfer 에 맡긴다.
+/// 영웅 보드는 IBoardServices(칸 찾기 / 하이라이트 / 잠금)와 IHeroBoardEvents(영웅 이벤트)로만 안다.
 /// </summary>
-[RequireComponent(typeof(CHeroBoard))]
-public class CItemBoard : MonoBehaviour, IHeroMergeRule
+public class CItemBoard : MonoBehaviour
 {
-    // 드래그 중인 아이템 (없으면 null)
-    public CItem DraggingItem => _draggingItem;
-
-    // 아이템 최대 레벨 (이 레벨끼리는 합성 불가)
-    public int MaxItemLevel => _maxItemLevel;
-
     // 대기석에 아이템이 생성됨
     public event Action<CItem> OnItemPlaced;
 
@@ -40,46 +33,64 @@ public class CItemBoard : MonoBehaviour, IHeroMergeRule
     [Header("디버그")]
     [SerializeField] private bool _logDrop = true;
 
-    private CHeroBoard _board;
+    private IBoardServices _board;
+    private IHeroBoardEvents _heroEvents;
+    private CItemDropRule _dropRule;
+    private CHeroItemTransfer _transfer;
     private CItem _draggingItem;
 
-    // 영웅 합성 중 두 영웅에게서 뺀 아이템 (OnHeroMerging → OnHeroMerged 사이에 보관)
-    private readonly List<CItem> _pendingItems = new List<CItem>();
-
-    // 영웅 제거 때 잠시 쓰는 목록 (매번 새로 만들지 않도록 재사용)
-    private readonly List<CItem> _buffer = new List<CItem>();
-
     /// <summary>
-    /// 같은 오브젝트의 보드를 캐싱하고 인스펙터 값을 보정한다.
+    /// 같은 오브젝트의 보드 기능을 인터페이스로 찾고, 판정 / 아이템 이전 담당을 만든다.
     /// </summary>
     private void Awake()
     {
-        _board = GetComponent<CHeroBoard>();
+        _board = GetComponent<IBoardServices>();
+        _heroEvents = GetComponent<IHeroBoardEvents>();
         _maxItemLevel = Mathf.Max(1, _maxItemLevel);
+
+        if (_board == null || _heroEvents == null)
+        {
+            Debug.LogError("[CItemBoard] 같은 오브젝트에 영웅 보드(IBoardServices / IHeroBoardEvents)가 없습니다.", this);
+            enabled = false;
+            return;
+        }
+
+        _dropRule = new CItemDropRule(_board, _maxItemLevel);
+        _transfer = new CHeroItemTransfer(_board, transform, _maxItemLevel);
     }
 
     /// <summary>
-    /// 보드 이벤트 구독 + 합성 규칙 등록
+    /// 영웅 보드 이벤트 구독 + 합성 규칙 등록
     /// </summary>
     private void OnEnable()
     {
-        _board.OnHeroMerging += HandleHeroMerging;
-        _board.OnHeroMerged += HandleHeroMerged;
-        _board.OnHeroRemoving += HandleHeroRemoving;
-        _board.OnBattleChanged += HandleBattleChanged;
-        _board.RegisterMergeRule(this);
+        if (_heroEvents == null)
+        {
+            return;
+        }
+
+        _heroEvents.OnHeroMerging += HandleHeroMerging;
+        _heroEvents.OnHeroMerged += HandleHeroMerged;
+        _heroEvents.OnHeroRemoving += HandleHeroRemoving;
+        _heroEvents.OnBattleChanged += HandleBattleChanged;
+        _heroEvents.RegisterMergeRule(_transfer);
     }
 
     /// <summary>
-    /// 보드 이벤트 구독 해제 + 합성 규칙 해제
+    /// 영웅 보드 이벤트 구독 해제 + 합성 규칙 해제
     /// </summary>
     private void OnDisable()
     {
-        _board.OnHeroMerging -= HandleHeroMerging;
-        _board.OnHeroMerged -= HandleHeroMerged;
-        _board.OnHeroRemoving -= HandleHeroRemoving;
-        _board.OnBattleChanged -= HandleBattleChanged;
-        _board.UnregisterMergeRule(this);
+        if (_heroEvents == null)
+        {
+            return;
+        }
+
+        _heroEvents.OnHeroMerging -= HandleHeroMerging;
+        _heroEvents.OnHeroMerged -= HandleHeroMerged;
+        _heroEvents.OnHeroRemoving -= HandleHeroRemoving;
+        _heroEvents.OnBattleChanged -= HandleBattleChanged;
+        _heroEvents.UnregisterMergeRule(_transfer);
 
         if (_draggingItem != null)
         {
@@ -87,24 +98,28 @@ public class CItemBoard : MonoBehaviour, IHeroMergeRule
         }
     }
 
+    #region 아이템 배치 / 드래그 (Public)
+
     /// <summary>
     /// 대기석 빈 칸에 아이템을 생성한다. 꽉 차면 false
     /// </summary>
     public bool TryPlaceItemToBench(CDataSO_Object_Item data, int level = 1)
     {
-        if (data == null || _itemPrefab == null || _board.BenchGrid == null)
+        if (data == null || _itemPrefab == null || _board == null || _board.BenchGrid == null)
         {
             return false;
         }
 
-        if (!_board.BenchGrid.TryFindEmptyCell(out Vector2Int cell))
+        CHeroGrid bench = _board.BenchGrid;
+
+        if (!bench.TryFindEmptyCell(out Vector2Int cell))
         {
             return false;
         }
 
-        CItem item = CPoolSpawner.Spawn(_itemPrefab, _board.BenchGrid.CellToWorld(cell), transform, _board.UsePool);
+        CItem item = CPoolSpawner.Spawn(_itemPrefab, bench.CellToWorld(cell), transform, _board.UsePool);
         item.Init(data, Mathf.Clamp(level, 1, _maxItemLevel), this);
-        _board.BenchGrid.SetItem(cell, item);
+        bench.SetItem(cell, item);
         OnItemPlaced?.Invoke(item);
         return true;
     }
@@ -114,7 +129,7 @@ public class CItemBoard : MonoBehaviour, IHeroMergeRule
     /// </summary>
     public bool TryBeginItemDrag(CItem item)
     {
-        if (item == null)
+        if (item == null || _board == null)
         {
             return false;
         }
@@ -155,7 +170,7 @@ public class CItemBoard : MonoBehaviour, IHeroMergeRule
         item.transform.position = new Vector3(world.x, world.y, item.transform.position.z);
 
         SCellRef target = _board.FindCell(world);
-        _board.ShowHighlight(target, EvaluateItem(item, target));
+        _board.ShowHighlight(target, _dropRule.Evaluate(item, target));
     }
 
     /// <summary>
@@ -169,7 +184,7 @@ public class CItemBoard : MonoBehaviour, IHeroMergeRule
         }
 
         SCellRef target = _board.FindCell(_board.GetPointerWorld(screenPosition));
-        FinishItemDrag(item, target, EvaluateItem(item, target));
+        FinishItemDrag(item, target, _dropRule.Evaluate(item, target));
     }
 
     /// <summary>
@@ -185,92 +200,18 @@ public class CItemBoard : MonoBehaviour, IHeroMergeRule
         FinishItemDrag(item, default, EDropResult.Return);
     }
 
-    /// <summary>
-    /// 아이템을 대상 칸에 놓았을 때의 결과를 판정한다. (미리보기와 실제 실행이 같은 판정을 쓴다)
-    /// </summary>
-    public EDropResult EvaluateItem(CItem item, SCellRef target)
-    {
-        if (item == null || !target.IsValid)
-        {
-            return EDropResult.Return;
-        }
+    #endregion
 
-        if (!item.IsEquipped && target.IsSame(item.CurrentCell))
-        {
-            return EDropResult.Return;
-        }
-
-        // 영웅이 있는 칸 (필드 / 대기석) → 장착 또는 장착된 아이템과 합성
-        CHero hero = target.Grid.GetHero(target.Cell);
-
-        if (hero != null)
-        {
-            return EvaluateEquip(item, hero);
-        }
-
-        // 아이템은 필드 칸에 놓을 수 없다
-        if (target.Grid.GridType == EGridType.Field)
-        {
-            return EDropResult.Return;
-        }
-
-        CItem other = target.Grid.GetItem(target.Cell);
-
-        if (other == null)
-        {
-            return EDropResult.Move;
-        }
-
-        if (item.CanMergeWith(other, _maxItemLevel))
-        {
-            return EDropResult.Merge;
-        }
-
-        // 대기석끼리만 자리 교체 (슬롯에서 꺼낸 아이템이면 상대를 영웅에게 끼워야 해서 되돌림)
-        return item.IsEquipped ? EDropResult.Return : EDropResult.Swap;
-    }
+    #region 영웅 보드 이벤트 (Private)
 
     /// <summary>
-    /// 영웅 합성 후 3개를 넘는 아이템을 둘 대기석 칸이 있는지 확인한다. (IHeroMergeRule)
-    /// </summary>
-    public bool CanMerge(CHero dragged, CHero target)
-    {
-        int overflow = GetItemCount(dragged) + GetItemCount(target) - CHeroItemSlots.MaxSlotCount;
-
-        if (overflow <= 0)
-        {
-            return true;
-        }
-
-        CHeroGrid bench = _board.BenchGrid;
-
-        if (bench == null)
-        {
-            return false;
-        }
-
-        int emptyCount = bench.GetEmptyCellCount();
-
-        // 대기석에서 끌어온 영웅의 칸은 합성 후 비게 된다
-        if (dragged.CurrentCell.Grid == bench)
-        {
-            emptyCount++;
-        }
-
-        return overflow <= emptyCount;
-    }
-
-    /// <summary>
-    /// 합성 직전: 두 영웅의 아이템을 빼 둔다. (영웅을 풀에 반납하면 자식인 아이템도 같이 꺼지기 때문)
+    /// 합성 직전: 드래그 중인 아이템을 정리하고 두 영웅의 아이템을 빼 둔다.
     /// </summary>
     private void HandleHeroMerging(CHero hero, CHero other)
     {
         CancelDragOf(hero);
         CancelDragOf(other);
-
-        _pendingItems.Clear();
-        TakeItems(hero, _pendingItems);
-        TakeItems(other, _pendingItems);
+        _transfer.HoldItemsForMerge(hero, other);
     }
 
     /// <summary>
@@ -278,26 +219,16 @@ public class CItemBoard : MonoBehaviour, IHeroMergeRule
     /// </summary>
     private void HandleHeroMerged(CHero mergedHero)
     {
-        GiveItems(mergedHero, _pendingItems);
-        _pendingItems.Clear();
+        _transfer.GiveHeldItems(mergedHero);
     }
 
     /// <summary>
-    /// 영웅 제거 직전: 장착 아이템을 빼서 대기석으로 돌려보낸다. (자리가 없으면 사라짐)
+    /// 영웅 제거 직전: 장착 아이템을 대기석으로 돌려보낸다.
     /// </summary>
     private void HandleHeroRemoving(CHero hero)
     {
         CancelDragOf(hero);
-
-        _buffer.Clear();
-        TakeItems(hero, _buffer);
-
-        for (int i = 0; i < _buffer.Count; i++)
-        {
-            ReturnItemToBench(_buffer[i]);
-        }
-
-        _buffer.Clear();
+        _transfer.ReturnItemsOf(hero);
     }
 
     /// <summary>
@@ -322,34 +253,9 @@ public class CItemBoard : MonoBehaviour, IHeroMergeRule
         }
     }
 
-    /// <summary>
-    /// 영웅에게 아이템을 놓았을 때: 같은 아이템이 있으면 합성, 빈 슬롯이 있으면 장착, 아니면 되돌림
-    /// </summary>
-    private EDropResult EvaluateEquip(CItem item, CHero hero)
-    {
-        if (hero == item.Owner)
-        {
-            return EDropResult.Return;
-        }
+    #endregion
 
-        // 전투 중에는 필드 영웅에게 장착할 수 없다
-        if (_board.IsBattle && _board.IsOnField(hero))
-        {
-            return EDropResult.Return;
-        }
-
-        if (!hero.TryGetComponent(out CHeroItemSlots slots))
-        {
-            return EDropResult.Return;
-        }
-
-        if (slots.FindMergeTarget(item, _maxItemLevel) != null)
-        {
-            return EDropResult.Merge;
-        }
-
-        return slots.HasEmptySlot ? EDropResult.Equip : EDropResult.Return;
-    }
+    #region 실행 (Private)
 
     /// <summary>
     /// 아이템 드래그 상태를 정리하고 결과를 실행한다.
@@ -466,79 +372,5 @@ public class CItemBoard : MonoBehaviour, IHeroMergeRule
         }
     }
 
-    /// <summary>
-    /// 영웅의 장착 아이템을 모두 빼서 result 에 담는다. 영웅이 사라져도 같이 꺼지지 않게 보드 아래로 옮긴다.
-    /// </summary>
-    private void TakeItems(CHero hero, List<CItem> result)
-    {
-        if (hero == null || !hero.TryGetComponent(out CHeroItemSlots slots))
-        {
-            return;
-        }
-
-        int start = result.Count;
-        slots.TakeAll(result);
-
-        for (int i = start; i < result.Count; i++)
-        {
-            result[i].transform.SetParent(transform, true);
-        }
-    }
-
-    /// <summary>
-    /// 아이템들을 영웅에게 준다. 같은 아이템이 있으면 합성, 빈 슬롯이면 장착, 넘치면 대기석으로.
-    /// </summary>
-    private void GiveItems(CHero hero, List<CItem> items)
-    {
-        hero.TryGetComponent(out CHeroItemSlots slots);
-
-        for (int i = 0; i < items.Count; i++)
-        {
-            CItem item = items[i];
-
-            if (slots != null)
-            {
-                CItem mergeTarget = slots.FindMergeTarget(item, _maxItemLevel);
-
-                if (mergeTarget != null)
-                {
-                    mergeTarget.SetLevel(mergeTarget.Level + 1);
-                    CPoolSpawner.Despawn(item.gameObject);
-                    continue;
-                }
-
-                if (slots.TryEquip(item))
-                {
-                    continue;
-                }
-            }
-
-            ReturnItemToBench(item);
-        }
-    }
-
-    /// <summary>
-    /// 아이템을 대기석 빈 칸으로 보낸다. 빈 칸이 없으면 아이템이 사라진다.
-    /// </summary>
-    private void ReturnItemToBench(CItem item)
-    {
-        CHeroGrid bench = _board.BenchGrid;
-
-        if (bench != null && bench.TryFindEmptyCell(out Vector2Int cell))
-        {
-            bench.SetItem(cell, item);
-            return;
-        }
-
-        Debug.LogWarning($"[CItemBoard] 대기석이 가득 차 아이템 {item.Data.Id} 이(가) 사라졌습니다.", this);
-        CPoolSpawner.Despawn(item.gameObject);
-    }
-
-    /// <summary>
-    /// 영웅이 장착한 아이템 수
-    /// </summary>
-    private int GetItemCount(CHero hero)
-    {
-        return hero != null && hero.TryGetComponent(out CHeroItemSlots slots) ? slots.Count : 0;
-    }
+    #endregion
 }
