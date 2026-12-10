@@ -1,12 +1,12 @@
 using UnityEngine;
 
 /// <summary>
-/// ÀüÅõ¿ë ³í¸® ±×¸®µå. ¾Æ±º ÇÊµå + ¸ó½ºÅÍ ¿µ¿ªÀ» °¡·Î·Î ÀÌ¾î ºÙÀÎ Ä­ ¹è¿­ÀÌ¸ç, ÇÑ Ä­¿¡ À¯´Ö ÇÏ³ª¸¸ ¼³ ¼ö ÀÖ´Ù.
-/// (¸ó½ºÅÍ ¿µ¿ªÀÌ ¾Æ±º ÇÊµå ¹Ù·Î ¿À¸¥ÂÊ¿¡ ºÙ¾î ÀÖ´Ù°í °¡Á¤)
+/// ì „íˆ¬ìš© ë…¼ë¦¬ ê·¸ë¦¬ë“œ. ì•„êµ° í•„ë“œ + ëª¬ìŠ¤í„° ì˜ì—­ì„ ê°€ë¡œë¡œ ì´ì–´ ë¶™ì¸ ì¹¸ ë°°ì—´ì´ë©°, í•œ ì¹¸ì— ìœ ë‹› í•˜ë‚˜ë§Œ ì„¤ ìˆ˜ ìˆë‹¤.
+/// (ëª¬ìŠ¤í„° ì˜ì—­ì´ ì•„êµ° í•„ë“œ ë°”ë¡œ ì˜¤ë¥¸ìª½ì— ë¶™ì–´ ìˆë‹¤ê³  ê°€ì •)
 /// </summary>
 public class CBattleField
 {
-    // ¸ó½ºÅÍ ¿µ¿ªÀÌ ½ÃÀÛµÇ´Â x (= ¾Æ±º ÇÊµå °¡·Î Ä­ ¼ö)
+    // ëª¬ìŠ¤í„° ì˜ì—­ì´ ì‹œì‘ë˜ëŠ” x (= ì•„êµ° í•„ë“œ ê°€ë¡œ ì¹¸ ìˆ˜)
     public int MonsterStartX => _monsterStartX;
 
     private readonly Vector3 _origin;
@@ -17,7 +17,7 @@ public class CBattleField
     private readonly CBattleUnitBase[,] _units;
 
     /// <summary>
-    /// ¾Æ±º ÇÊµå ÁÂÇÏ´ÜÀ» ¿øÁ¡À¸·Î µÎ ±×¸®µå¸¦ ÀÌ¾î ºÙÀÎ´Ù.
+    /// ì•„êµ° í•„ë“œ ì¢Œí•˜ë‹¨ì„ ì›ì ìœ¼ë¡œ ë‘ ê·¸ë¦¬ë“œë¥¼ ì´ì–´ ë¶™ì¸ë‹¤.
     /// </summary>
     public CBattleField(CHeroGrid fieldGrid, CHeroGrid monsterArea)
     {
@@ -30,7 +30,7 @@ public class CBattleField
     }
 
     /// <summary>
-    /// Ä­ ÁÂÇ¥°¡ ÀüÅõ ±×¸®µå ¾ÈÀÎÁö È®ÀÎ
+    /// ì¹¸ ì¢Œí‘œê°€ ì „íˆ¬ ê·¸ë¦¬ë“œ ì•ˆì¸ì§€ í™•ì¸
     /// </summary>
     public bool IsInside(Vector2Int cell)
     {
@@ -38,7 +38,7 @@ public class CBattleField
     }
 
     /// <summary>
-    /// ±×¸®µå ¾ÈÀÌ¸é¼­ ¾Æ¹«µµ ¼­ ÀÖÁö ¾ÊÀº Ä­ÀÎÁö È®ÀÎ
+    /// ê·¸ë¦¬ë“œ ì•ˆì´ë©´ì„œ ì•„ë¬´ë„ ì„œ ìˆì§€ ì•Šì€ ì¹¸ì¸ì§€ í™•ì¸
     /// </summary>
     public bool IsEmpty(Vector2Int cell)
     {
@@ -46,7 +46,7 @@ public class CBattleField
     }
 
     /// <summary>
-    /// Ä­¿¡ À¯´ÖÀ» ¼¼¿î´Ù.
+    /// ì¹¸ì— ìœ ë‹›ì„ ì„¸ìš´ë‹¤.
     /// </summary>
     public void SetUnit(Vector2Int cell, CBattleUnitBase unit)
     {
@@ -59,7 +59,7 @@ public class CBattleField
     }
 
     /// <summary>
-    /// Ä­À» ºñ¿î´Ù. ´Ù¸¥ À¯´ÖÀÌ ÀÌ¹Ì µé¾î¿Â Ä­ÀÌ¸é °Çµå¸®Áö ¾Ê´Â´Ù.
+    /// ì¹¸ì„ ë¹„ìš´ë‹¤. ë‹¤ë¥¸ ìœ ë‹›ì´ ì´ë¯¸ ë“¤ì–´ì˜¨ ì¹¸ì´ë©´ ê±´ë“œë¦¬ì§€ ì•ŠëŠ”ë‹¤.
     /// </summary>
     public void ClearCell(Vector2Int cell, CBattleUnitBase unit)
     {
@@ -72,7 +72,7 @@ public class CBattleField
     }
 
     /// <summary>
-    /// Ä­ Áß¾ÓÀÇ ¿ùµå ÁÂÇ¥¸¦ ±¸ÇÑ´Ù.
+    /// ì¹¸ ì¤‘ì•™ì˜ ì›”ë“œ ì¢Œí‘œë¥¼ êµ¬í•œë‹¤.
     /// </summary>
     public Vector3 CellToWorld(Vector2Int cell)
     {
@@ -80,7 +80,7 @@ public class CBattleField
     }
 
     /// <summary>
-    /// ¸ó½ºÅÍ ¿µ¿ª ±âÁØ Ä­À» ÀüÅõ ±×¸®µå Ä­À¸·Î ¹Ù²Û´Ù.
+    /// ëª¬ìŠ¤í„° ì˜ì—­ ê¸°ì¤€ ì¹¸ì„ ì „íˆ¬ ê·¸ë¦¬ë“œ ì¹¸ìœ¼ë¡œ ë°”ê¾¼ë‹¤.
     /// </summary>
     public Vector2Int MonsterCellToBattle(Vector2Int monsterCell)
     {
@@ -88,7 +88,7 @@ public class CBattleField
     }
 
     /// <summary>
-    /// minX ÀÌ»ó ¿µ¿ª¿¡¼­ ±âÁØ Ä­°ú °¡Àå °¡±î¿î ºó Ä­À» Ã£´Â´Ù. ¾øÀ¸¸é false
+    /// minX ì´ìƒ ì˜ì—­ì—ì„œ ê¸°ì¤€ ì¹¸ê³¼ ê°€ì¥ ê°€ê¹Œìš´ ë¹ˆ ì¹¸ì„ ì°¾ëŠ”ë‹¤. ì—†ìœ¼ë©´ false
     /// </summary>
     public bool TryFindNearestEmpty(Vector2Int from, int minX, out Vector2Int result)
     {

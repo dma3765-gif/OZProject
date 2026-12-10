@@ -3,43 +3,43 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// ¿şÀÌºê ÁøÇà ´ã´ç. ½ºÅ×ÀÌÁöÀÇ ¿şÀÌºê¸¦ ¼ø¼­´ë·Î ¼ÒÈ¯ÇÏ°í, ¼ÒÈ¯ÇÑ ¸ó½ºÅÍÀÇ »ı¼º / »ç¸Á / ¹İÈ¯±îÁö °ü¸®ÇÑ´Ù.
-/// ÀüÅõ ÁøÇà°ú ½ÂÆĞ ÆÇÁ¤Àº CBattleManager °¡ ¸Ã´Â´Ù.
+/// ì›¨ì´ë¸Œ ì§„í–‰ ë‹´ë‹¹. ìŠ¤í…Œì´ì§€ì˜ ì›¨ì´ë¸Œë¥¼ ìˆœì„œëŒ€ë¡œ ì†Œí™˜í•˜ê³ , ì†Œí™˜í•œ ëª¬ìŠ¤í„°ì˜ ìƒì„± / ì‚¬ë§ / ë°˜í™˜ê¹Œì§€ ê´€ë¦¬í•œë‹¤.
+/// ì „íˆ¬ ì§„í–‰ê³¼ ìŠ¹íŒ¨ íŒì •ì€ CBattleManager ê°€ ë§¡ëŠ”ë‹¤.
 /// </summary>
 public class CWaveSpawner : MonoBehaviour
 {
-    // ¸ó½ºÅÍ ¿µ¿ª ±×¸®µå (ÀüÅõ ±×¸®µå »ı¼º¿¡µµ ¾²ÀÓ)
+    // ëª¬ìŠ¤í„° ì˜ì—­ ê·¸ë¦¬ë“œ (ì „íˆ¬ ê·¸ë¦¬ë“œ ìƒì„±ì—ë„ ì“°ì„)
     public CHeroGrid MonsterArea => _monsterArea;
 
-    // ÇöÀç ¿şÀÌºê ¹øÈ£ (0ºÎÅÍ, ½ÃÀÛ Àü -1)
+    // í˜„ì¬ ì›¨ì´ë¸Œ ë²ˆí˜¸ (0ë¶€í„°, ì‹œì‘ ì „ -1)
     public int WaveIndex => _waveIndex;
 
-    // ÀüÃ¼ ¿şÀÌºê ¼ö
+    // ì „ì²´ ì›¨ì´ë¸Œ ìˆ˜
     public int WaveCount => _waves != null ? _waves.Length : 0;
 
-    // »ì¾Æ ÀÖ´Â ¸ó½ºÅÍ ¸ñ·Ï (ÀĞ±â Àü¿ë)
+    // ì‚´ì•„ ìˆëŠ” ëª¬ìŠ¤í„° ëª©ë¡ (ì½ê¸° ì „ìš©)
     public IReadOnlyList<CMonster> Monsters => _monsters;
 
-    // »ì¾Æ ÀÖ´Â ¸ó½ºÅÍ ¼ö
+    // ì‚´ì•„ ìˆëŠ” ëª¬ìŠ¤í„° ìˆ˜
     public int AliveMonsterCount => _monsters.Count;
 
-    // ¸¶Áö¸· ¿şÀÌºê±îÁö ¼ÒÈ¯À» ³¡³»°í ¸ó½ºÅÍ¸¦ ¸ğµÎ Ã³Ä¡Çß´ÂÁö
+    // ë§ˆì§€ë§‰ ì›¨ì´ë¸Œê¹Œì§€ ì†Œí™˜ì„ ëë‚´ê³  ëª¬ìŠ¤í„°ë¥¼ ëª¨ë‘ ì²˜ì¹˜í–ˆëŠ”ì§€
     public bool IsCleared => _waves != null && _waveIndex == _waves.Length - 1 && IsWaveSpawnDone() && _monsters.Count == 0;
 
-    // ¿şÀÌºê°¡ ½ÃÀÛµÉ ¶§ (¿şÀÌºê ¹øÈ£)
+    // ì›¨ì´ë¸Œê°€ ì‹œì‘ë  ë•Œ (ì›¨ì´ë¸Œ ë²ˆí˜¸)
     public event Action<int> OnWaveStarted;
 
-    // ¸ó½ºÅÍ¸¦ Ã³Ä¡ÇßÀ» ¶§ ¡æ º¸»ó Áö±Ş µîÀº ±¸µ¶ÇÏ´Â ÂÊ¿¡¼­
+    // ëª¬ìŠ¤í„°ë¥¼ ì²˜ì¹˜í–ˆì„ ë•Œ â†’ ë³´ìƒ ì§€ê¸‰ ë“±ì€ êµ¬ë…í•˜ëŠ” ìª½ì—ì„œ
     public event Action<CDataSO_Object_Enemy> OnMonsterKilled;
 
-    [Header("ÂüÁ¶")]
+    [Header("ì°¸ì¡°")]
     [SerializeField] private CHeroGrid _monsterArea;
     [SerializeField] private GameObject _defaultMonsterPrefab;
 
-    [Header("°ø¿ë ±â´É (Common)")]
+    [Header("ê³µìš© ê¸°ëŠ¥ (Common)")]
     [SerializeField] private bool _usePool = true;
 
-    [Header("µğ¹ö±×")]
+    [Header("ë””ë²„ê·¸")]
     [SerializeField] private bool _logWave = true;
 
     private readonly List<CMonster> _monsters = new List<CMonster>();
@@ -52,7 +52,7 @@ public class CWaveSpawner : MonoBehaviour
     private float _spawnTimer;
 
     /// <summary>
-    /// ³²Àº ¸ó½ºÅÍ¸¦ Á¤¸®ÇÏ°í ½ºÅ×ÀÌÁöÀÇ Ã¹ ¿şÀÌºê¸¦ ½ÃÀÛÇÑ´Ù.
+    /// ë‚¨ì€ ëª¬ìŠ¤í„°ë¥¼ ì •ë¦¬í•˜ê³  ìŠ¤í…Œì´ì§€ì˜ ì²« ì›¨ì´ë¸Œë¥¼ ì‹œì‘í•œë‹¤.
     /// </summary>
     public void Begin(CStageData stage, CBattleField field)
     {
@@ -66,7 +66,7 @@ public class CWaveSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// ¼ÒÈ¯ Å¸ÀÌ¸Ó¸¦ ÁøÇàÇÏ°í, ÇöÀç ¿şÀÌºê¸¦ ´Ù Àâ¾ÒÀ¸¸é ´ÙÀ½ ¿şÀÌºê·Î ³Ñ¾î°£´Ù.
+    /// ì†Œí™˜ íƒ€ì´ë¨¸ë¥¼ ì§„í–‰í•˜ê³ , í˜„ì¬ ì›¨ì´ë¸Œë¥¼ ë‹¤ ì¡ì•˜ìœ¼ë©´ ë‹¤ìŒ ì›¨ì´ë¸Œë¡œ ë„˜ì–´ê°„ë‹¤.
     /// </summary>
     public void Tick(float deltaTime)
     {
@@ -90,7 +90,7 @@ public class CWaveSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// ³²Àº ¸ó½ºÅÍ¸¦ ¸ğµÎ ¹İÈ¯ÇÏ°í ¿şÀÌºê ÁøÇàÀ» ÃÊ±âÈ­ÇÑ´Ù.
+    /// ë‚¨ì€ ëª¬ìŠ¤í„°ë¥¼ ëª¨ë‘ ë°˜í™˜í•˜ê³  ì›¨ì´ë¸Œ ì§„í–‰ì„ ì´ˆê¸°í™”í•œë‹¤.
     /// </summary>
     public void Clear()
     {
@@ -111,7 +111,7 @@ public class CWaveSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// ¿şÀÌºê¸¦ ½ÃÀÛÇÑ´Ù. Ã¹ ¿şÀÌºê´Â ¹Ù·Î, ÀÌÈÄ ¿şÀÌºê´Â ½ºÅ×ÀÌÁöÀÇ WaveDelay µÚ¿¡ ¼ÒÈ¯ ½ÃÀÛ
+    /// ì›¨ì´ë¸Œë¥¼ ì‹œì‘í•œë‹¤. ì²« ì›¨ì´ë¸ŒëŠ” ë°”ë¡œ, ì´í›„ ì›¨ì´ë¸ŒëŠ” ìŠ¤í…Œì´ì§€ì˜ WaveDelay ë’¤ì— ì†Œí™˜ ì‹œì‘
     /// </summary>
     private void StartWave(int waveIndex)
     {
@@ -123,12 +123,12 @@ public class CWaveSpawner : MonoBehaviour
 
         if (_logWave)
         {
-            Debug.Log($"[Wave] ¿şÀÌºê {_waveIndex + 1} / {_waves.Length} ½ÃÀÛ");
+            Debug.Log($"[Wave] ì›¨ì´ë¸Œ {_waveIndex + 1} / {_waves.Length} ì‹œì‘");
         }
     }
 
     /// <summary>
-    /// ÇöÀç ¿şÀÌºê ¸ó½ºÅÍ¸¦ °£°İ¸¶´Ù ÇÏ³ª¾¿ ¼ÒÈ¯ÇÑ´Ù.
+    /// í˜„ì¬ ì›¨ì´ë¸Œ ëª¬ìŠ¤í„°ë¥¼ ê°„ê²©ë§ˆë‹¤ í•˜ë‚˜ì”© ì†Œí™˜í•œë‹¤.
     /// </summary>
     private void TickSpawn(float deltaTime)
     {
@@ -147,7 +147,7 @@ public class CWaveSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// ÇöÀç ¿şÀÌºêÀÇ ¼ÒÈ¯ÀÌ ³¡³µ´ÂÁö È®ÀÎ
+    /// í˜„ì¬ ì›¨ì´ë¸Œì˜ ì†Œí™˜ì´ ëë‚¬ëŠ”ì§€ í™•ì¸
     /// </summary>
     private bool IsWaveSpawnDone()
     {
@@ -156,7 +156,7 @@ public class CWaveSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// ½ºÅ×ÀÌÁö¿¡ ÁöÁ¤µÈ Ä­¿¡ ¸ó½ºÅÍ¸¦ ¼ÒÈ¯ÇÑ´Ù. Ä­ÀÌ ¸·Çô ÀÖÀ¸¸é ¸ó½ºÅÍ ¿µ¿ª ¾ÈÀÇ °¡Àå °¡±î¿î ºó Ä­À¸·Î
+    /// ìŠ¤í…Œì´ì§€ì— ì§€ì •ëœ ì¹¸ì— ëª¬ìŠ¤í„°ë¥¼ ì†Œí™˜í•œë‹¤. ì¹¸ì´ ë§‰í˜€ ìˆìœ¼ë©´ ëª¬ìŠ¤í„° ì˜ì—­ ì•ˆì˜ ê°€ì¥ ê°€ê¹Œìš´ ë¹ˆ ì¹¸ìœ¼ë¡œ
     /// </summary>
     private void SpawnMonster(SSpawnInfo info)
     {
@@ -171,7 +171,7 @@ public class CWaveSpawner : MonoBehaviour
 
         if (prefab == null)
         {
-            Debug.LogWarning($"[Wave] {data.Id} ÇÁ¸®ÆÕÀÌ ¾ø½À´Ï´Ù. (_defaultMonsterPrefab È®ÀÎ)");
+            Debug.LogWarning($"[Wave] {data.Id} í”„ë¦¬íŒ¹ì´ ì—†ìŠµë‹ˆë‹¤. (_defaultMonsterPrefab í™•ì¸)");
             return;
         }
 
@@ -179,7 +179,7 @@ public class CWaveSpawner : MonoBehaviour
 
         if (!_monsterArea.IsInside(cell))
         {
-            Debug.LogWarning($"[Wave] {_stage.StageId} ¼ÒÈ¯ Ä­ {cell} ÀÌ ¸ó½ºÅÍ ¿µ¿ª ¹ÛÀÔ´Ï´Ù. °¡ÀåÀÚ¸®·Î º¸Á¤ÇÕ´Ï´Ù.");
+            Debug.LogWarning($"[Wave] {_stage.StageId} ì†Œí™˜ ì¹¸ {cell} ì´ ëª¬ìŠ¤í„° ì˜ì—­ ë°–ì…ë‹ˆë‹¤. ê°€ì¥ìë¦¬ë¡œ ë³´ì •í•©ë‹ˆë‹¤.");
             cell = new Vector2Int
                 (
                 Mathf.Clamp(cell.x, 0, _monsterArea.Width - 1),
@@ -191,7 +191,7 @@ public class CWaveSpawner : MonoBehaviour
 
         if (!_field.IsEmpty(battleCell) && !_field.TryFindNearestEmpty(battleCell, _field.MonsterStartX, out battleCell))
         {
-            Debug.LogWarning($"[Wave] ¸ó½ºÅÍ ¿µ¿ª¿¡ ºó Ä­ÀÌ ¾ø¾î {data.Id} ¼ÒÈ¯À» °Ç³Ê¶İ´Ï´Ù.");
+            Debug.LogWarning($"[Wave] ëª¬ìŠ¤í„° ì˜ì—­ì— ë¹ˆ ì¹¸ì´ ì—†ì–´ {data.Id} ì†Œí™˜ì„ ê±´ë„ˆëœë‹ˆë‹¤.");
             return;
         }
 
@@ -208,7 +208,7 @@ public class CWaveSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// ¸ó½ºÅÍ »ç¸Á ¡æ ¸ñ·Ï¿¡¼­ »©°í Ã³Ä¡ ÅëÁö ÈÄ ¹İÈ¯
+    /// ëª¬ìŠ¤í„° ì‚¬ë§ â†’ ëª©ë¡ì—ì„œ ë¹¼ê³  ì²˜ì¹˜ í†µì§€ í›„ ë°˜í™˜
     /// </summary>
     private void HandleMonsterDied(CBattleUnitBase unit)
     {

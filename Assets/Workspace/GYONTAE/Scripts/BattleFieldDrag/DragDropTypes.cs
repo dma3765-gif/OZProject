@@ -14,22 +14,22 @@ public enum EDropResult
     Move,
     Swap,
     Merge,
-    Equip      // ¾ÆÀÌÅÛÀ» ¿µ¿õ ºó ½½·Ô¿¡ ÀåÂø
+    Equip      // ì•„ì´í…œì„ ì˜ì›… ë¹ˆ ìŠ¬ë¡¯ì— ì¥ì°©
 }
 
 /// <summary>
-/// ¾î´À ±×¸®µåÀÇ ¾î´À Ä­ÀÎÁö °¡¸®Å°´Â °ª
+/// ì–´ëŠ ê·¸ë¦¬ë“œì˜ ì–´ëŠ ì¹¸ì¸ì§€ ê°€ë¦¬í‚¤ëŠ” ê°’
 /// </summary>
 public struct SCellRef
 {
     public CHeroGrid Grid;
     public Vector2Int Cell;
 
-    // ±×¸®µå°¡ ÁöÁ¤µÇ¾î ÀÖ´ÂÁö ¿©ºÎ
+    // ê·¸ë¦¬ë“œê°€ ì§€ì •ë˜ì–´ ìˆëŠ”ì§€ ì—¬ë¶€
     public bool IsValid => Grid != null;
 
     /// <summary>
-    /// ±×¸®µå¿Í Ä­ ÁÂÇ¥·Î »ı¼º
+    /// ê·¸ë¦¬ë“œì™€ ì¹¸ ì¢Œí‘œë¡œ ìƒì„±
     /// </summary>
     public SCellRef(CHeroGrid grid, Vector2Int cell)
     {
@@ -38,7 +38,7 @@ public struct SCellRef
     }
 
     /// <summary>
-    /// °°Àº ±×¸®µåÀÇ °°Àº Ä­ÀÎÁö ºñ±³
+    /// ê°™ì€ ê·¸ë¦¬ë“œì˜ ê°™ì€ ì¹¸ì¸ì§€ ë¹„êµ
     /// </summary>
     public bool IsSame(SCellRef other)
     {
@@ -47,24 +47,24 @@ public struct SCellRef
 }
 
 /// <summary>
-/// º¸µå À§ ¿ÀºêÁ§Æ®(¿µ¿õ / ¾ÆÀÌÅÛ) Á¤·Ä / µå·¡±× ¿¬Ãâ °ø¿ë °ª
+/// ë³´ë“œ ìœ„ ì˜¤ë¸Œì íŠ¸(ì˜ì›… / ì•„ì´í…œ) ì •ë ¬ / ë“œë˜ê·¸ ì—°ì¶œ ê³µìš© ê°’
 /// </summary>
 public static class CBoardSorting
 {
-    // ÁÙ ÇÏ³ª´ç Á¤·Ä Â÷ÀÌ ¡æ ¾Æ·¡ ÁÙÀÏ¼ö·Ï ¾Õ¿¡ º¸ÀÎ´Ù
+    // ì¤„ í•˜ë‚˜ë‹¹ ì •ë ¬ ì°¨ì´ â†’ ì•„ë˜ ì¤„ì¼ìˆ˜ë¡ ì•ì— ë³´ì¸ë‹¤
     public const int SortingPerRow = 10;
 
-    // µå·¡±× Áß ¿µ¿õ Á¤·Ä ¼ø¼­ (Ç×»ó ¸Ç À§)
+    // ë“œë˜ê·¸ ì¤‘ ì˜ì›… ì •ë ¬ ìˆœì„œ (í•­ìƒ ë§¨ ìœ„)
     public const int HeroDragOrder = 1000;
 
-    // µå·¡±× Áß ¾ÆÀÌÅÛ Á¤·Ä ¼ø¼­ (¿µ¿õ µå·¡±×º¸´Ùµµ À§)
+    // ë“œë˜ê·¸ ì¤‘ ì•„ì´í…œ ì •ë ¬ ìˆœì„œ (ì˜ì›… ë“œë˜ê·¸ë³´ë‹¤ë„ ìœ„)
     public const int ItemDragOrder = 1100;
 
-    // µå·¡±× Áß È®´ë ºñÀ²
+    // ë“œë˜ê·¸ ì¤‘ í™•ëŒ€ ë¹„ìœ¨
     public const float DragScale = 1.15f;
 
     /// <summary>
-    /// Ä­ À§Ä¡ ±âÁØ Á¤·Ä ¼ø¼­. ¾Æ·¡ ÁÙ(ÀÛÀº y)ÀÏ¼ö·Ï Å« °ª
+    /// ì¹¸ ìœ„ì¹˜ ê¸°ì¤€ ì •ë ¬ ìˆœì„œ. ì•„ë˜ ì¤„(ì‘ì€ y)ì¼ìˆ˜ë¡ í° ê°’
     /// </summary>
     public static int GetRowOrder(SCellRef cell)
     {
@@ -73,12 +73,12 @@ public static class CBoardSorting
 }
 
 /// <summary>
-/// ¿µ¿õ ÇÕ¼ºÀ» Ãß°¡·Î ¸·À» ¼ö ÀÖ´Â ±ÔÄ¢ (CHeroBoard.RegisterMergeRule ·Î µî·Ï)
+/// ì˜ì›… í•©ì„±ì„ ì¶”ê°€ë¡œ ë§‰ì„ ìˆ˜ ìˆëŠ” ê·œì¹™ (CHeroBoard.RegisterMergeRule ë¡œ ë“±ë¡)
 /// </summary>
 public interface IHeroMergeRule
 {
     /// <summary>
-    /// dragged ¸¦ target ¿¡ ÇÕ¼ºÇØµµ µÇ´ÂÁö
+    /// dragged ë¥¼ target ì— í•©ì„±í•´ë„ ë˜ëŠ”ì§€
     /// </summary>
     bool CanMerge(CHero dragged, CHero target);
 }

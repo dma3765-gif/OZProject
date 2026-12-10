@@ -4,42 +4,42 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
-/// ¿µ¿õ °ü¸® È­¸é. ¿µ¿õ ¸ñ·Ï Ä«µå »ı¼º, µå·¡±× »óÅÂ °ü¸®, ÆÄÆ¼ Æí¼º ¿äÃ»À» Ã³¸®ÇÑ´Ù. (Æí¼º ±ÔÄ¢Àº CPartyData)
+/// ì˜ì›… ê´€ë¦¬ í™”ë©´. ì˜ì›… ëª©ë¡ ì¹´ë“œ ìƒì„±, ë“œë˜ê·¸ ìƒíƒœ ê´€ë¦¬, íŒŒí‹° í¸ì„± ìš”ì²­ì„ ì²˜ë¦¬í•œë‹¤. (í¸ì„± ê·œì¹™ì€ CPartyData)
 /// </summary>
 public class CPartyManagerUI : MonoBehaviour
 {
-    [Header("µ¥ÀÌÅÍ")]
+    [Header("ë°ì´í„°")]
     [SerializeField] private CDataBaseSO_Players _database;
     [SerializeField] private CPartyData _party;
 
-    [Header("UI ÂüÁ¶")]
+    [Header("UI ì°¸ì¡°")]
     [SerializeField] private Canvas _canvas;
     [SerializeField] private CPartySlotUI[] _slots;
     [SerializeField] private Transform _heroAreaRoot;
     [SerializeField] private CHeroCardUI _cardPrefab;
     [SerializeField] private Image _dragGhost;
 
-    [Header("°ø¿ë ±â´É (Common)")]
-    // AudioManager È¿°úÀ½ ID (ºñ¿ö µÎ¸é Àç»ıÇÏÁö ¾ÊÀ½)
+    [Header("ê³µìš© ê¸°ëŠ¥ (Common)")]
+    // AudioManager íš¨ê³¼ìŒ ID (ë¹„ì›Œ ë‘ë©´ ì¬ìƒí•˜ì§€ ì•ŠìŒ)
     [SerializeField] private string _dropSfxId = "";
     [SerializeField] private string _removeSfxId = "";
 
-    [Header("µğ¹ö±×")]
+    [Header("ë””ë²„ê·¸")]
     [SerializeField] private bool _logDrop = true;
 
     private readonly List<CHeroCardUI> _cards = new List<CHeroCardUI>();
 
-    // µå·¡±× ÁßÀÎ ¿µ¿õ (¾øÀ¸¸é null)
+    // ë“œë˜ê·¸ ì¤‘ì¸ ì˜ì›… (ì—†ìœ¼ë©´ null)
     private CDataSO_Object_Player _dragData;
 
-    // µå·¡±×¸¦ ½ÃÀÛÇÑ ½½·Ô ¹øÈ£ (¿µ¿õ ¸ñ·Ï¿¡¼­ µé¾úÀ¸¸é -1)
+    // ë“œë˜ê·¸ë¥¼ ì‹œì‘í•œ ìŠ¬ë¡¯ ë²ˆí˜¸ (ì˜ì›… ëª©ë¡ì—ì„œ ë“¤ì—ˆìœ¼ë©´ -1)
     private int _dragFromSlot = -1;
 
-    // ÀÌ¹ø µå·¡±×°¡ ½½·Ô¿¡ ³õ¿´´ÂÁö (OnDrop ¡æ OnEndDrag ¼ø¼­·Î È£ÃâµÊ)
+    // ì´ë²ˆ ë“œë˜ê·¸ê°€ ìŠ¬ë¡¯ì— ë†“ì˜€ëŠ”ì§€ (OnDrop â†’ OnEndDrag ìˆœì„œë¡œ í˜¸ì¶œë¨)
     private bool _dropHandled;
 
     /// <summary>
-    /// ½½·Ô ¹øÈ£¸¦ ÁöÁ¤ÇÏ°í ¿µ¿õ ¸ñ·Ï Ä«µå¸¦ »ı¼ºÇÑ´Ù.
+    /// ìŠ¬ë¡¯ ë²ˆí˜¸ë¥¼ ì§€ì •í•˜ê³  ì˜ì›… ëª©ë¡ ì¹´ë“œë¥¼ ìƒì„±í•œë‹¤.
     /// </summary>
     private void Awake()
     {
@@ -58,13 +58,13 @@ public class CPartyManagerUI : MonoBehaviour
     }
 
     /// <summary>
-    /// ÆÄÆ¼ º¯°æ ÀÌº¥Æ®¸¦ ±¸µ¶ÇÏ°í È­¸éÀ» °»½ÅÇÑ´Ù.
+    /// íŒŒí‹° ë³€ê²½ ì´ë²¤íŠ¸ë¥¼ êµ¬ë…í•˜ê³  í™”ë©´ì„ ê°±ì‹ í•œë‹¤.
     /// </summary>
     private void OnEnable()
     {
         if (_party == null)
         {
-            Debug.LogWarning("[CPartyManagerUI] PartyData °¡ ¿¬°áµÇÁö ¾Ê¾Ò½À´Ï´Ù.", this);
+            Debug.LogWarning("[CPartyManagerUI] PartyData ê°€ ì—°ê²°ë˜ì§€ ì•Šì•˜ìŠµë‹ˆë‹¤.", this);
             return;
         }
 
@@ -73,7 +73,7 @@ public class CPartyManagerUI : MonoBehaviour
     }
 
     /// <summary>
-    /// ±¸µ¶À» ÇØÁ¦ÇÏ°í ÁøÇà ÁßÀÎ µå·¡±×¸¦ Á¤¸®ÇÑ´Ù.
+    /// êµ¬ë…ì„ í•´ì œí•˜ê³  ì§„í–‰ ì¤‘ì¸ ë“œë˜ê·¸ë¥¼ ì •ë¦¬í•œë‹¤.
     /// </summary>
     private void OnDisable()
     {
@@ -86,7 +86,7 @@ public class CPartyManagerUI : MonoBehaviour
     }
 
     /// <summary>
-    /// µå·¡±×¸¦ ½ÃÀÛÇÑ´Ù. fromSlot Àº ¿µ¿õ ¸ñ·Ï¿¡¼­ µé¾úÀ¸¸é -1
+    /// ë“œë˜ê·¸ë¥¼ ì‹œì‘í•œë‹¤. fromSlot ì€ ì˜ì›… ëª©ë¡ì—ì„œ ë“¤ì—ˆìœ¼ë©´ -1
     /// </summary>
     public void BeginDrag(CDataSO_Object_Player data, int fromSlot, PointerEventData eventData)
     {
@@ -103,7 +103,7 @@ public class CPartyManagerUI : MonoBehaviour
     }
 
     /// <summary>
-    /// µå·¡±× °í½ºÆ®°¡ Æ÷ÀÎÅÍ¸¦ µû¶ó°¡°Ô ÇÑ´Ù.
+    /// ë“œë˜ê·¸ ê³ ìŠ¤íŠ¸ê°€ í¬ì¸í„°ë¥¼ ë”°ë¼ê°€ê²Œ í•œë‹¤.
     /// </summary>
     public void UpdateDrag(PointerEventData eventData)
     {
@@ -116,7 +116,7 @@ public class CPartyManagerUI : MonoBehaviour
     }
 
     /// <summary>
-    /// ½½·Ô¿¡ ³õ¾ÒÀ» ¶§ µî·Ï / ±³Ã¼ / ÀÌµ¿ / ½º¿ÒÀ» ÆÇÁ¤ÇØ ½ÇÇàÇÑ´Ù.
+    /// ìŠ¬ë¡¯ì— ë†“ì•˜ì„ ë•Œ ë“±ë¡ / êµì²´ / ì´ë™ / ìŠ¤ì™‘ì„ íŒì •í•´ ì‹¤í–‰í•œë‹¤.
     /// </summary>
     public void DropOnSlot(int slotIndex)
     {
@@ -127,7 +127,7 @@ public class CPartyManagerUI : MonoBehaviour
 
         _dropHandled = true;
 
-        // ½½·Ô¿¡¼­ µé¾úÀ¸¸é ±× ½½·Ô, ¸ñ·Ï¿¡¼­ µé¾ú¾îµµ ÀÌ¹Ì ÆÄÆ¼¿¡ ÀÖÀ¸¸é ±× ½½·Ô¿¡¼­ Ãâ¹ß
+        // ìŠ¬ë¡¯ì—ì„œ ë“¤ì—ˆìœ¼ë©´ ê·¸ ìŠ¬ë¡¯, ëª©ë¡ì—ì„œ ë“¤ì—ˆì–´ë„ ì´ë¯¸ íŒŒí‹°ì— ìˆìœ¼ë©´ ê·¸ ìŠ¬ë¡¯ì—ì„œ ì¶œë°œ
         int fromIndex = _dragFromSlot >= 0 ? _dragFromSlot : _party.IndexOf(_dragData);
 
         bool isSuccess = fromIndex >= 0
@@ -141,12 +141,12 @@ public class CPartyManagerUI : MonoBehaviour
 
         if (_logDrop)
         {
-            Debug.Log($"[CPartyManagerUI] {_dragData.Id} ¡æ ½½·Ô {slotIndex} ({(isSuccess ? "¼º°ø" : "º¯È­ ¾øÀ½")})");
+            Debug.Log($"[CPartyManagerUI] {_dragData.Id} â†’ ìŠ¬ë¡¯ {slotIndex} ({(isSuccess ? "ì„±ê³µ" : "ë³€í™” ì—†ìŒ")})");
         }
     }
 
     /// <summary>
-    /// µå·¡±×¸¦ ³¡³½´Ù. ½½·Ô¿¡¼­ µç ¿µ¿õÀ» ½½·Ô ¹Û¿¡ ³õÀ¸¸é ÆÄÆ¼¿¡¼­ ÇØÁ¦ÇÑ´Ù.
+    /// ë“œë˜ê·¸ë¥¼ ëë‚¸ë‹¤. ìŠ¬ë¡¯ì—ì„œ ë“  ì˜ì›…ì„ ìŠ¬ë¡¯ ë°–ì— ë†“ìœ¼ë©´ íŒŒí‹°ì—ì„œ í•´ì œí•œë‹¤.
     /// </summary>
     public void EndDrag()
     {
@@ -162,7 +162,7 @@ public class CPartyManagerUI : MonoBehaviour
 
             if (_logDrop)
             {
-                Debug.Log($"[CPartyManagerUI] {_dragData.Id} ÆÄÆ¼ ÇØÁ¦");
+                Debug.Log($"[CPartyManagerUI] {_dragData.Id} íŒŒí‹° í•´ì œ");
             }
         }
 
@@ -170,7 +170,7 @@ public class CPartyManagerUI : MonoBehaviour
     }
 
     /// <summary>
-    /// ¿µ¿õÀ» ÆÄÆ¼¿¡¼­ ÇØÁ¦ÇÑ´Ù. (¿ìÅ¬¸¯) µå·¡±× ÁßÀÌ¸é ¹«½ÃÇÑ´Ù.
+    /// ì˜ì›…ì„ íŒŒí‹°ì—ì„œ í•´ì œí•œë‹¤. (ìš°í´ë¦­) ë“œë˜ê·¸ ì¤‘ì´ë©´ ë¬´ì‹œí•œë‹¤.
     /// </summary>
     public void RemoveFromParty(CDataSO_Object_Player data)
     {
@@ -191,24 +191,24 @@ public class CPartyManagerUI : MonoBehaviour
 
         if (_logDrop)
         {
-            Debug.Log($"[CPartyManagerUI] {data.Id} ÆÄÆ¼ ÇØÁ¦ (¿ìÅ¬¸¯)");
+            Debug.Log($"[CPartyManagerUI] {data.Id} íŒŒí‹° í•´ì œ (ìš°í´ë¦­)");
         }
     }
 
     /// <summary>
-    /// ½ºÅ×ÀÌÁö ¹öÆ°. ÆÄÆ¼°¡ ºñ¾î ÀÖÁö ¾ÊÀ¸¸é °ø¿ë SceneTransitionManager ·Î ÀüÅõ ¾À¿¡ µé¾î°£´Ù.
+    /// ìŠ¤í…Œì´ì§€ ë²„íŠ¼. íŒŒí‹°ê°€ ë¹„ì–´ ìˆì§€ ì•Šìœ¼ë©´ ê³µìš© SceneTransitionManager ë¡œ ì „íˆ¬ ì”¬ì— ë“¤ì–´ê°„ë‹¤.
     /// </summary>
     public void StartStage()
     {
         if (_party == null || _party.HeroCount == 0)
         {
-            Debug.LogWarning("[CPartyManagerUI] ÆÄÆ¼°¡ ºñ¾î ÀÖ¾î ½ºÅ×ÀÌÁö¸¦ ½ÃÀÛÇÒ ¼ö ¾ø½À´Ï´Ù.", this);
+            Debug.LogWarning("[CPartyManagerUI] íŒŒí‹°ê°€ ë¹„ì–´ ìˆì–´ ìŠ¤í…Œì´ì§€ë¥¼ ì‹œì‘í•  ìˆ˜ ì—†ìŠµë‹ˆë‹¤.", this);
             return;
         }
 
         if (!SceneTransitionManager.HasInstance)
         {
-            Debug.LogWarning("[CPartyManagerUI] SceneTransitionManager °¡ ¾ø½À´Ï´Ù. (TitleScene ºÎÅÍ ½ÇÇàÇØ¾ß »ı¼ºµÊ)", this);
+            Debug.LogWarning("[CPartyManagerUI] SceneTransitionManager ê°€ ì—†ìŠµë‹ˆë‹¤. (TitleScene ë¶€í„° ì‹¤í–‰í•´ì•¼ ìƒì„±ë¨)", this);
             return;
         }
 
@@ -216,13 +216,13 @@ public class CPartyManagerUI : MonoBehaviour
     }
 
     /// <summary>
-    /// µ¥ÀÌÅÍº£ÀÌ½ºÀÇ ¸ğµç ¿µ¿õÀ¸·Î Ä«µå¸¦ ¸¸µç´Ù.
+    /// ë°ì´í„°ë² ì´ìŠ¤ì˜ ëª¨ë“  ì˜ì›…ìœ¼ë¡œ ì¹´ë“œë¥¼ ë§Œë“ ë‹¤.
     /// </summary>
     private void CreateCards()
     {
         if (_database == null || _cardPrefab == null || _heroAreaRoot == null)
         {
-            Debug.LogWarning("[CPartyManagerUI] ¿µ¿õ ¸ñ·Ï »ı¼º¿¡ ÇÊ¿äÇÑ ÂüÁ¶°¡ ºñ¾î ÀÖ½À´Ï´Ù.", this);
+            Debug.LogWarning("[CPartyManagerUI] ì˜ì›… ëª©ë¡ ìƒì„±ì— í•„ìš”í•œ ì°¸ì¡°ê°€ ë¹„ì–´ ìˆìŠµë‹ˆë‹¤.", this);
             return;
         }
 
@@ -242,7 +242,7 @@ public class CPartyManagerUI : MonoBehaviour
     }
 
     /// <summary>
-    /// ½½·Ô°ú Ä«µå Ç¥½Ã¸¦ ÆÄÆ¼ µ¥ÀÌÅÍ¿¡ ¸ÂÃá´Ù.
+    /// ìŠ¬ë¡¯ê³¼ ì¹´ë“œ í‘œì‹œë¥¼ íŒŒí‹° ë°ì´í„°ì— ë§ì¶˜ë‹¤.
     /// </summary>
     private void Refresh()
     {
@@ -263,7 +263,7 @@ public class CPartyManagerUI : MonoBehaviour
     }
 
     /// <summary>
-    /// µå·¡±× »óÅÂ¸¦ ÃÊ±âÈ­ÇÑ´Ù.
+    /// ë“œë˜ê·¸ ìƒíƒœë¥¼ ì´ˆê¸°í™”í•œë‹¤.
     /// </summary>
     private void ResetDrag()
     {
@@ -274,7 +274,7 @@ public class CPartyManagerUI : MonoBehaviour
     }
 
     /// <summary>
-    /// µå·¡±× °í½ºÆ®¸¦ Ç¥½ÃÇÑ´Ù.
+    /// ë“œë˜ê·¸ ê³ ìŠ¤íŠ¸ë¥¼ í‘œì‹œí•œë‹¤.
     /// </summary>
     private void ShowGhost(CDataSO_Object_Player data, Vector2 screenPosition)
     {
@@ -283,7 +283,7 @@ public class CPartyManagerUI : MonoBehaviour
             return;
         }
 
-        // °í½ºÆ®°¡ ·¹ÀÌ¸¦ °¡¸®¸é ½½·ÔÀÌ OnDrop À» ¸ø ¹Ş´Â´Ù
+        // ê³ ìŠ¤íŠ¸ê°€ ë ˆì´ë¥¼ ê°€ë¦¬ë©´ ìŠ¬ë¡¯ì´ OnDrop ì„ ëª» ë°›ëŠ”ë‹¤
         _dragGhost.raycastTarget = false;
         _dragGhost.sprite = CSpriteUtil.GetHeroIcon(data);
         _dragGhost.transform.SetAsLastSibling();
@@ -293,7 +293,7 @@ public class CPartyManagerUI : MonoBehaviour
     }
 
     /// <summary>
-    /// È­¸é ÁÂÇ¥¸¦ Äµ¹ö½º ·ÎÄÃ ÁÂÇ¥·Î ¹Ù²ã °í½ºÆ®¸¦ ¿Å±ä´Ù. (Overlay / Camera ¸ğµå ¸ğµÎ µ¿ÀÛ)
+    /// í™”ë©´ ì¢Œí‘œë¥¼ ìº”ë²„ìŠ¤ ë¡œì»¬ ì¢Œí‘œë¡œ ë°”ê¿” ê³ ìŠ¤íŠ¸ë¥¼ ì˜®ê¸´ë‹¤. (Overlay / Camera ëª¨ë“œ ëª¨ë‘ ë™ì‘)
     /// </summary>
     private void MoveGhost(Vector2 screenPosition)
     {
@@ -312,7 +312,7 @@ public class CPartyManagerUI : MonoBehaviour
     }
 
     /// <summary>
-    /// µå·¡±× °í½ºÆ®¸¦ ¼û±ä´Ù.
+    /// ë“œë˜ê·¸ ê³ ìŠ¤íŠ¸ë¥¼ ìˆ¨ê¸´ë‹¤.
     /// </summary>
     private void HideGhost()
     {

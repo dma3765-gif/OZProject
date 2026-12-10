@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 /// <summary>
-/// ¸ó½ºÅÍ ÇÑ ¸¶¸®ÀÇ ¼ÒÈ¯ Á¤º¸ (¸ó½ºÅÍ + ·¹º§ + °íÁ¤ À§Ä¡)
+/// ëª¬ìŠ¤í„° í•œ ë§ˆë¦¬ì˜ ì†Œí™˜ ì •ë³´ (ëª¬ìŠ¤í„° + ë ˆë²¨ + ê³ ì • ìœ„ì¹˜)
 /// </summary>
 [Serializable]
 public struct SSpawnInfo
@@ -10,12 +10,12 @@ public struct SSpawnInfo
     public CDataSO_Object_Enemy Monster;
     public int Level;
 
-    // ¸ó½ºÅÍ ¿µ¿ª ±âÁØ Ä­ (x: 0~9, y: 0~6)
+    // ëª¬ìŠ¤í„° ì˜ì—­ ê¸°ì¤€ ì¹¸ (x: 0~9, y: 0~6)
     public Vector2Int Cell;
 }
 
 /// <summary>
-/// ¿şÀÌºê ÇÏ³ªÀÇ ±¸¼º (¼ø¼­´ë·Î ¼ÒÈ¯)
+/// ì›¨ì´ë¸Œ í•˜ë‚˜ì˜ êµ¬ì„± (ìˆœì„œëŒ€ë¡œ ì†Œí™˜)
 /// </summary>
 [Serializable]
 public struct SWaveInfo
@@ -25,24 +25,24 @@ public struct SWaveInfo
 }
 
 /// <summary>
-/// ½ºÅ×ÀÌÁö ÇÏ³ªÀÇ ¿şÀÌºê ±¸¼º. ¸ó½ºÅÍ ¼ÒÈ¯ À§Ä¡°¡ ½ºÅ×ÀÌÁö¸¶´Ù °íÁ¤µÈ´Ù.
+/// ìŠ¤í…Œì´ì§€ í•˜ë‚˜ì˜ ì›¨ì´ë¸Œ êµ¬ì„±. ëª¬ìŠ¤í„° ì†Œí™˜ ìœ„ì¹˜ê°€ ìŠ¤í…Œì´ì§€ë§ˆë‹¤ ê³ ì •ëœë‹¤.
 /// </summary>
 [CreateAssetMenu(fileName = "StageData", menuName = "Stage Data/Test")]
 public class CStageData : ScriptableObject
 {
-    // ½ºÅ×ÀÌÁö ½Äº° ID
+    // ìŠ¤í…Œì´ì§€ ì‹ë³„ ID
     public string StageId => _stageId;
 
-    // ¿şÀÌºê ¸ñ·Ï
+    // ì›¨ì´ë¸Œ ëª©ë¡
     public SWaveInfo[] Waves => _waves;
 
-    // ¿şÀÌºê »çÀÌ ´ë±â ½Ã°£ (ÃÊ)
+    // ì›¨ì´ë¸Œ ì‚¬ì´ ëŒ€ê¸° ì‹œê°„ (ì´ˆ)
     public float WaveDelay => _waveDelay;
 
-    [Header("±âº» Á¤º¸")]
+    [Header("ê¸°ë³¸ ì •ë³´")]
     [SerializeField] private string _stageId = "";
 
-    [Header("¿şÀÌºê")]
+    [Header("ì›¨ì´ë¸Œ")]
     [SerializeField] private SWaveInfo[] _waves;
     [SerializeField] private float _waveDelay = 2f;
 }

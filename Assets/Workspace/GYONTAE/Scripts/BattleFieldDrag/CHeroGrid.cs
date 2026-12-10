@@ -1,44 +1,44 @@
 using UnityEngine;
 
 /// <summary>
-/// XY Æò¸é(2D) ±×¸®µå. transform.position ÀÌ ÁÂÇÏ´Ü ²ÀÁşÁ¡ÀÌ´Ù. (È¸ÀüÀº °í·ÁÇÏÁö ¾ÊÀ½)
+/// XY í‰ë©´(2D) ê·¸ë¦¬ë“œ. transform.position ì´ ì¢Œí•˜ë‹¨ ê¼­ì§“ì ì´ë‹¤. (íšŒì „ì€ ê³ ë ¤í•˜ì§€ ì•ŠìŒ)
 /// </summary>
 public class CHeroGrid : MonoBehaviour
 {
-    // ±×¸®µå Á¾·ù (ÇÊµå / ´ë±â¼®)
+    // ê·¸ë¦¬ë“œ ì¢…ë¥˜ (í•„ë“œ / ëŒ€ê¸°ì„)
     public EGridType GridType => _gridType;
 
-    // °¡·Î Ä­ ¼ö
+    // ê°€ë¡œ ì¹¸ ìˆ˜
     public int Width => _width;
 
-    // ¼¼·Î Ä­ ¼ö
+    // ì„¸ë¡œ ì¹¸ ìˆ˜
     public int Height => _height;
 
-    // ÇÑ Ä­ Å©±â
+    // í•œ ì¹¸ í¬ê¸°
     public float CellSize => _cellSize;
 
-    // ÇöÀç ¹èÄ¡µÈ ¿µ¿õ ¼ö
+    // í˜„ì¬ ë°°ì¹˜ëœ ì˜ì›… ìˆ˜
     public int HeroCount => _heroCount;
 
-    [Header("±×¸®µå ¼³Á¤")]
+    [Header("ê·¸ë¦¬ë“œ ì„¤ì •")]
     [SerializeField] private EGridType _gridType = EGridType.Field;
     [SerializeField] private int _width = 7;
     [SerializeField] private int _height = 4;
     [SerializeField] private float _cellSize = 1.0f;
 
-    [Header("µğ¹ö±×")]
+    [Header("ë””ë²„ê·¸")]
     [SerializeField] private Color _gizmoColor = Color.cyan;
 
-    // Ä­º° ¿µ¿õ ¡æ ¹èÄ¡ Á¤º¸ÀÇ ±âÁØ µ¥ÀÌÅÍ
+    // ì¹¸ë³„ ì˜ì›… â†’ ë°°ì¹˜ ì •ë³´ì˜ ê¸°ì¤€ ë°ì´í„°
     private CHero[,] _heroes;
     private int _heroCount;
 
-    // Ä­º° ¾ÆÀÌÅÛ ¡æ ÇÑ Ä­¿¡´Â ¿µ¿õ°ú ¾ÆÀÌÅÛ Áß ÇÏ³ª¸¸ ³õÀÎ´Ù
+    // ì¹¸ë³„ ì•„ì´í…œ â†’ í•œ ì¹¸ì—ëŠ” ì˜ì›…ê³¼ ì•„ì´í…œ ì¤‘ í•˜ë‚˜ë§Œ ë†“ì¸ë‹¤
     private CItem[,] _items;
     private int _itemCount;
 
     /// <summary>
-    /// ÀÎ½ºÆåÅÍ °ªÀ» º¸Á¤ÇÏ°í Ä­ ¹è¿­À» ¸¸µç´Ù.
+    /// ì¸ìŠ¤í™í„° ê°’ì„ ë³´ì •í•˜ê³  ì¹¸ ë°°ì—´ì„ ë§Œë“ ë‹¤.
     /// </summary>
     private void Awake()
     {
@@ -54,7 +54,7 @@ public class CHeroGrid : MonoBehaviour
     }
 
     /// <summary>
-    /// ¾À ºä¿¡ ±×¸®µå ¼±À» ±×¸°´Ù.
+    /// ì”¬ ë·°ì— ê·¸ë¦¬ë“œ ì„ ì„ ê·¸ë¦°ë‹¤.
     /// </summary>
     private void OnDrawGizmos()
     {
@@ -78,7 +78,7 @@ public class CHeroGrid : MonoBehaviour
     }
 
     /// <summary>
-    /// Ä­ ÁÂÇ¥°¡ ±×¸®µå ¾ÈÀÎÁö È®ÀÎ
+    /// ì¹¸ ì¢Œí‘œê°€ ê·¸ë¦¬ë“œ ì•ˆì¸ì§€ í™•ì¸
     /// </summary>
     public bool IsInside(Vector2Int cell)
     {
@@ -86,7 +86,7 @@ public class CHeroGrid : MonoBehaviour
     }
 
     /// <summary>
-    /// ¿ùµå ÁÂÇ¥¸¦ Ä­ ÁÂÇ¥·Î ¹Ù²Û´Ù. ±×¸®µå ¹ÛÀÌ¸é false
+    /// ì›”ë“œ ì¢Œí‘œë¥¼ ì¹¸ ì¢Œí‘œë¡œ ë°”ê¾¼ë‹¤. ê·¸ë¦¬ë“œ ë°–ì´ë©´ false
     /// </summary>
     public bool TryWorldToCell(Vector3 world, out Vector2Int cell)
     {
@@ -102,7 +102,7 @@ public class CHeroGrid : MonoBehaviour
     }
 
     /// <summary>
-    /// Ä­ Áß¾ÓÀÇ ¿ùµå ÁÂÇ¥¸¦ ±¸ÇÑ´Ù.
+    /// ì¹¸ ì¤‘ì•™ì˜ ì›”ë“œ ì¢Œí‘œë¥¼ êµ¬í•œë‹¤.
     /// </summary>
     public Vector3 CellToWorld(Vector2Int cell)
     {
@@ -110,7 +110,7 @@ public class CHeroGrid : MonoBehaviour
     }
 
     /// <summary>
-    /// Ä­¿¡ ÀÖ´Â ¿µ¿õÀ» ¹İÈ¯ ¾øÀ¸¸é null
+    /// ì¹¸ì— ìˆëŠ” ì˜ì›…ì„ ë°˜í™˜ ì—†ìœ¼ë©´ null
     /// </summary>
     public CHero GetHero(Vector2Int cell)
     {
@@ -123,7 +123,7 @@ public class CHeroGrid : MonoBehaviour
     }
 
     /// <summary>
-    /// Ä­¿¡ ¿µ¿õÀ» ¹èÄ¡ÇÏ°í À§Ä¡¸¦ Ä­ Áß¾ÓÀ¸·Î ¸ÂÃá´Ù.
+    /// ì¹¸ì— ì˜ì›…ì„ ë°°ì¹˜í•˜ê³  ìœ„ì¹˜ë¥¼ ì¹¸ ì¤‘ì•™ìœ¼ë¡œ ë§ì¶˜ë‹¤.
     /// </summary>
     public void SetHero(Vector2Int cell, CHero hero)
     {
@@ -143,7 +143,7 @@ public class CHeroGrid : MonoBehaviour
     }
 
     /// <summary>
-    /// Ä­À» ºñ¿î´Ù (¿µ¿õ ¿ÀºêÁ§Æ®´Â °Çµå¸®Áö ¾ÊÀ½)
+    /// ì¹¸ì„ ë¹„ìš´ë‹¤ (ì˜ì›… ì˜¤ë¸Œì íŠ¸ëŠ” ê±´ë“œë¦¬ì§€ ì•ŠìŒ)
     /// </summary>
     public void ClearCell(Vector2Int cell)
     {
@@ -157,7 +157,7 @@ public class CHeroGrid : MonoBehaviour
     }
 
     /// <summary>
-    /// Ä­¿¡ ÀÖ´Â ¾ÆÀÌÅÛÀ» ¹İÈ¯ ¾øÀ¸¸é null
+    /// ì¹¸ì— ìˆëŠ” ì•„ì´í…œì„ ë°˜í™˜ ì—†ìœ¼ë©´ null
     /// </summary>
     public CItem GetItem(Vector2Int cell)
     {
@@ -170,7 +170,7 @@ public class CHeroGrid : MonoBehaviour
     }
 
     /// <summary>
-    /// Ä­¿¡ ¾ÆÀÌÅÛÀ» ³õ°í À§Ä¡¸¦ Ä­ Áß¾ÓÀ¸·Î ¸ÂÃá´Ù.
+    /// ì¹¸ì— ì•„ì´í…œì„ ë†“ê³  ìœ„ì¹˜ë¥¼ ì¹¸ ì¤‘ì•™ìœ¼ë¡œ ë§ì¶˜ë‹¤.
     /// </summary>
     public void SetItem(Vector2Int cell, CItem item)
     {
@@ -190,7 +190,7 @@ public class CHeroGrid : MonoBehaviour
     }
 
     /// <summary>
-    /// Ä­ÀÇ ¾ÆÀÌÅÛÀ» ºñ¿î´Ù (¾ÆÀÌÅÛ ¿ÀºêÁ§Æ®´Â °Çµå¸®Áö ¾ÊÀ½)
+    /// ì¹¸ì˜ ì•„ì´í…œì„ ë¹„ìš´ë‹¤ (ì•„ì´í…œ ì˜¤ë¸Œì íŠ¸ëŠ” ê±´ë“œë¦¬ì§€ ì•ŠìŒ)
     /// </summary>
     public void ClearItem(Vector2Int cell)
     {
@@ -204,7 +204,7 @@ public class CHeroGrid : MonoBehaviour
     }
 
     /// <summary>
-    /// ¿µ¿õµµ ¾ÆÀÌÅÛµµ ¾ø´Â Ä­ ¼ö
+    /// ì˜ì›…ë„ ì•„ì´í…œë„ ì—†ëŠ” ì¹¸ ìˆ˜
     /// </summary>
     public int GetEmptyCellCount()
     {
@@ -212,7 +212,7 @@ public class CHeroGrid : MonoBehaviour
     }
 
     /// <summary>
-    /// ¾ÕÂÊ(¾Æ·¡ ÁÙ, ¿ŞÂÊ)ºÎÅÍ ºó Ä­(¿µ¿õ / ¾ÆÀÌÅÛ ¸ğµÎ ¾øÀ½)À» Ã£´Â´Ù.
+    /// ì•ìª½(ì•„ë˜ ì¤„, ì™¼ìª½)ë¶€í„° ë¹ˆ ì¹¸(ì˜ì›… / ì•„ì´í…œ ëª¨ë‘ ì—†ìŒ)ì„ ì°¾ëŠ”ë‹¤.
     /// </summary>
     public bool TryFindEmptyCell(out Vector2Int cell)
     {
