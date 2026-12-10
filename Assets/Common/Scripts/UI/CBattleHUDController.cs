@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -24,7 +25,6 @@ public sealed class CBattleHUDController : MonoBehaviour
     [SerializeField] private TMP_Text _silverText;
     [SerializeField] private TMP_Text _stageText;
     [SerializeField] private TMP_Text _roundText;
-    [SerializeField] private TMP_Text _clearRewardText;
     [SerializeField] private TMP_Text _lifeCountText;
     [SerializeField] private TMP_Text _populationText;
     [SerializeField] private TMP_Text _nextActionText;
@@ -45,6 +45,13 @@ public sealed class CBattleHUDController : MonoBehaviour
     [SerializeField] private GameObject _gameOverPopup;
     [SerializeField] private Button _gameOverConfirmButton;
 
+    [Header("스테이지 클리어 팝업")]
+    [SerializeField] private GameObject _stageClearPopup;
+    [SerializeField] private TMP_Text _clearRecordText;
+    [SerializeField] private TMP_Text _clearDifficultyText;
+    [SerializeField] private TMP_Text _clearGoldText;
+    [SerializeField] private Button _stageClearConfirmButton;
+
     [Header("표시 문구")]
     [SerializeField] private string _stageLabel = "스테이지";
     [SerializeField] private string _noneActionLabel = "다음 라운드 정보 없음";
@@ -57,11 +64,11 @@ public sealed class CBattleHUDController : MonoBehaviour
     #region 내부 변수
 
     private CurrencyManager _currencyManager;
+    private readonly List<Image> _lifeIconList = new List<Image>();
     private int _silver;
     private int _stageNumber = 1;
     private int _roundNumber = 1;
     private int _roundCount = 15;
-    private int _clearReward;
     private int _currentLives = 3;
     private int _maxLives = 3;
     private int _currentPopulation = 3;
@@ -102,15 +109,35 @@ public sealed class CBattleHUDController : MonoBehaviour
     #region 커스텀 메소드 (Public)
 
     /// <summary>
-    /// 현재 스테이지 라운드와 클리어 보상 표시
+    /// 현재 스테이지와 라운드 정보를 표시
     /// </summary>
-    public void SetStageRound(int stageNumber, int roundNumber, int roundCount, int clearReward)
+    public void SetStageRound(int stageNumber, int roundNumber, int roundCount)
     {
         _stageNumber = Mathf.Max(1, stageNumber);
         _roundCount = Mathf.Max(1, roundCount);
         _roundNumber = Mathf.Clamp(roundNumber, 1, _roundCount);
-        _clearReward = Mathf.Max(0, clearReward);
         RenderStage();
+    }
+
+    /// <summary>
+    /// 스테이지 클리어 결과 팝업 표시
+    /// </summary>
+    public void ShowStageClearPopup(int recordRound, string difficulty, int clearGold)
+    {
+        if (_clearRecordText != null)
+        {
+            _clearRecordText.text = $"라운드 {Mathf.Max(1, recordRound)}";
+        }
+        if (_clearDifficultyText != null)
+        {
+            _clearDifficultyText.text = difficulty;
+        }
+        if (_clearGoldText != null)
+        {
+            _clearGoldText.text = $"보상 골드 {Mathf.Max(0, clearGold):N0}";
+        }
+
+        SetPopupActive(_stageClearPopup, true);
     }
 
     /// <summary>
@@ -177,6 +204,15 @@ public sealed class CBattleHUDController : MonoBehaviour
         LoadMainScene();
     }
 
+    /// <summary>
+    /// 클리어 팝업을 닫고 메인 화면으로 이동
+    /// </summary>
+    public void OnStageClearConfirmed()
+    {
+        SetPopupActive(_stageClearPopup, false);
+        LoadMainScene();
+    }
+
     #endregion
 
     #region 커스텀 메소드 (Private)
@@ -184,25 +220,49 @@ public sealed class CBattleHUDController : MonoBehaviour
     private void SubscribeButtons()
     {
         if (_retreatButton != null)
+        {
             _retreatButton.onClick.AddListener(OnRetreatButtonClicked);
+        }
         if (_retreatConfirmButton != null)
+        {
             _retreatConfirmButton.onClick.AddListener(OnRetreatConfirmed);
+        }
         if (_retreatCancelButton != null)
+        {
             _retreatCancelButton.onClick.AddListener(OnRetreatCanceled);
+        }
         if (_gameOverConfirmButton != null)
+        {
             _gameOverConfirmButton.onClick.AddListener(OnGameOverConfirmed);
+        }
+        if (_stageClearConfirmButton != null)
+        {
+            _stageClearConfirmButton.onClick.AddListener(OnStageClearConfirmed);
+        }
     }
 
     private void UnsubscribeButtons()
     {
         if (_retreatButton != null)
+        {
             _retreatButton.onClick.RemoveListener(OnRetreatButtonClicked);
+        }
         if (_retreatConfirmButton != null)
+        {
             _retreatConfirmButton.onClick.RemoveListener(OnRetreatConfirmed);
+        }
         if (_retreatCancelButton != null)
+        {
             _retreatCancelButton.onClick.RemoveListener(OnRetreatCanceled);
+        }
         if (_gameOverConfirmButton != null)
+        {
             _gameOverConfirmButton.onClick.RemoveListener(OnGameOverConfirmed);
+        }
+        if (_stageClearConfirmButton != null)
+        {
+            _stageClearConfirmButton.onClick.RemoveListener(OnStageClearConfirmed);
+        }
     }
 
     private void SubscribeCurrencyManager()
@@ -247,33 +307,67 @@ public sealed class CBattleHUDController : MonoBehaviour
     private void RenderSilver()
     {
         if (_silverText != null)
+        {
             _silverText.text = _silver.ToString("N0");
+        }
     }
 
     private void RenderStage()
     {
         if (_stageText != null)
+        {
             _stageText.text = $"{_stageLabel} {_stageNumber}";
+        }
         if (_roundText != null)
+        {
             _roundText.text = $"라운드 {_roundNumber}/{_roundCount}";
-        if (_clearRewardText != null)
-            _clearRewardText.text = _clearReward.ToString("N0");
+        }
     }
 
     private void RenderLives()
     {
         if (_lifeIcon != null)
-            _lifeIcon.enabled = true;
+        {
+            if (_lifeIconList.Count == 0)
+            {
+                _lifeIconList.Add(_lifeIcon);
+            }
+
+            RectTransform baseRect = _lifeIcon.rectTransform;
+            while (_lifeIconList.Count < _maxLives)
+            {
+                GameObject iconObject = Instantiate(_lifeIcon.gameObject, _lifeIcon.transform.parent);
+                iconObject.name = $"imgLife{_lifeIconList.Count + 1}";
+                RectTransform iconRect = iconObject.GetComponent<RectTransform>();
+                iconRect.anchoredPosition = baseRect.anchoredPosition + new Vector2((_lifeIconList.Count) * 19f, 0f);
+                _lifeIconList.Add(iconObject.GetComponent<Image>());
+            }
+
+            for (int i = 0; i < _lifeIconList.Count; i++)
+            {
+                if (_lifeIconList[i] != null)
+                {
+                    _lifeIconList[i].gameObject.SetActive(i < _currentLives);
+                }
+            }
+        }
+
         if (_lifeCountText != null)
+        {
             _lifeCountText.text = $"{_currentLives}/{_maxLives}";
+        }
     }
 
     private void RenderPopulation()
     {
         if (_populationText != null)
+        {
             _populationText.text = $"{_currentPopulation}/{_maxPopulation}";
+        }
         if (_populationIcon != null)
+        {
             _populationIcon.enabled = true;
+        }
     }
 
     private void RenderNextAction()
@@ -303,7 +397,9 @@ public sealed class CBattleHUDController : MonoBehaviour
     private void SetPopupActive(GameObject popup, bool isActive)
     {
         if (popup != null)
+        {
             popup.SetActive(isActive);
+        }
     }
 
     private void LoadMainScene()

@@ -7,6 +7,8 @@ using UnityEngine;
 /// </summary>
 public class CStageRoundRunner : MonoBehaviour
 {
+    private const int LoseSilverReward = 5;
+
     // 진행 중인 스테이지 (없으면 null → 전투 매니저의 테스트 스테이지를 그대로 쓴다)
     public CStageSO Stage => _stage;
 
@@ -228,6 +230,17 @@ public class CStageRoundRunner : MonoBehaviour
         if (_lives == 0)
         {
             OnGameOver?.Invoke();
+            return;
+        }
+
+        if (CurrencyManager.HasInstance)
+        {
+            CurrencyManager.Instance.AddSilver(LoseSilverReward);
+        }
+
+        if (_battle != null)
+        {
+            _battle.StartBattle();
         }
     }
 
