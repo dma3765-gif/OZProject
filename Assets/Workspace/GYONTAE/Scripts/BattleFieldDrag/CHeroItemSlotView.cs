@@ -1,0 +1,130 @@
+using UnityEngine;
+
+/// <summary>
+/// 영웅 머리 위 아이템 슬롯의 배경 / 테두리를 그린다. (빈 슬롯 회색, 아이템 레벨별 동 / 은 / 금 테두리)
+/// ㄴ 장착 데이터와 아이콘 위치는 CHeroItemSlots 가 맡고, 여기서는 보이는 것만 맡는다.
+/// </summary>
+[RequireComponent(typeof(CHeroItemSlots))]
+public class CHeroItemSlotView : MonoBehaviour
+{
+    [Header("슬롯 배경 (비워 두면 배경 없음)")]
+    [SerializeField] private Sprite _slotBackground;
+    [SerializeField] private Color _emptyColor = new Color(0.08f, 0.08f, 0.1f, 0.45f);     // 빈 슬롯 배경
+    [SerializeField] private Color _filledColor = new Color(0.1f, 0.1f, 0.13f, 0.95f);     // 아이템이 든 슬롯 배경
+
+    [Header("슬롯 테두리 (아이템 레벨 색)")]
+    [SerializeField] private float _borderWidth = 0.05f;                                   // 테두리 두께 (영웅 로컬 단위)
+    [SerializeField] private Color _emptyBorderColor = new Color(0.6f, 0.6f, 0.65f, 0.5f); // 빈 슬롯 테두리
+    // 아이템 레벨별 테두리 (1 동 / 2 은 / 3 금)
+    [SerializeField]
+    private Color[] _levelBorderColors =
+    {
+        new Color(0.85f, 0.55f, 0.3f),
+        new Color(0.85f, 0.9f, 0.95f),
+        new Color(1f, 0.82f, 0.2f)
+    };
+
+    private CHeroItemSlots _slots;
+    private SpriteRenderer[] _backgrounds;
+    private SpriteRenderer[] _borders;
+
+    /// <summary>
+    /// 슬롯 컴포넌트를 캐싱하고 배경 / 테두리 렌더러를 만든다.
+    /// </summary>
+    private void Awake()
+    {
+        _slots = GetComponent<CHeroItemSlots>();
+        CreateRenderers();
+    }
+
+    /// <summary>
+    /// 영웅 정렬 순서 / 장착 상태가 바뀌어도 맞게 보이도록 매 프레임 위치 / 정렬 / 색을 맞춘다.
+    /// </summary>
+    private void LateUpdate()
+    {
+        SpriteRenderer heroRenderer = _slots.HeroRenderer;
+
+        if (_backgrounds == null || heroRenderer == null)
+        {
+            return;
+        }
+
+        // 테두리 = 영웅 + SortingOffset, 배경 +1 (아이콘은 +2 로 CHeroItemSlots 가 맞춘다)
+        int order = heroRenderer.sortingOrder + CHeroItemSlots.SortingOffset;
+        int layerId = heroRenderer.sortingLayerID;
+
+        for (int i = 0; i < CHeroItemSlots.MaxSlotCount; i++)
+        {
+            CItem item = _slots.GetItem(i);
+            Vector3 position = _slots.GetSlotPosition(i);
+
+            UpdateSlotRenderer(_borders[i], position, layerId, order, GetBorderColor(item));
+            UpdateSlotRenderer(_backgrounds[i], position, layerId, order + 1, item != null ? _filledColor : _emptyColor);
+        }
+    }
+
+    /// <summary>
+    /// 슬롯 배경 / 테두리 렌더러를 자식으로 만든다. (풀 재사용 시 다시 만들지 않음)
+    /// </summary>
+    private void CreateRenderers()
+    {
+        if (_backgrounds != null || _slotBackground == null)
+        {
+            return;
+        }
+
+        _backgrounds = new SpriteRenderer[CHeroItemSlots.MaxSlotCount];
+        _borders = new SpriteRenderer[CHeroItemSlots.MaxSlotCount];
+
+        // 테두리는 슬롯 전체 크기, 배경은 테두리 두께만큼 안쪽 → 배경 뒤로 테두리가 보인다
+        float slotSize = _slots.SlotSize;
+        float innerSize = Mathf.Max(0.01f, slotSize - _borderWidth * 2f);
+
+        for (int i = 0; i < CHeroItemSlots.MaxSlotCount; i++)
+        {
+            _borders[i] = CreateSlotRenderer($"ItemSlotBorder_{i}", slotSize);
+            _backgrounds[i] = CreateSlotRenderer($"ItemSlot_{i}", innerSize);
+        }
+    }
+
+    /// <summary>
+    /// 슬롯용 사각형 렌더러를 자식으로 만든다. 배경 스프라이트 원본 크기와 상관없이 size 로 맞춘다.
+    /// </summary>
+    private SpriteRenderer CreateSlotRenderer(string objectName, float size)
+    {
+        Vector3 spriteSize = _slotBackground.bounds.size;
+
+        GameObject slot = new GameObject(objectName);
+        slot.transform.SetParent(transform, false);
+        slot.transform.localScale = new Vector3(size / spriteSize.x, size / spriteSize.y, 1f);
+
+        SpriteRenderer slotRenderer = slot.AddComponent<SpriteRenderer>();
+        slotRenderer.sprite = _slotBackground;
+        return slotRenderer;
+    }
+
+    /// <summary>
+    /// 슬롯 렌더러 위치 / 정렬 / 색을 맞춘다.
+    /// </summary>
+    private static void UpdateSlotRenderer(SpriteRenderer slotRenderer, Vector3 position, int layerId, int order, Color color)
+    {
+        slotRenderer.transform.localPosition = position;
+        slotRenderer.sortingLayerID = layerId;
+        slotRenderer.sortingOrder = order;
+        slotRenderer.color = color;
+    }
+
+    /// <summary>
+    /// 슬롯 테두리 색. 비었으면 회색, 아이템이 있으면 레벨 색 (동 / 은 / 금)
+    /// </summary>
+    private Color GetBorderColor(CItem item)
+    {
+        if (item == null || _levelBorderColors == null || _levelBorderColors.Length == 0)
+        {
+            return _emptyBorderColor;
+        }
+
+        int index = Mathf.Clamp(item.Level - 1, 0, _levelBorderColors.Length - 1);
+        return _levelBorderColors[index];
+    }
+}

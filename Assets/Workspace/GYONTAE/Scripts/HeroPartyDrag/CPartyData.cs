@@ -2,15 +2,12 @@ using System;
 using UnityEngine;
 
 /// <summary>
-/// ÆÄÆ¼ Æí¼º µ¥ÀÌÅÍ. °ü¸® ¾À°ú ÀüÅõ ¾ÀÀÌ °°Àº ¿¡¼ÂÀ» ÂüÁ¶ÇØ¼­ ¾ÀÀÌ ¹Ù²î¾îµµ ÆÄÆ¼°¡ À¯ÁöµÈ´Ù.
+/// íŒŒí‹° í¸ì„± ë°ì´í„°. ê´€ë¦¬ ì”¬ê³¼ ì „íˆ¬ ì”¬ì´ ê°™ì€ ì—ì…‹ì„ ì°¸ì¡°í•´ì„œ ì”¬ì´ ë°”ë€Œì–´ë„ íŒŒí‹°ê°€ ìœ ì§€ëœë‹¤.
 /// </summary>
 [CreateAssetMenu(fileName = "PartyData", menuName = "Party Data/Test")]
 public class CPartyData : ScriptableObject
 {
-    // ÆÄÆ¼ ½½·Ô ¼ö
-    public int SlotCount => _slotCount;
-
-    // ÆÄÆ¼¿¡ µî·ÏµÈ ¿µ¿õ ¼ö
+    // íŒŒí‹°ì— ë“±ë¡ëœ ì˜ì›… ìˆ˜
     public int HeroCount
     {
         get
@@ -29,17 +26,17 @@ public class CPartyData : ScriptableObject
         }
     }
 
-    // ÆÄÆ¼ ±¸¼ºÀÌ ¹Ù²ñ (µî·Ï / ±³Ã¼ / ÀÌµ¿ / ÇØÁ¦)
+    // íŒŒí‹° êµ¬ì„±ì´ ë°”ë€œ (ë“±ë¡ / êµì²´ / ì´ë™ / í•´ì œ)
     public event Action OnPartyChanged;
 
-    [Header("½½·Ô ¼³Á¤")]
+    [Header("ìŠ¬ë¡¯ ì„¤ì •")]
     [SerializeField] private int _slotCount = 4;
 
-    // ·±Å¸ÀÓ °ª ¡æ ¿¡¼Â ÆÄÀÏ¿¡ ÀúÀåµÇÁö ¾Ê´Â´Ù
+    // ëŸ°íƒ€ì„ ê°’ â†’ ì—ì…‹ íŒŒì¼ì— ì €ì¥ë˜ì§€ ì•ŠëŠ”ë‹¤
     [NonSerialized] private CDataSO_Object_Player[] _slots;
 
     /// <summary>
-    /// ¿¡¼ÂÀÌ ·ÎµåµÉ ¶§ ÆÄÆ¼¸¦ ÃÊ±âÈ­ÇÑ´Ù.
+    /// ì—ì…‹ì´ ë¡œë“œë  ë•Œ íŒŒí‹°ë¥¼ ì´ˆê¸°í™”í•œë‹¤.
     /// </summary>
     private void OnEnable()
     {
@@ -47,7 +44,7 @@ public class CPartyData : ScriptableObject
     }
 
     /// <summary>
-    /// ÆÄÆ¼¸¦ ºñ¿î´Ù.
+    /// íŒŒí‹°ë¥¼ ë¹„ìš´ë‹¤.
     /// </summary>
     public void ResetParty()
     {
@@ -57,7 +54,7 @@ public class CPartyData : ScriptableObject
     }
 
     /// <summary>
-    /// ½½·ÔÀÇ ¿µ¿õÀ» ¹İÈ¯ÇÑ´Ù. ºñ¾ú°Å³ª ¹üÀ§ ¹ÛÀÌ¸é null
+    /// ìŠ¬ë¡¯ì˜ ì˜ì›…ì„ ë°˜í™˜í•œë‹¤. ë¹„ì—ˆê±°ë‚˜ ë²”ìœ„ ë°–ì´ë©´ null
     /// </summary>
     public CDataSO_Object_Player GetSlot(int index)
     {
@@ -70,7 +67,7 @@ public class CPartyData : ScriptableObject
     }
 
     /// <summary>
-    /// °°Àº ¿µ¿õ(Id ±âÁØ, ·¹º§ ¹«°ü)ÀÌ ÀÖ´Â ½½·Ô ¹øÈ£. ¾øÀ¸¸é -1
+    /// ê°™ì€ ì˜ì›…(Id ê¸°ì¤€, ë ˆë²¨ ë¬´ê´€)ì´ ìˆëŠ” ìŠ¬ë¡¯ ë²ˆí˜¸. ì—†ìœ¼ë©´ -1
     /// </summary>
     public int IndexOf(CDataSO_Object_Player data)
     {
@@ -86,7 +83,7 @@ public class CPartyData : ScriptableObject
                 continue;
             }
 
-            // °ø¿ë StringExtension ¡æ ´ë¼Ò¹®ÀÚ ¹«½Ã ºñ±³
+            // ê³µìš© StringExtension â†’ ëŒ€ì†Œë¬¸ì ë¬´ì‹œ ë¹„êµ
             if (_slots[i].Id.EqualsIC(data.Id))
             {
                 return i;
@@ -97,7 +94,7 @@ public class CPartyData : ScriptableObject
     }
 
     /// <summary>
-    /// ÆÄÆ¼¿¡ ¾ø´Â ¿µ¿õÀ» ½½·Ô¿¡ µî·ÏÇÑ´Ù. ½½·Ô¿¡ ¿µ¿õÀÌ ÀÖÀ¸¸é ±³Ã¼µÈ´Ù.
+    /// íŒŒí‹°ì— ì—†ëŠ” ì˜ì›…ì„ ìŠ¬ë¡¯ì— ë“±ë¡í•œë‹¤. ìŠ¬ë¡¯ì— ì˜ì›…ì´ ìˆìœ¼ë©´ êµì²´ëœë‹¤.
     /// </summary>
     public bool TrySetSlot(int index, CDataSO_Object_Player data)
     {
@@ -112,7 +109,7 @@ public class CPartyData : ScriptableObject
     }
 
     /// <summary>
-    /// µÎ ½½·ÔÀ» ¸Â¹Ù²Û´Ù. ´ë»óÀÌ ºñ¾î ÀÖÀ¸¸é ÀÌµ¿ÀÌ µÈ´Ù.
+    /// ë‘ ìŠ¬ë¡¯ì„ ë§ë°”ê¾¼ë‹¤. ëŒ€ìƒì´ ë¹„ì–´ ìˆìœ¼ë©´ ì´ë™ì´ ëœë‹¤.
     /// </summary>
     public bool TryMoveOrSwap(int fromIndex, int toIndex)
     {
@@ -130,7 +127,7 @@ public class CPartyData : ScriptableObject
     }
 
     /// <summary>
-    /// ½½·ÔÀ» ºñ¿î´Ù.
+    /// ìŠ¬ë¡¯ì„ ë¹„ìš´ë‹¤.
     /// </summary>
     public void ClearSlot(int index)
     {
@@ -144,7 +141,7 @@ public class CPartyData : ScriptableObject
     }
 
     /// <summary>
-    /// ÆÄÆ¼¿¡ µî·ÏµÈ ¿µ¿õ Áß ÇÏ³ª¸¦ °°Àº È®·ü·Î »Ì´Â´Ù. ÆÄÆ¼°¡ ºñ¾úÀ¸¸é null
+    /// íŒŒí‹°ì— ë“±ë¡ëœ ì˜ì›… ì¤‘ í•˜ë‚˜ë¥¼ ê°™ì€ í™•ë¥ ë¡œ ë½‘ëŠ”ë‹¤. íŒŒí‹°ê°€ ë¹„ì—ˆìœ¼ë©´ null
     /// </summary>
     public CDataSO_Object_Player GetRandomHero()
     {
@@ -155,7 +152,7 @@ public class CPartyData : ScriptableObject
             return null;
         }
 
-        // System °ú ÀÌ¸§ÀÌ °ãÄ¡¹Ç·Î UnityEngine.Random À» ¸í½Ã
+        // System ê³¼ ì´ë¦„ì´ ê²¹ì¹˜ë¯€ë¡œ UnityEngine.Random ì„ ëª…ì‹œ
         int pick = UnityEngine.Random.Range(0, count);
 
         for (int i = 0; i < _slots.Length; i++)
@@ -177,7 +174,59 @@ public class CPartyData : ScriptableObject
     }
 
     /// <summary>
-    /// ½½·Ô ¹øÈ£°¡ ¹üÀ§ ¾ÈÀÎÁö È®ÀÎÇÑ´Ù.
+    /// ìŠ¬ë¡¯ ìˆœì„œëŒ€ë¡œ ì˜ì›… ID ë°°ì—´ì„ ë§Œë“ ë‹¤. ë¹ˆ ìŠ¬ë¡¯ì€ ë¹ˆ ë¬¸ìì—´ (ì„¸ì´ë¸Œ ì €ì¥ìš©)
+    /// </summary>
+    public string[] GetHeroIds()
+    {
+        string[] ids = new string[_slotCount];
+
+        for (int i = 0; i < ids.Length; i++)
+        {
+            CDataSO_Object_Player data = GetSlot(i);
+            ids[i] = data != null ? data.Id : "";
+        }
+
+        return ids;
+    }
+
+    /// <summary>
+    /// ì €ì¥ëœ ì˜ì›… ID ë¡œ íŒŒí‹°ë¥¼ ë‹¤ì‹œ ì±„ìš´ë‹¤. ë°ì´í„°ë² ì´ìŠ¤ì— ì—†ëŠ” ID ëŠ” ê±´ë„ˆë›´ë‹¤.
+    /// </summary>
+    public bool TryLoadFromIds(string[] ids, CDataBaseSO_Players database)
+    {
+        if (ids == null || database == null || _slots == null)
+        {
+            return false;
+        }
+
+        bool loaded = false;
+
+        for (int i = 0; i < ids.Length && i < _slots.Length; i++)
+        {
+            if (string.IsNullOrEmpty(ids[i]) || !database.TryGetData(ids[i], out CDataSO_Object_Player data))
+            {
+                continue;
+            }
+
+            if (IndexOf(data) >= 0)
+            {
+                continue;
+            }
+
+            _slots[i] = data;
+            loaded = true;
+        }
+
+        if (loaded)
+        {
+            OnPartyChanged?.Invoke();
+        }
+
+        return loaded;
+    }
+
+    /// <summary>
+    /// ìŠ¬ë¡¯ ë²ˆí˜¸ê°€ ë²”ìœ„ ì•ˆì¸ì§€ í™•ì¸í•œë‹¤.
     /// </summary>
     private bool IsValidIndex(int index)
     {

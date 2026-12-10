@@ -27,10 +27,9 @@ public enum EHeroAnimState
 
 /// <summary>
 /// 전투 중 이동 / 공격에 맞춰 영웅 그림을 프레임 단위로 바꾼다.
-/// 영웅 프리팹에 함께 붙어 있는 CHeroCombat 의 이동 / 공격 상태를 읽는다.
+/// 같은 오브젝트의 전투 유닛(CBattleUnitBase)이 알려 주는 이동 / 공격 상태만 읽는다. (영웅 전투 클래스에 묶이지 않음)
 /// </summary>
 [RequireComponent(typeof(CHero))]
-[RequireComponent(typeof(CHeroCombat))]
 public class CHeroAnimator : MonoBehaviour
 {
     // 공격 애니메이션이 공격 간격 중 차지하는 최대 비율 → 다음 공격 전에 끝나도록
@@ -62,7 +61,12 @@ public class CHeroAnimator : MonoBehaviour
     private void Awake()
     {
         _hero = GetComponent<CHero>();
-        _unit = GetComponent<CHeroCombat>();
+        _unit = GetComponent<CBattleUnitBase>();
+
+        if (_unit == null)
+        {
+            Debug.LogWarning("[CHeroAnimator] 같은 오브젝트에 전투 유닛(CBattleUnitBase)이 없어 기본 그림만 표시합니다.", this);
+        }
     }
 
     /// <summary>

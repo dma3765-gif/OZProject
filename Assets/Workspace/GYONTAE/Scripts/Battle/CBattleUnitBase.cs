@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// ¿µ¿õ / ¸ó½ºÅÍ °øÅë ÀüÅõ À¯´Ö. Ä­ ´ÜÀ§·Î ÀÌµ¿ÇÏ°í, »ç°Å¸®(Ä­) ¾ÈÀÌ¸é °ø°İÇÑ´Ù.
-/// Á¾·ùº°·Î ´Ù¸¥ °Ç ´É·ÂÄ¡ °è»ê»ÓÀÌ¶ó Stat ¸¸ abstract ·Î ¹Ş°í, ÀüÅõ ¼öÄ¡´Â Stat ¿¡¼­ °øÅëÀ¸·Î ¸¸µç´Ù.
+/// ì˜ì›… / ëª¬ìŠ¤í„° ê³µí†µ ì „íˆ¬ ìœ ë‹›. ì¹¸ ë‹¨ìœ„ë¡œ ì´ë™í•˜ê³ , ì‚¬ê±°ë¦¬(ì¹¸) ì•ˆì´ë©´ ê³µê²©í•œë‹¤.
+/// ì¢…ë¥˜ë³„ë¡œ ë‹¤ë¥¸ ê±´ ëŠ¥ë ¥ì¹˜ ê³„ì‚°ë¿ì´ë¼ Stat ë§Œ abstract ë¡œ ë°›ê³ , ì „íˆ¬ ìˆ˜ì¹˜ëŠ” Stat ì—ì„œ ê³µí†µìœ¼ë¡œ ë§Œë“ ë‹¤.
 /// </summary>
 public abstract class CBattleUnitBase : MonoBehaviour
 {
-    // »óÇÏÁÂ¿ì 4¹æÇâ ÀÌµ¿
+    // ìƒí•˜ì¢Œìš° 4ë°©í–¥ ì´ë™
     private static readonly Vector2Int[] Directions =
     {
         Vector2Int.right,
@@ -17,49 +17,49 @@ public abstract class CBattleUnitBase : MonoBehaviour
         Vector2Int.down
     };
 
-    // »ç¸Á ¿©ºÎ
+    // ì‚¬ë§ ì—¬ë¶€
     public bool IsDead => _hp <= 0;
 
-    // ÇöÀç ¿ùµå À§Ä¡
+    // í˜„ì¬ ì›”ë“œ ìœ„ì¹˜
     public Vector3 Position => transform.position;
 
-    // ÇöÀç Ã¼·Â
+    // í˜„ì¬ ì²´ë ¥
     public int Hp => _hp;
 
-    // ÇöÀç Ä­ (ÀÌµ¿ ÁßÀÌ¸é µµÂøÇÒ Ä­)
+    // í˜„ì¬ ì¹¸ (ì´ë™ ì¤‘ì´ë©´ ë„ì°©í•  ì¹¸)
     public Vector2Int Cell => _cell;
 
-    // Ä­ »çÀÌ¸¦ ÀÌµ¿ ÁßÀÎÁö (°È±â ¾Ö´Ï¸ŞÀÌ¼Ç µî)
+    // ì¹¸ ì‚¬ì´ë¥¼ ì´ë™ ì¤‘ì¸ì§€ (ê±·ê¸° ì• ë‹ˆë©”ì´ì…˜ ë“±)
     public bool IsMoving => _isMoving;
 
-    // ÀÌµ¿ ÁßÀÎ ¹æÇâ (Ãâ¹ß ¡æ µµÂø, ÀÌµ¿ ÁßÀÌ ¾Æ´Ï¸é ¸¶Áö¸· ÀÌµ¿ ¹æÇâ)
+    // ì´ë™ ì¤‘ì¸ ë°©í–¥ (ì¶œë°œ â†’ ë„ì°©, ì´ë™ ì¤‘ì´ ì•„ë‹ˆë©´ ë§ˆì§€ë§‰ ì´ë™ ë°©í–¥)
     public Vector3 MoveDirection => _moveTo - _moveFrom;
 
-    // ·¹º§ µîÀÌ Àû¿ëµÈ ÇöÀç ½ºÅÈ (¿µ¿õ / ¸ó½ºÅÍ°¡ °¢ÀÚ °è»ê)
+    // ë ˆë²¨ ë“±ì´ ì ìš©ëœ í˜„ì¬ ìŠ¤íƒ¯ (ì˜ì›… / ëª¬ìŠ¤í„°ê°€ ê°ì ê³„ì‚°)
     public abstract SStatData Stat { get; }
 
-    // ÃÖ´ë Ã¼·Â
+    // ìµœëŒ€ ì²´ë ¥
     public int MaxHp => Mathf.Max(1, Mathf.RoundToInt(Stat.Hp));
 
-    // 1È¸ °ø°İ·Â
+    // 1íšŒ ê³µê²©ë ¥
     public int Attack => Mathf.RoundToInt(Stat.Attack);
 
-    // °ø°İ °£°İ (ÃÊ) = 1 / °ø°İ ¼Óµµ
+    // ê³µê²© ê°„ê²© (ì´ˆ) = 1 / ê³µê²© ì†ë„
     public float AttackInterval => CLevelStat.ToAttackInterval(Stat.AttackSpeed);
 
-    // °ø°İ »ç°Å¸® (Ä­ ¼ö, ÃÖ¼Ò 1)
+    // ê³µê²© ì‚¬ê±°ë¦¬ (ì¹¸ ìˆ˜, ìµœì†Œ 1)
     public float AttackRange => Mathf.Max(1, Stat.AttackRange);
 
-    // ÀÌµ¿ ¼Óµµ (ÃÊ´ç Ä­ ¼ö)
+    // ì´ë™ ì†ë„ (ì´ˆë‹¹ ì¹¸ ìˆ˜)
     public float MoveSpeed => Stat.MoveSpeed;
 
-    // »ç¸ÁÇßÀ» ¶§
+    // ì‚¬ë§í–ˆì„ ë•Œ
     public event Action<CBattleUnitBase> OnDied;
 
-    // Ã¼·ÂÀÌ ¹Ù²î¾úÀ» ¶§ (ÇöÀç, ÃÖ´ë)
+    // ì²´ë ¥ì´ ë°”ë€Œì—ˆì„ ë•Œ (í˜„ì¬, ìµœëŒ€)
     public event Action<int, int> OnHpChanged;
 
-    // °ø°İÇßÀ» ¶§ (°ø°İ ´ë»ó) ¡æ °ø°İ ¾Ö´Ï¸ŞÀÌ¼Ç µî
+    // ê³µê²©í–ˆì„ ë•Œ (ê³µê²© ëŒ€ìƒ) â†’ ê³µê²© ì• ë‹ˆë©”ì´ì…˜ ë“±
     public event Action<CBattleUnitBase> OnAttacked;
 
     private CBattleField _field;
@@ -73,7 +73,7 @@ public abstract class CBattleUnitBase : MonoBehaviour
     private float _moveProgress;
 
     /// <summary>
-    /// ÀüÅõ ±×¸®µå¿¡ ¿Ã¸®°í Ã¼·Â / ÄğÅ¸ÀÓ / ÀÌµ¿ »óÅÂ¸¦ ÃÊ±âÈ­ÇÑ´Ù. (Ç® Àç»ç¿ë ´ëºñ)
+    /// ì „íˆ¬ ê·¸ë¦¬ë“œì— ì˜¬ë¦¬ê³  ì²´ë ¥ / ì¿¨íƒ€ì„ / ì´ë™ ìƒíƒœë¥¼ ì´ˆê¸°í™”í•œë‹¤. (í’€ ì¬ì‚¬ìš© ëŒ€ë¹„)
     /// </summary>
     protected void BeginBattle(CBattleField field, Vector2Int cell)
     {
@@ -90,7 +90,7 @@ public abstract class CBattleUnitBase : MonoBehaviour
     }
 
     /// <summary>
-    /// ÀüÅõ ±×¸®µå¿¡¼­ ³»¸°´Ù.
+    /// ì „íˆ¬ ê·¸ë¦¬ë“œì—ì„œ ë‚´ë¦°ë‹¤.
     /// </summary>
     public void EndBattle()
     {
@@ -104,7 +104,7 @@ public abstract class CBattleUnitBase : MonoBehaviour
     }
 
     /// <summary>
-    /// ÀÌµ¿ ÁßÀÌ¸é ÀÌµ¿À» ¸¶Àú ÇÏ°í, ¾Æ´Ï¸é °¡Àå °¡±î¿î ÀûÀ» °ø°İÇÏ°Å³ª ÇÑ Ä­ ´Ù°¡°£´Ù.
+    /// ì´ë™ ì¤‘ì´ë©´ ì´ë™ì„ ë§ˆì € í•˜ê³ , ì•„ë‹ˆë©´ ê°€ì¥ ê°€ê¹Œìš´ ì ì„ ê³µê²©í•˜ê±°ë‚˜ í•œ ì¹¸ ë‹¤ê°€ê°„ë‹¤.
     /// </summary>
     public void TickCombat<T>(float deltaTime, IReadOnlyList<T> enemies) where T : CBattleUnitBase
     {
@@ -138,7 +138,7 @@ public abstract class CBattleUnitBase : MonoBehaviour
     }
 
     /// <summary>
-    /// ÇÇÇØ¸¦ ¹Ş°í, Ã¼·ÂÀÌ 0 ÀÌ µÇ¸é Ä­À» ºñ¿ì°í »ç¸ÁÀ» ¾Ë¸°´Ù.
+    /// í”¼í•´ë¥¼ ë°›ê³ , ì²´ë ¥ì´ 0 ì´ ë˜ë©´ ì¹¸ì„ ë¹„ìš°ê³  ì‚¬ë§ì„ ì•Œë¦°ë‹¤.
     /// </summary>
     public void TakeDamage(int damage)
     {
@@ -160,7 +160,7 @@ public abstract class CBattleUnitBase : MonoBehaviour
     }
 
     /// <summary>
-    /// Ä­ °Å¸® ±âÁØÀ¸·Î °¡Àå °¡±î¿î »ì¾Æ ÀÖ´Â ÀûÀ» Ã£´Â´Ù.
+    /// ì¹¸ ê±°ë¦¬ ê¸°ì¤€ìœ¼ë¡œ ê°€ì¥ ê°€ê¹Œìš´ ì‚´ì•„ ìˆëŠ” ì ì„ ì°¾ëŠ”ë‹¤.
     /// </summary>
     private T FindNearest<T>(IReadOnlyList<T> enemies) where T : CBattleUnitBase
     {
@@ -191,7 +191,7 @@ public abstract class CBattleUnitBase : MonoBehaviour
     }
 
     /// <summary>
-    /// »ç°Å¸® ÆÇÁ¤. ´ë°¢¼±µµ 1Ä­À¸·Î Ä£´Ù. (°¡·Î/¼¼·Î Â÷ÀÌ Áß Å« °ª)
+    /// ì‚¬ê±°ë¦¬ íŒì •. ëŒ€ê°ì„ ë„ 1ì¹¸ìœ¼ë¡œ ì¹œë‹¤. (ê°€ë¡œ/ì„¸ë¡œ ì°¨ì´ ì¤‘ í° ê°’)
     /// </summary>
     private bool IsInRange(CBattleUnitBase target)
     {
@@ -202,7 +202,7 @@ public abstract class CBattleUnitBase : MonoBehaviour
     }
 
     /// <summary>
-    /// ÄğÅ¸ÀÓÀÌ Ã¡À¸¸é °ø°İÇÑ´Ù.
+    /// ì¿¨íƒ€ì„ì´ ì°¼ìœ¼ë©´ ê³µê²©í•œë‹¤.
     /// </summary>
     private void TryAttack(CBattleUnitBase target)
     {
@@ -213,13 +213,13 @@ public abstract class CBattleUnitBase : MonoBehaviour
 
         _attackTimer = AttackInterval;
 
-        // ´ë»óÀÌ Á×±â Àü¿¡ ¾Ë¸°´Ù ¡æ ´ë»ó À§Ä¡·Î ¹æÇâÀ» ÀâÀ» ¼ö ÀÖ°Ô
+        // ëŒ€ìƒì´ ì£½ê¸° ì „ì— ì•Œë¦°ë‹¤ â†’ ëŒ€ìƒ ìœ„ì¹˜ë¡œ ë°©í–¥ì„ ì¡ì„ ìˆ˜ ìˆê²Œ
         OnAttacked?.Invoke(target);
         target.TakeDamage(Attack);
     }
 
     /// <summary>
-    /// »óÇÏÁÂ¿ì ºó Ä­ Áß ¸ñÇ¥¿¡ °¡Àå °¡±î¿öÁö´Â Ä­À¸·Î ÇÑ Ä­ ÀÌµ¿À» ½ÃÀÛÇÑ´Ù. °¡±î¿öÁö´Â Ä­ÀÌ ¾øÀ¸¸é ´ë±â
+    /// ìƒí•˜ì¢Œìš° ë¹ˆ ì¹¸ ì¤‘ ëª©í‘œì— ê°€ì¥ ê°€ê¹Œì›Œì§€ëŠ” ì¹¸ìœ¼ë¡œ í•œ ì¹¸ ì´ë™ì„ ì‹œì‘í•œë‹¤. ê°€ê¹Œì›Œì§€ëŠ” ì¹¸ì´ ì—†ìœ¼ë©´ ëŒ€ê¸°
     /// </summary>
     private void TryStepToward(Vector2Int targetCell)
     {
@@ -256,7 +256,7 @@ public abstract class CBattleUnitBase : MonoBehaviour
             return;
         }
 
-        // µµÂøÇÒ Ä­À» ¸ÕÀú Â÷ÁöÇØ µĞ´Ù ¡æ µÎ À¯´ÖÀÌ °°Àº Ä­À¸·Î µé¾î°¡Áö ¾Ê°Ô
+        // ë„ì°©í•  ì¹¸ì„ ë¨¼ì € ì°¨ì§€í•´ ë‘”ë‹¤ â†’ ë‘ ìœ ë‹›ì´ ê°™ì€ ì¹¸ìœ¼ë¡œ ë“¤ì–´ê°€ì§€ ì•Šê²Œ
         _field.ClearCell(_cell, this);
         _field.SetUnit(bestCell, this);
 
@@ -268,7 +268,7 @@ public abstract class CBattleUnitBase : MonoBehaviour
     }
 
     /// <summary>
-    /// ´ÙÀ½ Ä­±îÁö ºÎµå·´°Ô ÀÌµ¿ÇÑ´Ù. (ÇÑ Ä­¿¡ 1 / MoveSpeed ÃÊ)
+    /// ë‹¤ìŒ ì¹¸ê¹Œì§€ ë¶€ë“œëŸ½ê²Œ ì´ë™í•œë‹¤. (í•œ ì¹¸ì— 1 / MoveSpeed ì´ˆ)
     /// </summary>
     private void TickMove(float deltaTime)
     {

@@ -1,32 +1,32 @@
 using UnityEngine;
 
 /// <summary>
-/// ¿µ¿õ º»Ã¼. ÀÚ±â µ¥ÀÌÅÍ / ·¹º§°ú ÇöÀç À§Ä¡(Ä­)¸¸ ¾Ë°í, À§Ä¡ º¯°æÀº ±×¸®µå°¡ ÇØ ÁØ´Ù.
+/// ì˜ì›… ë³¸ì²´. ìê¸° ë°ì´í„° / ë ˆë²¨ê³¼ í˜„ì¬ ìœ„ì¹˜(ì¹¸)ë§Œ ì•Œê³ , ìœ„ì¹˜ ë³€ê²½ì€ ê·¸ë¦¬ë“œê°€ í•´ ì¤€ë‹¤.
 /// </summary>
 public class CHero : MonoBehaviour
 {
-    // ÀÌ ¿µ¿õÀÇ µ¥ÀÌÅÍ
+    // ì´ ì˜ì›…ì˜ ë°ì´í„°
     public CDataSO_Object_Player Data => _data;
 
-    // ·¹º§ (¼º) ¡æ °°Àº ¿µ¿õ + °°Àº ·¹º§ 2°³¸¦ ÇÕ¼ºÇÏ¸é +1
+    // ë ˆë²¨ (ì„±) â†’ ê°™ì€ ì˜ì›… + ê°™ì€ ë ˆë²¨ 2ê°œë¥¼ í•©ì„±í•˜ë©´ +1
     public int Level => _level;
 
-    // ÀÌ ¿µ¿õÀ» °ü¸®ÇÏ´Â º¸µå
+    // ì´ ì˜ì›…ì„ ê´€ë¦¬í•˜ëŠ” ë³´ë“œ
     public CHeroBoard Board => _board;
 
-    // ÇöÀç ³õ¿© ÀÖ´Â Ä­
+    // í˜„ì¬ ë†“ì—¬ ìˆëŠ” ì¹¸
     public SCellRef CurrentCell => _currentCell;
 
-    // ±âº» ±×¸² À­º¯ ³ôÀÌ (¿µ¿õ ·ÎÄÃ ´ÜÀ§) ¡æ º° / ¾ÆÀÌÅÛ ½½·ÔÀÌ ¿µ¿õ Á¾·ù, ¾Ö´Ï¸ŞÀÌ¼Ç°ú »ó°ü¾øÀÌ °°Àº ³ôÀÌ¿¡ ³õÀÌ°Ô
+    // ê¸°ë³¸ ê·¸ë¦¼ ìœ—ë³€ ë†’ì´ (ì˜ì›… ë¡œì»¬ ë‹¨ìœ„) â†’ ë³„ / ì•„ì´í…œ ìŠ¬ë¡¯ì´ ì˜ì›… ì¢…ë¥˜, ì• ë‹ˆë©”ì´ì…˜ê³¼ ìƒê´€ì—†ì´ ê°™ì€ ë†’ì´ì— ë†“ì´ê²Œ
     public float VisualTop => _footOffset + _visualHeight;
 
-    [Header("ÂüÁ¶")]
+    [Header("ì°¸ì¡°")]
     [SerializeField] private SpriteRenderer _renderer;
-    [SerializeField] private CHeroStarView _starView;    // ¸Ó¸® À§ º° Ç¥½Ã (¾øÀ¸¸é º° ¾øÀÌ µ¿ÀÛ)
+    [SerializeField] private CHeroStarView _starView;    // ë¨¸ë¦¬ ìœ„ ë³„ í‘œì‹œ (ì—†ìœ¼ë©´ ë³„ ì—†ì´ ë™ì‘)
 
-    [Header("¹èÄ¡")]
-    [SerializeField] private float _footOffset = -0.15f;    // Ä­ Áß¾Ó ±âÁØ ¹ß À§Ä¡ (À½¼ö = Áß¾Óº¸´Ù ¾Æ·¡, ¿µ¿õ ·ÎÄÃ ´ÜÀ§)
-    [SerializeField] private float _visualHeight = 2.3f;    // ±âº» ±×¸² ³ôÀÌ (¿µ¿õ ·ÎÄÃ ´ÜÀ§) ¡æ ÀÌ¹ÌÁö Å©±â°¡ ´Ş¶óµµ ¸ğµç ¿µ¿õÀ» °°Àº Å°·Î
+    [Header("ë°°ì¹˜")]
+    [SerializeField] private float _footOffset = -0.15f;    // ì¹¸ ì¤‘ì•™ ê¸°ì¤€ ë°œ ìœ„ì¹˜ (ìŒìˆ˜ = ì¤‘ì•™ë³´ë‹¤ ì•„ë˜, ì˜ì›… ë¡œì»¬ ë‹¨ìœ„)
+    [SerializeField] private float _visualHeight = 2.3f;    // ê¸°ë³¸ ê·¸ë¦¼ ë†’ì´ (ì˜ì›… ë¡œì»¬ ë‹¨ìœ„) â†’ ì´ë¯¸ì§€ í¬ê¸°ê°€ ë‹¬ë¼ë„ ëª¨ë“  ì˜ì›…ì„ ê°™ì€ í‚¤ë¡œ
 
     private CDataSO_Object_Player _data;
     private int _level;
@@ -34,17 +34,17 @@ public class CHero : MonoBehaviour
     private SCellRef _currentCell;
     private Vector3 _scaleBeforeDrag;
 
-    // ±âº» ±×¸²À» _visualHeight ·Î ¸ÂÃá ¹èÀ² ¡æ ¾Ö´Ï¸ŞÀÌ¼Ç ÇÁ·¹ÀÓµµ °°Àº ¹èÀ²À» ½á¼­ Å©±â°¡ Æ¢Áö ¾Ê°Ô
+    // ê¸°ë³¸ ê·¸ë¦¼ì„ _visualHeight ë¡œ ë§ì¶˜ ë°°ìœ¨ â†’ ì• ë‹ˆë©”ì´ì…˜ í”„ë ˆì„ë„ ê°™ì€ ë°°ìœ¨ì„ ì¨ì„œ í¬ê¸°ê°€ íŠ€ì§€ ì•Šê²Œ
     private float _visualScale = 1f;
 
-    // ÇÁ¸®ÆÕ¿¡ ¿ø·¡ µé¾î ÀÖ´ø ½ºÇÁ¶óÀÌÆ® ¡æ µ¥ÀÌÅÍ¿¡ ½ºÇÁ¶óÀÌÆ®°¡ ¾øÀ» ¶§ »ç¿ë
+    // í”„ë¦¬íŒ¹ì— ì›ë˜ ë“¤ì–´ ìˆë˜ ìŠ¤í”„ë¼ì´íŠ¸ â†’ ë°ì´í„°ì— ìŠ¤í”„ë¼ì´íŠ¸ê°€ ì—†ì„ ë•Œ ì‚¬ìš©
     private Sprite _defaultSprite;
 
-    // Å¬¸¯ / µå·¡±× ÆÇÁ¤ ¿µ¿ª ¡æ ½ºÇÁ¶óÀÌÆ® Å©±â¿¡ ¸ÂÃá´Ù
+    // í´ë¦­ / ë“œë˜ê·¸ íŒì • ì˜ì—­ â†’ ìŠ¤í”„ë¼ì´íŠ¸ í¬ê¸°ì— ë§ì¶˜ë‹¤
     private BoxCollider2D _collider;
 
     /// <summary>
-    /// ½ºÇÁ¶óÀÌÆ® ·»´õ·¯°¡ ºñ¾î ÀÖÀ¸¸é ÀÚ½Ä¿¡¼­ Ã£°í, ±âº» ½ºÇÁ¶óÀÌÆ®¸¦ ±â¾ïÇÕ´Ï´Ù.
+    /// ìŠ¤í”„ë¼ì´íŠ¸ ë Œë”ëŸ¬ê°€ ë¹„ì–´ ìˆìœ¼ë©´ ìì‹ì—ì„œ ì°¾ê³ , ê¸°ë³¸ ìŠ¤í”„ë¼ì´íŠ¸ë¥¼ ê¸°ì–µí•©ë‹ˆë‹¤.
     /// </summary>
     private void Awake()
     {
@@ -67,7 +67,7 @@ public class CHero : MonoBehaviour
     }
 
     /// <summary>
-    /// »ı¼º Á÷ÈÄ µ¥ÀÌÅÍ / ·¹º§ / º¸µå¸¦ ¿¬°áÇÏ°í ½ºÇÁ¶óÀÌÆ®¿Í º°À» Àû¿ëÇÑ´Ù.
+    /// ìƒì„± ì§í›„ ë°ì´í„° / ë ˆë²¨ / ë³´ë“œë¥¼ ì—°ê²°í•˜ê³  ìŠ¤í”„ë¼ì´íŠ¸ì™€ ë³„ì„ ì ìš©í•œë‹¤.
     /// </summary>
     public void Init(CDataSO_Object_Player data, int level, CHeroBoard board)
     {
@@ -77,7 +77,7 @@ public class CHero : MonoBehaviour
 
         ApplySprite();
 
-        // ½ºÇÁ¶óÀÌÆ®¸¦ ¸ÕÀú ¹Ù²ã¾ß º°ÀÌ »õ ½ºÇÁ¶óÀÌÆ® ¸Ó¸® À§¿¡ ³õÀÎ´Ù
+        // ìŠ¤í”„ë¼ì´íŠ¸ë¥¼ ë¨¼ì € ë°”ê¿”ì•¼ ë³„ì´ ìƒˆ ìŠ¤í”„ë¼ì´íŠ¸ ë¨¸ë¦¬ ìœ„ì— ë†“ì¸ë‹¤
         if (_starView != null)
         {
             _starView.SetLevel(_level);
@@ -85,7 +85,7 @@ public class CHero : MonoBehaviour
     }
 
     /// <summary>
-    /// ÇöÀç Ä­ Á¤º¸¸¦ °»½ÅÇÑ´Ù. CHeroGrid ¿¡¼­¸¸ È£Ãâ
+    /// í˜„ì¬ ì¹¸ ì •ë³´ë¥¼ ê°±ì‹ í•œë‹¤. CHeroGrid ì—ì„œë§Œ í˜¸ì¶œ
     /// </summary>
     public void SetCell(SCellRef cell)
     {
@@ -94,13 +94,13 @@ public class CHero : MonoBehaviour
     }
 
     /// <summary>
-    /// µå·¡±× ¿¬ÃâÀ» ÄÑ°í ²ü´Ï´Ù. (¸Ç À§·Î + È®´ë)
+    /// ë“œë˜ê·¸ ì—°ì¶œì„ ì¼œê³  ë•ë‹ˆë‹¤. (ë§¨ ìœ„ë¡œ + í™•ëŒ€)
     /// </summary>
     public void SetDragging(bool isDragging)
     {
         if (isDragging)
         {
-            // ·¹º§º° Å©±â µîÀÌ ÀÌ¹Ì Àû¿ëµÇ¾î ÀÖÀ» ¼ö ÀÖÀ¸´Ï ½ÃÀÛ ½ÃÁ¡ÀÇ Å©±â¸¦ ±â¾ï
+            // ë ˆë²¨ë³„ í¬ê¸° ë“±ì´ ì´ë¯¸ ì ìš©ë˜ì–´ ìˆì„ ìˆ˜ ìˆìœ¼ë‹ˆ ì‹œì‘ ì‹œì ì˜ í¬ê¸°ë¥¼ ê¸°ì–µ
             _scaleBeforeDrag = transform.localScale;
             transform.localScale = _scaleBeforeDrag * CBoardSorting.DragScale;
 
@@ -117,7 +117,7 @@ public class CHero : MonoBehaviour
     }
 
     /// <summary>
-    /// ¾Ö´Ï¸ŞÀÌ¼Ç ÇÁ·¹ÀÓÃ³·³ ´Ù¸¥ ±×¸²À» Àá½Ã Ç¥½ÃÇÑ´Ù. ¹ß À§Ä¡´Â ±×¸²¸¶´Ù ´Ù½Ã ¸ÂÃá´Ù.
+    /// ì• ë‹ˆë©”ì´ì…˜ í”„ë ˆì„ì²˜ëŸ¼ ë‹¤ë¥¸ ê·¸ë¦¼ì„ ì ì‹œ í‘œì‹œí•œë‹¤. ë°œ ìœ„ì¹˜ëŠ” ê·¸ë¦¼ë§ˆë‹¤ ë‹¤ì‹œ ë§ì¶˜ë‹¤.
     /// </summary>
     public void SetDisplaySprite(Sprite sprite, bool flipX)
     {
@@ -132,7 +132,7 @@ public class CHero : MonoBehaviour
     }
 
     /// <summary>
-    /// µ¥ÀÌÅÍ ±âº» ±×¸²(Á¤¸é, ¹İÀü ¾øÀ½)À¸·Î µÇµ¹¸°´Ù.
+    /// ë°ì´í„° ê¸°ë³¸ ê·¸ë¦¼(ì •ë©´, ë°˜ì „ ì—†ìŒ)ìœ¼ë¡œ ë˜ëŒë¦°ë‹¤.
     /// </summary>
     public void ResetDisplaySprite()
     {
@@ -140,7 +140,7 @@ public class CHero : MonoBehaviour
     }
 
     /// <summary>
-    /// µ¥ÀÌÅÍ¿¡ ½ºÇÁ¶óÀÌÆ®°¡ ÀÖÀ¸¸é ±×°ÍÀ», ¾øÀ¸¸é ÇÁ¸®ÆÕ ±âº» ½ºÇÁ¶óÀÌÆ®¸¦ Ç¥½ÃÇÑ´Ù.
+    /// ë°ì´í„°ì— ìŠ¤í”„ë¼ì´íŠ¸ê°€ ìˆìœ¼ë©´ ê·¸ê²ƒì„, ì—†ìœ¼ë©´ í”„ë¦¬íŒ¹ ê¸°ë³¸ ìŠ¤í”„ë¼ì´íŠ¸ë¥¼ í‘œì‹œí•œë‹¤.
     /// </summary>
     private void ApplySprite()
     {
@@ -149,7 +149,7 @@ public class CHero : MonoBehaviour
             return;
         }
 
-        // Ç®¿¡¼­ Àç»ç¿ëµÉ ¼ö ÀÖ´Ù ¡æ ¸Å¹ø µ¥ÀÌÅÍ ±âÁØÀ¸·Î ´Ù½Ã ³Ö´Â´Ù
+        // í’€ì—ì„œ ì¬ì‚¬ìš©ë  ìˆ˜ ìˆë‹¤ â†’ ë§¤ë²ˆ ë°ì´í„° ê¸°ì¤€ìœ¼ë¡œ ë‹¤ì‹œ ë„£ëŠ”ë‹¤
         _renderer.sprite = _data != null && _data.Sprite != null ? _data.Sprite : _defaultSprite;
         _renderer.flipX = false;
 
@@ -159,7 +159,7 @@ public class CHero : MonoBehaviour
     }
 
     /// <summary>
-    /// ±âº» ±×¸² ³ôÀÌ°¡ _visualHeight °¡ µÇµµ·Ï ±×¸² ¹èÀ²À» Á¤ÇÑ´Ù. (±×¸²ÀÌ ÀÚ½Ä(Visual)ÀÏ ¶§¸¸)
+    /// ê¸°ë³¸ ê·¸ë¦¼ ë†’ì´ê°€ _visualHeight ê°€ ë˜ë„ë¡ ê·¸ë¦¼ ë°°ìœ¨ì„ ì •í•œë‹¤. (ê·¸ë¦¼ì´ ìì‹(Visual)ì¼ ë•Œë§Œ)
     /// </summary>
     private void UpdateVisualScale()
     {
@@ -174,7 +174,7 @@ public class CHero : MonoBehaviour
     }
 
     /// <summary>
-    /// ½ºÇÁ¶óÀÌÆ® ¹ß(¾Æ·§º¯)ÀÌ Ä­ Áß¾Óº¸´Ù »ìÂ¦ ¾Æ·¡¿¡ ¿Àµµ·Ï ±×¸² À§Ä¡¸¦ ¸ÂÃß°í, ÆÇÁ¤ ¿µ¿ªµµ ±×¸²¿¡ ¸ÂÃá´Ù.
+    /// ìŠ¤í”„ë¼ì´íŠ¸ ë°œ(ì•„ë«ë³€)ì´ ì¹¸ ì¤‘ì•™ë³´ë‹¤ ì‚´ì§ ì•„ë˜ì— ì˜¤ë„ë¡ ê·¸ë¦¼ ìœ„ì¹˜ë¥¼ ë§ì¶”ê³ , íŒì • ì˜ì—­ë„ ê·¸ë¦¼ì— ë§ì¶˜ë‹¤.
     /// </summary>
     private void AlignToFoot()
     {
@@ -183,7 +183,7 @@ public class CHero : MonoBehaviour
             return;
         }
 
-        // ·»´õ·¯°¡ ¿µ¿õ ÀÚ½Å¿¡ ºÙ¾î ÀÖÀ¸¸é ±×¸²¸¸ ¿Å±æ ¼ö ¾ø´Ù ¡æ ÀÚ½Ä(Visual)¿¡ ÀÖÀ» ¶§¸¸
+        // ë Œë”ëŸ¬ê°€ ì˜ì›… ìì‹ ì— ë¶™ì–´ ìˆìœ¼ë©´ ê·¸ë¦¼ë§Œ ì˜®ê¸¸ ìˆ˜ ì—†ë‹¤ â†’ ìì‹(Visual)ì— ìˆì„ ë•Œë§Œ
         if (_renderer.transform == transform)
         {
             return;
@@ -191,7 +191,7 @@ public class CHero : MonoBehaviour
 
         Bounds bounds = _renderer.sprite.bounds;
 
-        // ÇÇ¹ş À§Ä¡¿Í »ó°ü¾øÀÌ ¾Æ·§º¯ÀÌ _footOffset ¿¡ ¿Àµµ·Ï ¿Ã¸°´Ù (±×¸² ¹èÀ² Æ÷ÇÔ)
+        // í”¼ë²— ìœ„ì¹˜ì™€ ìƒê´€ì—†ì´ ì•„ë«ë³€ì´ _footOffset ì— ì˜¤ë„ë¡ ì˜¬ë¦°ë‹¤ (ê·¸ë¦¼ ë°°ìœ¨ í¬í•¨)
         _renderer.transform.localPosition = new Vector3(0f, _footOffset - bounds.min.y * _visualScale, 0f);
 
         if (_collider != null)
@@ -202,7 +202,7 @@ public class CHero : MonoBehaviour
     }
 
     /// <summary>
-    /// ¾Æ·¡ ÁÙ(ÀÛÀº y)ÀÏ¼ö·Ï ¾Õ¿¡ º¸ÀÌµµ·Ï Á¤·Ä ¼ø¼­¸¦ Á¤ÇÕ´Ï´Ù.
+    /// ì•„ë˜ ì¤„(ì‘ì€ y)ì¼ìˆ˜ë¡ ì•ì— ë³´ì´ë„ë¡ ì •ë ¬ ìˆœì„œë¥¼ ì •í•©ë‹ˆë‹¤.
     /// </summary>
     private void UpdateSortingOrder()
     {
