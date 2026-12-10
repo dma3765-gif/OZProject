@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 /// <summary>
 /// MonoBehaviour 싱글톤의 공통 기반 클래스 (씬이 바뀌면 같이 사라짐, 휘발성)

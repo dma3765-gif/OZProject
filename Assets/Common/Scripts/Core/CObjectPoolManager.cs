@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// ¿ÀºêÁ§Æ® Ç®À» °ÅÃÄ°£ ¿ÀºêÁ§Æ®´Â ÀÌ Å¬·¡½º¸¦ °¡Á®°¡°Ô µÊ
+// ì˜¤ë¸Œì íŠ¸ í’€ì„ ê±°ì³ê°„ ì˜¤ë¸Œì íŠ¸ëŠ” ì´ í´ë˜ìŠ¤ë¥¼ ê°€ì ¸ê°€ê²Œ ë¨
 public class CObjectPoolId : MonoBehaviour
 {
     public int Id;
@@ -12,31 +12,31 @@ public class CObjectPoolId : MonoBehaviour
 public class CObjectPoolManager : Singleton<CObjectPoolManager>
 {
 
-    // Ç® °ü¸®¿ë ÀåºÎ
+    // í’€ ê´€ë¦¬ìš© ì¥ë¶€
     private Dictionary<int, Queue<GameObject>> _poolMap = new Dictionary<int, Queue<GameObject>>();
     private Dictionary<int, Transform> _lootMap = new Dictionary<int, Transform>();
 
-    // ¼ö¸í °ü¸®¿ë ÀåºÎ
+    // ìˆ˜ëª… ê´€ë¦¬ìš© ì¥ë¶€
     private Dictionary<GameObject, float> _lifeMap = new Dictionary<GameObject, float>();
     private List<GameObject> _alives = new List<GameObject>();
 
     private bool _isRemoving = false;
     public bool IsRemoving => _isRemoving;
 
-    #region À¯´ÏÆ¼ ÀÌº¥Æ®
+    #region ìœ ë‹ˆí‹° ì´ë²¤íŠ¸
     private void Update()
     {
         LifeUpdate();
     }
     #endregion 
 
-    #region public ¸Ş¼Òµå
+    #region public ë©”ì†Œë“œ
 
     /// <summary>
-    /// ¿ÀºêÁ§Æ® Ç®ÀÌ ¾øÀ¸¸é »ı¼ºÇÏ°í Ç®ÀÌ ÀÖÀ¸¸é Ç®¿¡¼­ ²¨³»¼­ ¹İÈ¯ÇÑ´Ù.
-    /// ¼ö¸íÀÌ ¾ø´Â ¿ÀºêÁ§Æ® Ç®. ¿ÀºêÁ§Æ®°¡ ²¨Áö¸é ÀÚµ¿À¸·Î ¹İ³³µÈ´Ù.
+    /// ì˜¤ë¸Œì íŠ¸ í’€ì´ ì—†ìœ¼ë©´ ìƒì„±í•˜ê³  í’€ì´ ìˆìœ¼ë©´ í’€ì—ì„œ êº¼ë‚´ì„œ ë°˜í™˜í•œë‹¤.
+    /// ìˆ˜ëª…ì´ ì—†ëŠ” ì˜¤ë¸Œì íŠ¸ í’€. ì˜¤ë¸Œì íŠ¸ê°€ êº¼ì§€ë©´ ìë™ìœ¼ë¡œ ë°˜ë‚©ëœë‹¤.
     /// </summary>
-    /// <param name="prefeb">»ı¼ºÇÒ ÇÁ¸®ÆÕ</param>
+    /// <param name="prefeb">ìƒì„±í•  í”„ë¦¬íŒ¹</param>
     /// <returns></returns>
     public GameObject GetPoolObject(GameObject prefeb)
     {
@@ -48,11 +48,11 @@ public class CObjectPoolManager : Singleton<CObjectPoolManager>
     }
 
     /// <summary>
-    /// ¿ÀºêÁ§Æ® Ç®ÀÌ ¾øÀ¸¸é »ı¼ºÇÏ°í Ç®ÀÌ ÀÖÀ¸¸é Ç®¿¡¼­ ²¨³»¼­ ¹İÈ¯ÇÑ´Ù.
-    /// ¼ö¸íÀÌ Áö³ª¸é ¹İ³³µÈ´Ù.
+    /// ì˜¤ë¸Œì íŠ¸ í’€ì´ ì—†ìœ¼ë©´ ìƒì„±í•˜ê³  í’€ì´ ìˆìœ¼ë©´ í’€ì—ì„œ êº¼ë‚´ì„œ ë°˜í™˜í•œë‹¤.
+    /// ìˆ˜ëª…ì´ ì§€ë‚˜ë©´ ë°˜ë‚©ëœë‹¤.
     /// </summary>
-    /// <param name="prefeb">»ı¼ºÇÒ ÇÁ¸®ÆÕ</param>
-    /// <param name="life">¼ö¸í(ÃÊ)</param>
+    /// <param name="prefeb">ìƒì„±í•  í”„ë¦¬íŒ¹</param>
+    /// <param name="life">ìˆ˜ëª…(ì´ˆ)</param>
     /// <returns></returns>
     public GameObject GetPoolObject(GameObject prefeb, float lifeTime)
     {
@@ -66,7 +66,7 @@ public class CObjectPoolManager : Singleton<CObjectPoolManager>
     }
 
     /// <summary>
-    /// ¿ÀºêÁ§Æ® Ç® Á¤¸®
+    /// ì˜¤ë¸Œì íŠ¸ í’€ ì •ë¦¬
     /// </summary>
     public void ClearAll()
     {
@@ -97,7 +97,7 @@ public class CObjectPoolManager : Singleton<CObjectPoolManager>
     }
     #endregion
 
-    #region private ¸Ş¼Òµå
+    #region private ë©”ì†Œë“œ
 
     private GameObject ObjectPooling(GameObject prefeb)
     {
@@ -110,7 +110,7 @@ public class CObjectPoolManager : Singleton<CObjectPoolManager>
 
         Queue<GameObject> pool = TryPoolGet(id, prefeb.name);
 
-        // Ç®¿¡¼­ ¿ÀºêÁ§Æ® ²¨³»±â. ºÎÁ·ÇÏ¸é »ı¼º
+        // í’€ì—ì„œ ì˜¤ë¸Œì íŠ¸ êº¼ë‚´ê¸°. ë¶€ì¡±í•˜ë©´ ìƒì„±
         GameObject go = null;
 
         if (pool.Count == 0)
@@ -124,7 +124,7 @@ public class CObjectPoolManager : Singleton<CObjectPoolManager>
             go = pool.Dequeue();
         }
 
-        // ÃÊ±â ¼¼ÆÃ º¸Àå
+        // ì´ˆê¸° ì„¸íŒ… ë³´ì¥
         go.transform.SetParent(null);
         go.transform.localScale = prefeb.transform.localScale;
         go.transform.rotation = prefeb.transform.rotation;
@@ -137,7 +137,7 @@ public class CObjectPoolManager : Singleton<CObjectPoolManager>
             goSp.color = preSp.color;
         }
 
-        // ÀåºÎ µî·Ï
+        // ì¥ë¶€ ë“±ë¡
         if (!_alives.Contains(go))
         {
             _alives.Add(go);
@@ -165,12 +165,12 @@ public class CObjectPoolManager : Singleton<CObjectPoolManager>
             return;
         }
 
-        // ¸®½ºÆ® ¿ª¼øÈ¸
+        // ë¦¬ìŠ¤íŠ¸ ì—­ìˆœíšŒ
         for (int i = _alives.Count - 1; i >= 0; i--)
         {
             GameObject go = _alives[i];
 
-            // ¿ÀºêÁ§Æ®°¡ ¾ø´Â °æ¿ì (²¿ÀÓ ¹æÁö)
+            // ì˜¤ë¸Œì íŠ¸ê°€ ì—†ëŠ” ê²½ìš° (ê¼¬ì„ ë°©ì§€)
             if (go == null)
             {
                 _alives.RemoveAt(i);
@@ -183,12 +183,12 @@ public class CObjectPoolManager : Singleton<CObjectPoolManager>
                 continue;
             }
 
-            // ¼ö¸íÀÌ ÀÖ´Â °æ¿ì¿¡¸¸ °¨¼Ò
+            // ìˆ˜ëª…ì´ ìˆëŠ” ê²½ìš°ì—ë§Œ ê°ì†Œ
             if (_lifeMap.ContainsKey(go))
             {
                 _lifeMap[go] -= Time.deltaTime;
 
-                // ¼ö¸íÀÌ ´Ù µÈ ¿ÀºêÁ§Æ® È¸¼ö
+                // ìˆ˜ëª…ì´ ë‹¤ ëœ ì˜¤ë¸Œì íŠ¸ íšŒìˆ˜
                 if (_lifeMap[go] <= 0f)
                 {
                     if (go.activeSelf)
@@ -229,15 +229,15 @@ public class CObjectPoolManager : Singleton<CObjectPoolManager>
 
         RemoveLifeMap(go);
 
-        // ¿ÀºêÁ§Æ®ÀÇ ID·Î Ç® °Ë»öÇÏ¿© È¸¼ö
+        // ì˜¤ë¸Œì íŠ¸ì˜ IDë¡œ í’€ ê²€ìƒ‰í•˜ì—¬ íšŒìˆ˜
         if (go.TryGetComponent<CObjectPoolId>(out CObjectPoolId opid))
         {
             int id = opid.Id;
 
-            // È¸¼ö
+            // íšŒìˆ˜
             if (_poolMap.ContainsKey(id))
             {
-                // ¸®Áöµå¹Ùµğ ÃÊ±âÈ­
+                // ë¦¬ì§€ë“œë°”ë”” ì´ˆê¸°í™”
                 Rigidbody2D rb = go.GetComponent<Rigidbody2D>();
                 if (rb != null)
                 {
@@ -252,13 +252,13 @@ public class CObjectPoolManager : Singleton<CObjectPoolManager>
 
                 _poolMap[id].Enqueue(go);
             }
-            // Ç®ÀÌ ¾ø´Â °æ¿ì ÆÄ±«
+            // í’€ì´ ì—†ëŠ” ê²½ìš° íŒŒê´´
             else
             {
                 Destroy(go);
             }
         }
-        // ID°¡ ¾ø´Â °æ¿ì ÆÄ±«
+        // IDê°€ ì—†ëŠ” ê²½ìš° íŒŒê´´
         else
         {
             Destroy(go);
@@ -273,7 +273,7 @@ public class CObjectPoolManager : Singleton<CObjectPoolManager>
         }
         else
         {
-            // »õ·Î¿î Ç®, ¾Æ·¡·Î Á¤¸®ÇÒ ¿ÀºêÁ§Æ® »ı¼º
+            // ìƒˆë¡œìš´ í’€, ì•„ë˜ë¡œ ì •ë¦¬í•  ì˜¤ë¸Œì íŠ¸ ìƒì„±
             _poolMap.Add(id, new Queue<GameObject>());
             _lootMap.Add(id, new GameObject($"Loot_{name}").transform);
             _lootMap[id].transform.parent = transform;

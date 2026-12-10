@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class CSaveLoad : PersistentSingleton<CSaveLoad>
 {
-    #region ³»ºÎ Å¬·¡½º
+    #region ë‚´ë¶€ í´ë˜ìŠ¤
     public class CSaveInfo
     {
         public int Gold;
@@ -13,10 +13,10 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
         public string[] SelectHeros;
         public float VolumeBG;
         public float VolumeFX;
-        // TODO : ½½·Ô °­È­ ÀúÀå Ãß°¡
+        // TODO : ìŠ¬ë¡¯ ê°•í™” ì €ì¥ ì¶”ê°€
 
         /// <summary>
-        /// ÃÊ±â°ªÀ¸·Î º¯¼ö ÃÊ±âÈ­
+        /// ì´ˆê¸°ê°’ìœ¼ë¡œ ë³€ìˆ˜ ì´ˆê¸°í™”
         /// </summary>
         public void Clear()
         {
@@ -25,30 +25,30 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
             SelectHeros = new string[4];
             VolumeBG = 1;
             VolumeFX = 1;
-            // TODO : ½½·Ô °­È­ ÀúÀå Ãß°¡
+            // TODO : ìŠ¬ë¡¯ ê°•í™” ì €ì¥ ì¶”ê°€
         }
     }
     #endregion
 
-    #region »ó¼ö
+    #region ìƒìˆ˜
     private const string FileName = "GameSave.json";
     #endregion
 
-    #region ³»ºÎ º¯¼ö
+    #region ë‚´ë¶€ ë³€ìˆ˜
     private CSaveInfo _saveInfo = new();
     private CStageSO _selectedStageSO;
 
-    // ÀúÀå/ºÒ·¯¿À±â ÇÃ·¡±×
+    // ì €ì¥/ë¶ˆëŸ¬ì˜¤ê¸° í”Œë˜ê·¸
     private bool _isDirty = true;
     #endregion
 
-    #region ÇÁ·ÎÆÛÆ¼
+    #region í”„ë¡œí¼í‹°
     public CSaveInfo SaveInfo => _saveInfo;
     public CStageSO SelectedStageSO => _selectedStageSO;
     #endregion
 
 
-    #region À¯´ÏÆ¼ ÀÌº¥Æ®
+    #region ìœ ë‹ˆí‹° ì´ë²¤íŠ¸
     protected override void Awake()
     {
         base.Awake();
@@ -57,10 +57,10 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
     #endregion
 
 
-    #region public ¸Ş¼Òµå
+    #region public ë©”ì†Œë“œ
 
     /// <summary>
-    /// ÀúÀåÇÏ±â
+    /// ì €ì¥í•˜ê¸°
     /// </summary>
     public void Save()
     {
@@ -76,17 +76,17 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
 
             File.WriteAllText(path, json);
 
-            Debug.Log($"Save : {FileName} ÀúÀå ¿Ï·á \n ¡æ {path}");
+            Debug.Log($"Save : {FileName} ì €ì¥ ì™„ë£Œ \n â†’ {path}");
             _isDirty = false;
         }
         catch (Exception e)
         {
-            Debug.LogError($"Seve : {FileName} ÀúÀå ½ÇÆĞ \n{e}");
+            Debug.LogError($"Seve : {FileName} ì €ì¥ ì‹¤íŒ¨ \n{e}");
         }
     }
 
     /// <summary>
-    /// ºÒ·¯¿À±â
+    /// ë¶ˆëŸ¬ì˜¤ê¸°
     /// </summary>
     public void Load()
     {
@@ -98,7 +98,7 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
         {
             string path = Path.Combine(Application.persistentDataPath, FileName);
 
-            // ÆÄÀÏÀÌ ¾øÀ¸¸é »ı¼ºÇÏ°í return
+            // íŒŒì¼ì´ ì—†ìœ¼ë©´ ìƒì„±í•˜ê³  return
             if (!File.Exists(path))
             {
                 InitSaveFile();
@@ -109,18 +109,18 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
 
             JsonUtility.FromJsonOverwrite(json, _saveInfo);
 
-            Debug.Log($"Load : {FileName} ºÒ·¯¿À±â ¿Ï·á \n ¡æ {path}");
+            Debug.Log($"Load : {FileName} ë¶ˆëŸ¬ì˜¤ê¸° ì™„ë£Œ \n â†’ {path}");
             _isDirty = false;
         }
         catch (Exception e)
         {
-            Debug.LogError($"Load : {FileName} ºÒ·¯¿À±â ½ÇÆĞ \n{e}");
+            Debug.LogError($"Load : {FileName} ë¶ˆëŸ¬ì˜¤ê¸° ì‹¤íŒ¨ \n{e}");
         }
     }
 
 
     /// <summary>
-    /// ÀúÀå ÆÄÀÏ ÃÊ±â°ªÀ¸·Î ÃÊ±âÈ­
+    /// ì €ì¥ íŒŒì¼ ì´ˆê¸°ê°’ìœ¼ë¡œ ì´ˆê¸°í™”
     /// </summary>
     public void InitSaveFile()
     {
@@ -128,23 +128,23 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
         _isDirty = true;
 
         Save();
-        Debug.Log("ÀúÀå ÆÄÀÏ ÃÊ±â°ªÀ¸·Î µ¤¾î¾²±â ¿Ï·á");
+        Debug.Log("ì €ì¥ íŒŒì¼ ì´ˆê¸°ê°’ìœ¼ë¡œ ë®ì–´ì“°ê¸° ì™„ë£Œ");
     }
 
     /// <summary>
-    /// ÀúÀåÇÒ °ñµå ¼³Á¤ (0 ÀÌ»ó)
+    /// ì €ì¥í•  ê³¨ë“œ ì„¤ì • (0 ì´ìƒ)
     /// </summary>
     /// <param name="value"></param>
     public void SetGold(int value)
     {
         _isDirty = true;
         value = Mathf.Max(0, value);
-        Debug.Log($"{_saveInfo.Gold} ¡æ {value}");
+        Debug.Log($"{_saveInfo.Gold} â†’ {value}");
         _saveInfo.Gold = value;
     }
 
     /// <summary>
-    /// ÀúÀåÇÒ ¹è°æÀ½ º¼·ı ¼³Á¤ (0 ~ 1)
+    /// ì €ì¥í•  ë°°ê²½ìŒ ë³¼ë¥¨ ì„¤ì • (0 ~ 1)
     /// </summary>
     /// <param name="value"></param>
     public void SetVolumeBG(float value)
@@ -152,12 +152,12 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
         _isDirty = true;
         value = Mathf.Round(value * 100f) / 100f;
         value = Mathf.Clamp01(value);
-        Debug.Log($"{_saveInfo.VolumeBG} ¡æ {value}");
+        Debug.Log($"{_saveInfo.VolumeBG} â†’ {value}");
         _saveInfo.VolumeBG = value;
     }
 
     /// <summary>
-    /// ÀúÀåÇÒ È¿°úÀ½ º¼·ı ¼³Á¤ (0 ~ 1)
+    /// ì €ì¥í•  íš¨ê³¼ìŒ ë³¼ë¥¨ ì„¤ì • (0 ~ 1)
     /// </summary>
     /// <param name="value"></param>
     public void SetVolumeFX(float value)
@@ -165,12 +165,12 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
         _isDirty = true;
         value = Mathf.Round(value * 100f) / 100f;
         value = Mathf.Clamp01(value);
-        Debug.Log($"{_saveInfo.VolumeFX} ¡æ {value}");
+        Debug.Log($"{_saveInfo.VolumeFX} â†’ {value}");
         _saveInfo.VolumeFX = value;
     }
 
     /// <summary>
-    /// ÀúÀåÇÒ ¼±ÅÃ ¿µ¿õID ¼³Á¤ (string ¹è¿­4°³)
+    /// ì €ì¥í•  ì„ íƒ ì˜ì›…ID ì„¤ì • (string ë°°ì—´4ê°œ)
     /// </summary>
     /// <param name="heros"></param>
     public void SetHeros(string[] heros)

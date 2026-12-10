@@ -4,29 +4,29 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// SO ¿Àµğ¿À µ¥ÀÌÅÍÀÇ ID·Î ¹è°æÀ½¾Ç°ú È¿°úÀ½À» Àç»ıÇÏ´Â ¸Å´ÏÀú
+/// SO ì˜¤ë””ì˜¤ ë°ì´í„°ì˜ IDë¡œ ë°°ê²½ìŒì•…ê³¼ íš¨ê³¼ìŒì„ ì¬ìƒí•˜ëŠ” ë§¤ë‹ˆì €
 /// </summary>
 public class AudioManager : PersistentSingleton<AudioManager>
 {
-    #region »ó¼ö
+    #region ìƒìˆ˜
 
     private const float DefaultVolume = 1.0f;
 
     #endregion
 
-    #region ÀÎ½ºÆåÅÍ
+    #region ì¸ìŠ¤í™í„°
 
-    [Header("¿Àµğ¿À ¼³Á¤")]
+    [Header("ì˜¤ë””ì˜¤ ì„¤ì •")]
     [SerializeField] private AudioData _audioData;
 
-    [Header("SFX Ç®¸µ ¼³Á¤")]
+    [Header("SFX í’€ë§ ì„¤ì •")]
     [SerializeField, Min(0)] private int _minSfxSources = 8;
     [SerializeField, Min(1)] private int _maxSfxSources = 32;
     [SerializeField, Min(0f)] private float _sfxReleaseTime = 10f;
 
     #endregion
 
-    #region ³»ºÎ º¯¼ö
+    #region ë‚´ë¶€ ë³€ìˆ˜
 
     private readonly List<SfxPlayback> _sfxPlaybacks = new List<SfxPlayback>();
     private AudioSource _bgmSource;
@@ -40,7 +40,7 @@ public class AudioManager : PersistentSingleton<AudioManager>
 
     #endregion
 
-    #region ¼Ó¼º
+    #region ì†ì„±
 
     public float BgmVolume => _bgmMasterVolume;
     public float SfxVolume => _sfxMasterVolume;
@@ -48,7 +48,7 @@ public class AudioManager : PersistentSingleton<AudioManager>
 
     #endregion
 
-    #region ÀÌº¥Æ®
+    #region ì´ë²¤íŠ¸
 
     private void Update()
     {
@@ -64,22 +64,22 @@ public class AudioManager : PersistentSingleton<AudioManager>
 
     #endregion
 
-    #region Ä¿½ºÅÒ ¸Ş¼Òµå (Public)
+    #region ì»¤ìŠ¤í…€ ë©”ì†Œë“œ (Public)
 
     /// <summary>
-    /// Å°¿¡ ÇØ´çÇÏ´Â È¿°úÀ½À» ÇÑ ¹ø Àç»ıÇÏ°Å³ª ¹è°æÀ½¾ÇÀ» ¹İº¹ Àç»ı
+    /// í‚¤ì— í•´ë‹¹í•˜ëŠ” íš¨ê³¼ìŒì„ í•œ ë²ˆ ì¬ìƒí•˜ê±°ë‚˜ ë°°ê²½ìŒì•…ì„ ë°˜ë³µ ì¬ìƒ
     /// </summary>
     public void Play(string id, float volume = DefaultVolume)
     {
         if (string.IsNullOrWhiteSpace(id) || _audioData == null || !_audioData.TryGetEntry(id, out AudioDataItem entry))
         {
-            Debug.LogWarning($"[AudioManager] µî·ÏµÈ ¿Àµğ¿À Å°¸¦ Ã£À» ¼ö ¾øÀ½:{id}", this);
+            Debug.LogWarning($"[AudioManager] ë“±ë¡ëœ ì˜¤ë””ì˜¤ í‚¤ë¥¼ ì°¾ì„ ìˆ˜ ì—†ìŒ:{id}", this);
             return;
         }
 
         if (entry.Clip == null)
         {
-            Debug.LogWarning($"[AudioManager] ¿Àµğ¿À Å¬¸³ÀÌ µî·ÏµÇÁö ¾ÊÀ½: {id}", this);
+            Debug.LogWarning($"[AudioManager] ì˜¤ë””ì˜¤ í´ë¦½ì´ ë“±ë¡ë˜ì§€ ì•ŠìŒ: {id}", this);
             return;
         }
 
@@ -97,7 +97,7 @@ public class AudioManager : PersistentSingleton<AudioManager>
     }
 
     /// <summary>
-    /// Å°°¡ ÀÏÄ¡ÇÏ´Â ¹è°æÀ½¾ÇÀÌ³ª È¿°úÀ½À» ÀÏ½ÃÁ¤Áö
+    /// í‚¤ê°€ ì¼ì¹˜í•˜ëŠ” ë°°ê²½ìŒì•…ì´ë‚˜ íš¨ê³¼ìŒì„ ì¼ì‹œì •ì§€
     /// </summary>
     public void Pause(string id)
     {
@@ -120,7 +120,7 @@ public class AudioManager : PersistentSingleton<AudioManager>
     }
 
     /// <summary>
-    /// Å°°¡ ÀÏÄ¡ÇÏ´Â ÀÏ½ÃÁ¤ÁöµÈ ¹è°æÀ½¾ÇÀÌ³ª È¿°úÀ½À» ÀÌ¾î¼­ Àç»ı
+    /// í‚¤ê°€ ì¼ì¹˜í•˜ëŠ” ì¼ì‹œì •ì§€ëœ ë°°ê²½ìŒì•…ì´ë‚˜ íš¨ê³¼ìŒì„ ì´ì–´ì„œ ì¬ìƒ
     /// </summary>
     public void Resume(string id)
     {
@@ -143,7 +143,7 @@ public class AudioManager : PersistentSingleton<AudioManager>
     }
 
     /// <summary>
-    /// Å°°¡ ÀÏÄ¡ÇÏ´Â ¹è°æÀ½¾ÇÀÌ³ª È¿°úÀ½À» ¿ÏÀüÈ÷ Á¤Áö
+    /// í‚¤ê°€ ì¼ì¹˜í•˜ëŠ” ë°°ê²½ìŒì•…ì´ë‚˜ íš¨ê³¼ìŒì„ ì™„ì „íˆ ì •ì§€
     /// </summary>
     public void Stop(string id)
     {
@@ -164,7 +164,7 @@ public class AudioManager : PersistentSingleton<AudioManager>
     }
 
     /// <summary>
-    /// ÇöÀç Àç»ı ÁßÀÎ ¸ğµç ¿Àµğ¿À ÀÏ½ÃÁ¤Áö
+    /// í˜„ì¬ ì¬ìƒ ì¤‘ì¸ ëª¨ë“  ì˜¤ë””ì˜¤ ì¼ì‹œì •ì§€
     /// </summary>
     public void PauseAll()
     {
@@ -185,7 +185,7 @@ public class AudioManager : PersistentSingleton<AudioManager>
     }
 
     /// <summary>
-    /// ÀÏ½ÃÁ¤ÁöµÈ ¸ğµç ¿Àµğ¿À ÀÌ¾î¼­ Àç»ı
+    /// ì¼ì‹œì •ì§€ëœ ëª¨ë“  ì˜¤ë””ì˜¤ ì´ì–´ì„œ ì¬ìƒ
     /// </summary>
     public void ResumeAll()
     {
@@ -206,7 +206,7 @@ public class AudioManager : PersistentSingleton<AudioManager>
     }
 
     /// <summary>
-    /// ¸ğµç ¹è°æÀ½¾Ç°ú È¿°úÀ½À» Áï½Ã Á¤Áö
+    /// ëª¨ë“  ë°°ê²½ìŒì•…ê³¼ íš¨ê³¼ìŒì„ ì¦‰ì‹œ ì •ì§€
     /// </summary>
     public void StopAll()
     {
@@ -239,7 +239,7 @@ public class AudioManager : PersistentSingleton<AudioManager>
 
     #endregion
 
-    #region Ä¿½ºÅÒ ¸Ş¼Òµå (Private)
+    #region ì»¤ìŠ¤í…€ ë©”ì†Œë“œ (Private)
 
     private void PlaySfx(AudioDataItem entry, float volume)
     {

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// À§Çè È¿°ú ±¸ºĞ
+/// ìœ„í—˜ íš¨ê³¼ êµ¬ë¶„
 /// </summary>
 public enum EMonsterRiskType
 {
@@ -13,7 +13,7 @@ public enum EMonsterRiskType
 }
 
 /// <summary>
-/// Àåºñ µî±Ş
+/// ì¥ë¹„ ë“±ê¸‰
 /// </summary>
 public enum EItemGrade
 {
@@ -22,36 +22,36 @@ public enum EItemGrade
     Gold = 2
 }
 
-#region Á÷·ÄÈ­ µ¥ÀÌÅÍ
+#region ì§ë ¬í™” ë°ì´í„°
 
 /// <summary>
-/// ½ºÅ×ÀÌÁö ±¸°£º° ¸ó½ºÅÍ À§Çè°ú º¸»ó Á¶ÇÕ
+/// ìŠ¤í…Œì´ì§€ êµ¬ê°„ë³„ ëª¬ìŠ¤í„° ìœ„í—˜ê³¼ ë³´ìƒ ì¡°í•©
 /// </summary>
 [Serializable]
 public sealed class SRiskProposal
 {
-    #region ÀÎ½ºÆåÅÍ
+    #region ì¸ìŠ¤í™í„°
 
-    [Header("½ºÅ×ÀÌÁö ±¸°£")]
+    [Header("ìŠ¤í…Œì´ì§€ êµ¬ê°„")]
     [SerializeField, Min(1)] private int _minStage = 1;
     [SerializeField, Min(1)] private int _maxStage = 5;
 
-    [Header("¸ó½ºÅÍ °³Ã¼¼ö")]
+    [Header("ëª¬ìŠ¤í„° ê°œì²´ìˆ˜")]
     [SerializeField] private bool _enableMonsterCountRisk;
     [SerializeField, Min(0)] private int _minMonsterCountIncrease;
     [SerializeField, Min(0)] private int _maxMonsterCountIncrease;
 
-    [Header("¸ó½ºÅÍ Ã¼·Â Áõ°¡À²")]
+    [Header("ëª¬ìŠ¤í„° ì²´ë ¥ ì¦ê°€ìœ¨")]
     [SerializeField] private bool _enableMonsterHpRisk;
     [SerializeField, Min(0)] private int _minMonsterHpIncrease;
     [SerializeField, Min(0)] private int _maxMonsterHpIncrease;
 
-    [Header("¸ó½ºÅÍ °ø°İ·Â Áõ°¡À²")]
+    [Header("ëª¬ìŠ¤í„° ê³µê²©ë ¥ ì¦ê°€ìœ¨")]
     [SerializeField] private bool _enableMonsterAttackRisk;
     [SerializeField, Min(0)] private int _minMonsterAttackIncrease;
     [SerializeField, Min(0)] private int _maxMonsterAttackIncrease;
 
-    [Header("º¸»ó ¼³Á¤")]
+    [Header("ë³´ìƒ ì„¤ì •")]
     [SerializeField] private bool _enableEquipmentReward;
     [SerializeField] private CDataSO_Object_Item[] _equipmentItems;
     [SerializeField] private EItemGrade _minEquipmentGrade = EItemGrade.Bronze;
@@ -62,16 +62,16 @@ public sealed class SRiskProposal
 
     #endregion
 
-    #region ¼Ó¼º
+    #region ì†ì„±
 
     public int MinStage => _minStage;
     public int MaxStage => _maxStage;
     #endregion
 
-    #region ¹«ÀÛÀ§ º¸»ó ¼±ÅÃ
+    #region ë¬´ì‘ìœ„ ë³´ìƒ ì„ íƒ
 
     /// <summary>
-    /// Ã¼Å©µÈ ¸®½ºÅ©¿Í º¸»ó ¹«ÀÛÀ§ °áÁ¤
+    /// ì²´í¬ëœ ë¦¬ìŠ¤í¬ì™€ ë³´ìƒ ë¬´ì‘ìœ„ ê²°ì •
     /// </summary>
     public bool TryRoll(out SRolledRisk risk, out SRolledReward reward)
     {
@@ -173,7 +173,7 @@ public sealed class SRiskProposal
 }
 
 /// <summary>
-/// À§Çè Å¸ÀÔ°ú °ª
+/// ìœ„í—˜ íƒ€ì…ê³¼ ê°’
 /// </summary>
 public readonly struct SRolledRisk
 {
@@ -188,7 +188,7 @@ public readonly struct SRolledRisk
 }
 
 /// <summary>
-/// ¹«ÀÛÀ§ º¸»ó °á°ú¿Í Àåºñ µî±Ş
+/// ë¬´ì‘ìœ„ ë³´ìƒ ê²°ê³¼ì™€ ì¥ë¹„ ë“±ê¸‰
 /// </summary>
 public readonly struct SRolledReward
 {
@@ -211,28 +211,28 @@ public readonly struct SRolledReward
 #endregion
 
 /// <summary>
-/// ¾Ç¸¶ÀÇ Á¦¾È µ¥ÀÌÅÍ
+/// ì•…ë§ˆì˜ ì œì•ˆ ë°ì´í„°
 /// </summary>
 [CreateAssetMenu(menuName = "DataSO/Risk/Demon Proposal", fileName = "DataSO_Risk_DemonProposal")]
 public sealed class CDataSO_Risk : CDataSO
 {
-    #region ÀÎ½ºÆåÅÍ
+    #region ì¸ìŠ¤í™í„°
 
-    [Header("¹«ÀÛÀ§ Á¦¾È Á¶ÇÕ")]
+    [Header("ë¬´ì‘ìœ„ ì œì•ˆ ì¡°í•©")]
     [SerializeField] private SRiskProposal[] _proposals;
 
     #endregion
 
-    #region ¼Ó¼º
+    #region ì†ì„±
 
     public IReadOnlyList<SRiskProposal> Proposals => _proposals;
 
     #endregion
 
-    #region Ä¿½ºÅÒ ¸Ş¼Òµå
+    #region ì»¤ìŠ¤í…€ ë©”ì†Œë“œ
 
     /// <summary>
-    /// ÇöÀç ½ºÅ×ÀÌÁö ±¸°£¿¡ ¸Â´Â Á¦¾È°ú º¸»ó ¹«ÀÛÀ§ ¼±ÅÃ
+    /// í˜„ì¬ ìŠ¤í…Œì´ì§€ êµ¬ê°„ì— ë§ëŠ” ì œì•ˆê³¼ ë³´ìƒ ë¬´ì‘ìœ„ ì„ íƒ
     /// </summary>
     public bool TryRollRandomProposal(int stage, out SRiskProposal proposal, out SRolledRisk risk, out SRolledReward reward)
     {

@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// ÀüÅõ HUD Ç¥½Ã¿Í ¹öÆ° ÀÔ·Â ¿¬°á
+/// ì „íˆ¬ HUD í‘œì‹œì™€ ë²„íŠ¼ ì…ë ¥ ì—°ê²°
 /// </summary>
 public enum EBattleNextActionType
 {
@@ -14,13 +14,13 @@ public enum EBattleNextActionType
 }
 
 /// <summary>
-/// ÀüÅõ HUD Ç¥½Ã¿Í ¸Å´ÏÀú ¿¬°á
+/// ì „íˆ¬ HUD í‘œì‹œì™€ ë§¤ë‹ˆì € ì—°ê²°
 /// </summary>
 public sealed class CBattleHUDController : MonoBehaviour
 {
-    #region ÀÎ½ºÆåÅÍ
+    #region ì¸ìŠ¤í™í„°
 
-    [Header("»ó´Ü HUD")]
+    [Header("ìƒë‹¨ HUD")]
     [SerializeField] private TMP_Text _silverText;
     [SerializeField] private TMP_Text _stageText;
     [SerializeField] private TMP_Text _roundText;
@@ -29,32 +29,32 @@ public sealed class CBattleHUDController : MonoBehaviour
     [SerializeField] private TMP_Text _populationText;
     [SerializeField] private TMP_Text _nextActionText;
 
-    [Header("¸ñ¼û Ç¥½Ã ¾ÆÀÌÄÜ")]
+    [Header("ëª©ìˆ¨ í‘œì‹œ ì•„ì´ì½˜")]
     [SerializeField] private Image _lifeIcon;
 
-    [Header("ÀÎ±¸ Ç¥½Ã ¾ÆÀÌÄÜ")]
+    [Header("ì¸êµ¬ í‘œì‹œ ì•„ì´ì½˜")]
     [SerializeField] private Image _populationIcon;
 
-    [Header("Åğ°¢ ÆË¾÷")]
+    [Header("í‡´ê° íŒì—…")]
     [SerializeField] private Button _retreatButton;
     [SerializeField] private GameObject _retreatPopup;
     [SerializeField] private Button _retreatConfirmButton;
     [SerializeField] private Button _retreatCancelButton;
 
-    [Header("°ÔÀÓ Á¾·á ÆË¾÷")]
+    [Header("ê²Œì„ ì¢…ë£Œ íŒì—…")]
     [SerializeField] private GameObject _gameOverPopup;
     [SerializeField] private Button _gameOverConfirmButton;
 
-    [Header("Ç¥½Ã ¹®±¸")]
-    [SerializeField] private string _stageLabel = "½ºÅ×ÀÌÁö";
-    [SerializeField] private string _noneActionLabel = "´ÙÀ½ ¶ó¿îµå Á¤º¸ ¾øÀ½";
-    [SerializeField] private string _slotRewardLabel = "´ÙÀ½ ¶ó¿îµå: ½½·Ô º¸»ó";
-    [SerializeField] private string _shopLabel = "´ÙÀ½ ¶ó¿îµå: »óÁ¡";
-    [SerializeField] private string _demonProposalLabel = "´ÙÀ½ ¶ó¿îµå: ¾Ç¸¶ÀÇ Á¦¾È";
+    [Header("í‘œì‹œ ë¬¸êµ¬")]
+    [SerializeField] private string _stageLabel = "ìŠ¤í…Œì´ì§€";
+    [SerializeField] private string _noneActionLabel = "ë‹¤ìŒ ë¼ìš´ë“œ ì •ë³´ ì—†ìŒ";
+    [SerializeField] private string _slotRewardLabel = "ë‹¤ìŒ ë¼ìš´ë“œ: ìŠ¬ë¡¯ ë³´ìƒ";
+    [SerializeField] private string _shopLabel = "ë‹¤ìŒ ë¼ìš´ë“œ: ìƒì ";
+    [SerializeField] private string _demonProposalLabel = "ë‹¤ìŒ ë¼ìš´ë“œ: ì•…ë§ˆì˜ ì œì•ˆ";
 
     #endregion
 
-    #region ³»ºÎ º¯¼ö
+    #region ë‚´ë¶€ ë³€ìˆ˜
 
     private CurrencyManager _currencyManager;
     private int _silver;
@@ -70,7 +70,7 @@ public sealed class CBattleHUDController : MonoBehaviour
 
     #endregion
 
-    #region ÀÌº¥Æ® ÇÔ¼ö
+    #region ì´ë²¤íŠ¸ í•¨ìˆ˜
 
     private void OnEnable()
     {
@@ -99,10 +99,10 @@ public sealed class CBattleHUDController : MonoBehaviour
 
     #endregion
 
-    #region Ä¿½ºÅÒ ¸Ş¼Òµå (Public)
+    #region ì»¤ìŠ¤í…€ ë©”ì†Œë“œ (Public)
 
     /// <summary>
-    /// ÇöÀç ½ºÅ×ÀÌÁö ¶ó¿îµå¿Í Å¬¸®¾î º¸»ó Ç¥½Ã
+    /// í˜„ì¬ ìŠ¤í…Œì´ì§€ ë¼ìš´ë“œì™€ í´ë¦¬ì–´ ë³´ìƒ í‘œì‹œ
     /// </summary>
     public void SetStageRound(int stageNumber, int roundNumber, int roundCount, int clearReward)
     {
@@ -114,7 +114,7 @@ public sealed class CBattleHUDController : MonoBehaviour
     }
 
     /// <summary>
-    /// ÇöÀç ¸ñ¼û ¼ö Ç¥½Ã
+    /// í˜„ì¬ ëª©ìˆ¨ ìˆ˜ í‘œì‹œ
     /// </summary>
     public void SetLives(int currentLives, int maxLives)
     {
@@ -125,7 +125,7 @@ public sealed class CBattleHUDController : MonoBehaviour
     }
 
     /// <summary>
-    /// ÇöÀç ÀÎ±¸ ¼ö Ç¥½Ã
+    /// í˜„ì¬ ì¸êµ¬ ìˆ˜ í‘œì‹œ
     /// </summary>
     public void SetPopulation(int currentPopulation, int maxPopulation)
     {
@@ -135,7 +135,7 @@ public sealed class CBattleHUDController : MonoBehaviour
     }
 
     /// <summary>
-    /// ´ÙÀ½ ¶ó¿îµå Çàµ¿ ¿¹°í Ç¥½Ã
+    /// ë‹¤ìŒ ë¼ìš´ë“œ í–‰ë™ ì˜ˆê³  í‘œì‹œ
     /// </summary>
     public void SetNextActionPreview(EBattleNextActionType actionType)
     {
@@ -144,7 +144,7 @@ public sealed class CBattleHUDController : MonoBehaviour
     }
 
     /// <summary>
-    /// Åğ°¢ È®ÀÎ ÆË¾÷ Ç¥½Ã
+    /// í‡´ê° í™•ì¸ íŒì—… í‘œì‹œ
     /// </summary>
     public void OnRetreatButtonClicked()
     {
@@ -152,7 +152,7 @@ public sealed class CBattleHUDController : MonoBehaviour
     }
 
     /// <summary>
-    /// Åğ°¢À» Ãë¼ÒÇÏ°í ÆË¾÷ ´İ±â
+    /// í‡´ê°ì„ ì·¨ì†Œí•˜ê³  íŒì—… ë‹«ê¸°
     /// </summary>
     public void OnRetreatCanceled()
     {
@@ -160,7 +160,7 @@ public sealed class CBattleHUDController : MonoBehaviour
     }
 
     /// <summary>
-    /// Åğ°¢À» È®Á¤ÇÏ°í ¸ŞÀÎ È­¸éÀ¸·Î ÀÌµ¿
+    /// í‡´ê°ì„ í™•ì •í•˜ê³  ë©”ì¸ í™”ë©´ìœ¼ë¡œ ì´ë™
     /// </summary>
     public void OnRetreatConfirmed()
     {
@@ -169,7 +169,7 @@ public sealed class CBattleHUDController : MonoBehaviour
     }
 
     /// <summary>
-    /// °ÔÀÓ Á¾·á¸¦ È®ÀÎÇÏ°í ¸ŞÀÎ È­¸éÀ¸·Î ÀÌµ¿
+    /// ê²Œì„ ì¢…ë£Œë¥¼ í™•ì¸í•˜ê³  ë©”ì¸ í™”ë©´ìœ¼ë¡œ ì´ë™
     /// </summary>
     public void OnGameOverConfirmed()
     {
@@ -179,7 +179,7 @@ public sealed class CBattleHUDController : MonoBehaviour
 
     #endregion
 
-    #region Ä¿½ºÅÒ ¸Ş¼Òµå (Private)
+    #region ì»¤ìŠ¤í…€ ë©”ì†Œë“œ (Private)
 
     private void SubscribeButtons()
     {
@@ -255,7 +255,7 @@ public sealed class CBattleHUDController : MonoBehaviour
         if (_stageText != null)
             _stageText.text = $"{_stageLabel} {_stageNumber}";
         if (_roundText != null)
-            _roundText.text = $"¶ó¿îµå {_roundNumber}/{_roundCount}";
+            _roundText.text = $"ë¼ìš´ë“œ {_roundNumber}/{_roundCount}";
         if (_clearRewardText != null)
             _clearRewardText.text = _clearReward.ToString("N0");
     }
@@ -314,7 +314,7 @@ public sealed class CBattleHUDController : MonoBehaviour
             return;
         }
 
-        Debug.LogWarning("[CBattleHUDController] SceneTransitionManager ÀÎ½ºÅÏ½º ¾øÀ½", this);
+        Debug.LogWarning("[CBattleHUDController] SceneTransitionManager ì¸ìŠ¤í„´ìŠ¤ ì—†ìŒ", this);
     }
 
     #endregion

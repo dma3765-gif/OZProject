@@ -4,14 +4,14 @@ using UnityEngine;
 [Serializable]
 public struct SStatData
 {
-    [Header("·¹º§ ¹èÀ² Àû¿ë ½ºÅÈ")]
+    [Header("ë ˆë²¨ ë°°ìœ¨ ì ìš© ìŠ¤íƒ¯")]
     public float Hp;
     public float Attack;
     public float Magic;
     public float Defense;
     public float MagicDefense;
     public float AttackSpeed;
-    [Header("·¹º§ ¹èÀ² ¹ÌÀû¿ë ½ºÅÈ")]
+    [Header("ë ˆë²¨ ë°°ìœ¨ ë¯¸ì ìš© ìŠ¤íƒ¯")]
     public float MpStart;
     public float MpMax;
     public float MpRegen;
@@ -30,15 +30,15 @@ public class CAllDataBase : PersistentSingleton<CAllDataBase>
     public CDataBaseSO_Players Players => _players;
     public CDataBaseSO_Items Items => _items;
 
-    #region public ¸Ş¼Òµå
+    #region public ë©”ì†Œë“œ
 
     /// <summary>
-    /// °Ë»öÇÒ µ¥ÀÌÅÍº£ÀÌ½º Å¸ÀÔ, ID, ·¹º§ ÀÔ·Â½Ã ½ºÅÈÁ¤º¸ out
+    /// ê²€ìƒ‰í•  ë°ì´í„°ë² ì´ìŠ¤ íƒ€ì…, ID, ë ˆë²¨ ì…ë ¥ì‹œ ìŠ¤íƒ¯ì •ë³´ out
     /// </summary>
-    /// <param name="type">Àû, À¯Àú, ¾ÆÀÌÅÛ</param>
-    /// <param name="id">°Ë»öÇÒ ID</param>
-    /// <param name="level">¹èÀ² Àû¿ëÇÒ ·¹º§</param>
-    /// <param name="stat">Ãâ·ÂµÇ´Â ½ºÅÈÁ¤º¸</param>
+    /// <param name="type">ì , ìœ ì €, ì•„ì´í…œ</param>
+    /// <param name="id">ê²€ìƒ‰í•  ID</param>
+    /// <param name="level">ë°°ìœ¨ ì ìš©í•  ë ˆë²¨</param>
+    /// <param name="stat">ì¶œë ¥ë˜ëŠ” ìŠ¤íƒ¯ì •ë³´</param>
     /// <returns></returns>
     public bool TryGetStatData(EObjectType type, string id, int level, out SStatData stat)
     {
@@ -75,22 +75,22 @@ public class CAllDataBase : PersistentSingleton<CAllDataBase>
             case EObjectType.Wall:
                 break;
         }
-        Debug.LogWarning($"{id} : µ¥ÀÌÅÍ º£ÀÌ½º¿¡ ¾øÀ½");
+        Debug.LogWarning($"{id} : ë°ì´í„° ë² ì´ìŠ¤ì— ì—†ìŒ");
         return false;
     }
 
     
     /// <summary>
-    /// ½ºÅÈ ±¸Á¶Ã¼ 2°¡ÁöÀÇ ÇÕ°è¸¦ ¹İÈ¯
+    /// ìŠ¤íƒ¯ êµ¬ì¡°ì²´ 2ê°€ì§€ì˜ í•©ê³„ë¥¼ ë°˜í™˜
     /// </summary>
-    /// <param name="stat1">´õÇÒ ½ºÅÈ 1</param>
-    /// <param name="stat2">´õÇÒ ½ºÅÈ 2</param>
+    /// <param name="stat1">ë”í•  ìŠ¤íƒ¯ 1</param>
+    /// <param name="stat2">ë”í•  ìŠ¤íƒ¯ 2</param>
     /// <returns></returns>
     public SStatData StatPlus(SStatData stat1, SStatData stat2)
     {
         SStatData stat = default;
 
-        // ¹èÀ² Àû¿ë ½ºÅÈ
+        // ë°°ìœ¨ ì ìš© ìŠ¤íƒ¯
         stat.Attack = stat1.Attack + stat2.Attack;
         stat.Hp = stat1.Hp + stat2.Hp;
         stat.Magic = stat1.Magic + stat2.Magic;
@@ -98,7 +98,7 @@ public class CAllDataBase : PersistentSingleton<CAllDataBase>
         stat.MagicDefense = stat1.MagicDefense + stat2.MagicDefense;
         stat.AttackSpeed = stat1.AttackSpeed + stat2.AttackSpeed;
 
-        // ¹èÀ² ¹ÌÀû¿ë ½ºÅÈ
+        // ë°°ìœ¨ ë¯¸ì ìš© ìŠ¤íƒ¯
         stat.AttackRange = stat1.AttackRange + stat2.AttackRange;
         stat.MoveSpeed = stat1.MoveSpeed + stat2.MoveSpeed;
         stat.MpMax = Mathf.Max(stat1.MpMax, stat2.MpMax);
@@ -110,15 +110,15 @@ public class CAllDataBase : PersistentSingleton<CAllDataBase>
     
 
     /// <summary>
-    /// ½ºÅÈ¿¡ ¾ÆÀÌÅÛ ¹èÀ² Àû¿ë 
-    /// °è»ê½Ä ½ºÅÈ + (½ºÅÈ * ¾ÆÀÌÅÛ¹èÀ²)
+    /// ìŠ¤íƒ¯ì— ì•„ì´í…œ ë°°ìœ¨ ì ìš© 
+    /// ê³„ì‚°ì‹ ìŠ¤íƒ¯ + (ìŠ¤íƒ¯ * ì•„ì´í…œë°°ìœ¨)
     /// </summary>
-    /// <param name="stat">Ä³¸¯ÅÍ ½ºÅÈ</param>
-    /// <param name="item">¾ÆÀÌÅÛ ¹èÀ² 0ÀÌ»ó</param>
+    /// <param name="stat">ìºë¦­í„° ìŠ¤íƒ¯</param>
+    /// <param name="item">ì•„ì´í…œ ë°°ìœ¨ 0ì´ìƒ</param>
     /// <returns></returns>
     public SStatData ItemStatAply(SStatData stat, SStatData item)
     {
-        // ·¹º§ ¹èÀ² Àû¿ë ½ºÅÈ
+        // ë ˆë²¨ ë°°ìœ¨ ì ìš© ìŠ¤íƒ¯
         stat.Attack += stat.Attack * item.Attack;
         stat.Hp += stat.Hp * item.Hp;
         stat.Magic += stat.Magic * item.Magic;
@@ -129,7 +129,7 @@ public class CAllDataBase : PersistentSingleton<CAllDataBase>
 
     public SStatData GetMultiplyLevel(SStatData statData, float multyply)
     {
-        // ·¹º§ ¹èÀ² Àû¿ë ½ºÅÈ
+        // ë ˆë²¨ ë°°ìœ¨ ì ìš© ìŠ¤íƒ¯
         statData.Attack *= multyply;
         statData.Hp *= multyply;
         statData.Magic *= multyply;
@@ -142,7 +142,7 @@ public class CAllDataBase : PersistentSingleton<CAllDataBase>
     #endregion
 
 
-    #region private ¸Ş¼Òµå
+    #region private ë©”ì†Œë“œ
     private SStatData GetEnemyLevelStat(CDataSO_Object_Enemy enemy, int level)
     {
         SStatData stat = enemy.StatData;
