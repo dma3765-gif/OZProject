@@ -21,7 +21,6 @@ public class CStageSelecter : MonoBehaviour
     #endregion
 
     #region 내부 변수
-    private int _stageCount => _stages.Length;
     private int _index = 0;
     #endregion
 
@@ -67,8 +66,12 @@ public class CStageSelecter : MonoBehaviour
 
     public void BattleStart()
     {
-        // 선택한 스테이지 SO 전달
-        CSaveLoad.Instance?.SetStageSO(_stages[_index]);
+        // 선택한 스테이지 SO 기억, 저장
+        if (CSaveLoad.Instance != null)
+        {
+            CSaveLoad.Instance.SetStageSO(_stages[_index]);
+            CSaveLoad.Instance.Save();
+        }
 
         // 씬 전환
         if (SceneTransitionManager.Instance != null)
@@ -96,7 +99,7 @@ public class CStageSelecter : MonoBehaviour
         }
 
         bool prev = _index > 0;
-        bool next = _index <= Mathf.Min(_stageCount - 1, clear);
+        bool next = _index < Mathf.Min(_stages.Length - 1, clear);
 
         _prevButton.gameObject.SetActive(prev);
         _nextButton.gameObject.SetActive(next);
