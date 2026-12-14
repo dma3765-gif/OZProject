@@ -13,4 +13,9 @@ MonoBehaviour:
   m_Name: DataBaseSO_Players
   m_EditorClassIdentifier: 
   _datas:
-  - {fileID: 11400000, guid: 1a606ac780f8c074599082ba4d28430b, type: 2}
+  - {fileID: 11400000, guid: d01fae6bdc7e443ebf8ff549d5c3b5fa, type: 2}
+  - {fileID: 11400000, guid: ad03d0ea35204a0fb52c5b802e846078, type: 2}
+  - {fileID: 11400000, guid: d73060c22aad4979b0d92bf5d554c53f, type: 2}
+  - {fileID: 11400000, guid: 3970af45613b4bbf9eda9d3412486263, type: 2}
+  - {fileID: 11400000, guid: bb3d5f3ffb0a4dc6b7e7aba17dd1b7b9, type: 2}
+  - {fileID: 11400000, guid: 0b21c05254d141d3a86a23c4b5b5b0a0, type: 2}

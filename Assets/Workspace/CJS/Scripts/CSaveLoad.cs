@@ -6,6 +6,7 @@ using UnityEngine;
 public class CSaveLoad : PersistentSingleton<CSaveLoad>
 {
     #region 내부 클래스
+    [Serializable]
     public class CSaveInfo
     {
         public int Gold;
@@ -35,7 +36,7 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
     #endregion
 
     #region 내부 변수
-    private CSaveInfo _saveInfo = new();
+    [SerializeField] private CSaveInfo _saveInfo = new();
     private CStageSO _selectedStageSO;
 
     // 저장/불러오기 플래그
@@ -47,6 +48,11 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
     public CStageSO SelectedStageSO => _selectedStageSO;
     #endregion
 
+    #region 이벤트
+    public event Action<int> OnChangedGold;
+    public event Action<string[]> OnChangedHeros;
+
+    #endregion
 
     #region 유니티 이벤트
     protected override void Awake()
@@ -141,6 +147,7 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
         value = Mathf.Max(0, value);
         Debug.Log($"{_saveInfo.Gold} → {value}");
         _saveInfo.Gold = value;
+        OnChangedGold?.Invoke(value);
     }
 
     /// <summary>
@@ -179,6 +186,7 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
         if (heros.Length == 4)
         {
             _saveInfo.SelectHeros = heros;
+            OnChangedHeros?.Invoke(heros);
         }
     }
 
