@@ -117,6 +117,42 @@ public class CHeroItemSlots : MonoBehaviour
     }
 
     /// <summary>
+    /// 장착하지 않은 아이템을 같은 장착 아이템에 합친다. (item 은 사라지고 장착 아이템 레벨업) 합칠 대상이 없으면 null
+    /// ㄴ 레벨이 오른 아이템이 다른 장착 아이템과 또 같아지면 이어서 합친다.
+    /// </summary>
+    public CItem TryMergeIn(CItem item, int maxLevel)
+    {
+        CItem target = FindMergeTarget(item, maxLevel);
+
+        if (target == null)
+        {
+            return null;
+        }
+
+        CPoolSpawner.Despawn(item.gameObject);
+        target.SetLevel(target.Level + 1);
+        MergeChain(target, maxLevel);
+        return target;
+    }
+
+    /// <summary>
+    /// 레벨이 오른 장착 아이템이 다른 장착 아이템과 또 같아지면 이어서 합성한다. (같은 등급 아이템이 두 개 남지 않게)
+    /// ㄴ 예: Lv2 + Lv1 + Lv1 → Lv1 두 개가 Lv2 가 되면 기존 Lv2 와 다시 합쳐 Lv3
+    /// </summary>
+    private void MergeChain(CItem upgraded, int maxLevel)
+    {
+        CItem partner = FindMergeTarget(upgraded, maxLevel);
+
+        while (partner != null)
+        {
+            Unequip(partner);
+            CPoolSpawner.Despawn(partner.gameObject);
+            upgraded.SetLevel(upgraded.Level + 1);
+            partner = FindMergeTarget(upgraded, maxLevel);
+        }
+    }
+
+    /// <summary>
     /// 첫 번째 빈 슬롯에 장착한다. 꽉 차면 false
     /// </summary>
     public bool TryEquip(CItem item)

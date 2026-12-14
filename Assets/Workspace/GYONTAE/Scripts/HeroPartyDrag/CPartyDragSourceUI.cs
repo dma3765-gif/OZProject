@@ -7,8 +7,6 @@ using UnityEngine.EventSystems;
 /// </summary>
 public abstract class CPartyDragSourceUI : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
 {
-    #region 속성
-
     // 표시 중인 영웅 (없으면 null)
     public CDataSO_Object_Player Data => _data;
 
@@ -18,16 +16,8 @@ public abstract class CPartyDragSourceUI : MonoBehaviour, IBeginDragHandler, IDr
     // 드래그를 시작한 슬롯 번호 (영웅 목록이면 -1)
     protected abstract int DragFromSlot { get; }
 
-    #endregion
-
-    #region 내부 변수
-
     private CPartyManagerUI _manager;
     private CDataSO_Object_Player _data;
-
-    #endregion
-
-    #region 커스텀 메소드 (Public)
 
     /// <summary>
     /// 영웅이 있을 때 좌클릭 드래그를 시작한다.
@@ -81,10 +71,6 @@ public abstract class CPartyDragSourceUI : MonoBehaviour, IBeginDragHandler, IDr
         _manager.RemoveFromParty(_data);
     }
 
-    #endregion
-
-    #region 커스텀 메소드 (Private)
-
     /// <summary>
     /// 입력을 전달할 매니저를 연결한다.
     /// </summary>
@@ -100,6 +86,4 @@ public abstract class CPartyDragSourceUI : MonoBehaviour, IBeginDragHandler, IDr
     {
         _data = data;
     }
-
-    #endregion
 }

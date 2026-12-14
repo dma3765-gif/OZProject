@@ -1,8 +1,6 @@
 using System;
 using UnityEngine;
 
-#region 인터페이스
-
 /// <summary>
 /// 영웅 / 아이템 보드가 함께 쓰는 보드 공용 기능 (칸 찾기, 포인터, 하이라이트, 드래그 잠금)
 /// ㄴ 아이템 보드는 영웅 보드 전체가 아니라 이 기능만 알면 된다.
@@ -81,5 +79,3 @@ public interface IHeroBoardEvents
     /// </summary>
     void UnregisterMergeRule(IHeroMergeRule rule);
 }
-
-#endregion

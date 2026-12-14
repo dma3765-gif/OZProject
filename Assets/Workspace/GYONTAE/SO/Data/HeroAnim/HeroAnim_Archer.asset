@@ -20,5 +20,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: f88eb1660dbe0bd428abc564cf394527, type: 3}
   - {fileID: 21300000, guid: 759f6b4bdb40fc944ad607cc7409323e, type: 3}
   _walkFps: 8
-  _attackFrames: []
+  _attackFrames:
+  - {fileID: 21300000, guid: 9a7c85c72bcd8cf4f85ab78bb6de17fc, type: 3}
+  - {fileID: 21300000, guid: d39bc6ecbc9195e48b9edd575e9317c1, type: 3}
+  - {fileID: 21300000, guid: 7b40140cc5ff2e04ebb1926f944a86b6, type: 3}
+  - {fileID: 21300000, guid: 29436a4877a20854393aabe9054188df, type: 3}
+  - {fileID: 21300000, guid: 2dafe361f01ed554d8a6863eb45ccd17, type: 3}
+  - {fileID: 21300000, guid: 0a7cdcd8922c2324aa0e877cbaa79ee9, type: 3}
   _attackFps: 12

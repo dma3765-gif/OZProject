@@ -35,6 +35,14 @@ public class CHeroCombat : CBattleUnitBase
     }
 
     /// <summary>
+    /// 지금 레벨 / 장착 아이템 기준 공격 사거리 (칸 수, 최소 1). 전투 전 사거리 표시용
+    /// </summary>
+    public float GetPreviewAttackRange()
+    {
+        return Mathf.Max(1, CalculateStat().AttackRange);
+    }
+
+    /// <summary>
     /// 전투가 끝나면 전투 그리드에서 내리고 원래 배치 칸으로 돌아간다.
     /// </summary>
     public void ReturnToPlacement()

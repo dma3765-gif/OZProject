@@ -40,23 +40,15 @@ public class CItemBoard : MonoBehaviour
     private CItem _draggingItem;
 
     /// <summary>
-    /// 같은 오브젝트의 보드 기능을 인터페이스로 찾고, 판정 / 아이템 이전 담당을 만든다.
+    /// 같은 오브젝트의 보드 기능을 찾는다. 없으면 이 컴포넌트를 끈다.
     /// </summary>
     private void Awake()
     {
-        _board = GetComponent<IBoardServices>();
-        _heroEvents = GetComponent<IHeroBoardEvents>();
-        _maxItemLevel = Mathf.Max(1, _maxItemLevel);
-
-        if (_board == null || _heroEvents == null)
+        if (!TryBindBoard())
         {
             Debug.LogError("[CItemBoard] 같은 오브젝트에 영웅 보드(IBoardServices / IHeroBoardEvents)가 없습니다.", this);
             enabled = false;
-            return;
         }
-
-        _dropRule = new CItemDropRule(_board, _maxItemLevel);
-        _transfer = new CHeroItemTransfer(_board, transform, _maxItemLevel);
     }
 
     /// <summary>
@@ -64,7 +56,8 @@ public class CItemBoard : MonoBehaviour
     /// </summary>
     private void OnEnable()
     {
-        if (_heroEvents == null)
+        // 플레이 중 스크립트가 다시 컴파일되면 Awake 없이 OnEnable 만 다시 불린다 → 참조를 다시 찾는다
+        if (_heroEvents == null && !TryBindBoard())
         {
             return;
         }
@@ -98,7 +91,24 @@ public class CItemBoard : MonoBehaviour
         }
     }
 
-    #region 아이템 배치 / 드래그 (Public)
+    /// <summary>
+    /// 같은 오브젝트의 보드 기능을 인터페이스로 찾고, 판정 / 아이템 이전 담당을 만든다.
+    /// </summary>
+    private bool TryBindBoard()
+    {
+        _board = GetComponent<IBoardServices>();
+        _heroEvents = GetComponent<IHeroBoardEvents>();
+        _maxItemLevel = Mathf.Max(1, _maxItemLevel);
+
+        if (_board == null || _heroEvents == null)
+        {
+            return false;
+        }
+
+        _dropRule = new CItemDropRule(_board, _maxItemLevel);
+        _transfer = new CHeroItemTransfer(_board, transform, _maxItemLevel);
+        return true;
+    }
 
     /// <summary>
     /// 대기석 빈 칸에 아이템을 생성한다. 꽉 차면 false
@@ -167,7 +177,8 @@ public class CItemBoard : MonoBehaviour
         }
 
         Vector3 world = _board.GetPointerWorld(screenPosition);
-        item.transform.position = new Vector3(world.x, world.y, item.transform.position.z);
+        // 화면의 포인터 위치에 그대로 따라오게 (카메라 광선 위의 점)
+        item.transform.position = world;
 
         SCellRef target = _board.FindCell(world);
         _board.ShowHighlight(target, _dropRule.Evaluate(item, target));
@@ -199,10 +210,6 @@ public class CItemBoard : MonoBehaviour
 
         FinishItemDrag(item, default, EDropResult.Return);
     }
-
-    #endregion
-
-    #region 영웅 보드 이벤트 (Private)
 
     /// <summary>
     /// 합성 직전: 드래그 중인 아이템을 정리하고 두 영웅의 아이템을 빼 둔다.
@@ -253,10 +260,6 @@ public class CItemBoard : MonoBehaviour
         }
     }
 
-    #endregion
-
-    #region 실행 (Private)
-
     /// <summary>
     /// 아이템 드래그 상태를 정리하고 결과를 실행한다.
     /// </summary>
@@ -302,15 +305,11 @@ public class CItemBoard : MonoBehaviour
                 break;
 
             case EDropResult.Merge:
-                // 영웅에게 놓았으면 장착된 같은 아이템, 대기석이면 놓은 칸의 아이템이 레벨업
-                CItem mergeTarget = hero != null ? hero.GetComponent<CHeroItemSlots>().FindMergeTarget(item, _maxItemLevel) : other;
-
                 DetachItem(item);
-                CPoolSpawner.Despawn(item.gameObject);
-                mergeTarget.SetLevel(mergeTarget.Level + 1);
+                CItem merged = hero != null ? MergeIntoHero(item, hero) : MergeIntoItem(item, other);
 
                 CSfxPlayer.Play(_mergeSfxId);
-                OnItemMerged?.Invoke(mergeTarget);
+                OnItemMerged?.Invoke(merged);
                 break;
 
             case EDropResult.Equip:
@@ -324,6 +323,24 @@ public class CItemBoard : MonoBehaviour
                 ReturnItem(item);
                 break;
         }
+    }
+
+    /// <summary>
+    /// 영웅에게 장착된 같은 아이템과 합성한다. (이어서 합성될 수 있음)
+    /// </summary>
+    private CItem MergeIntoHero(CItem item, CHero hero)
+    {
+        return hero.GetComponent<CHeroItemSlots>().TryMergeIn(item, _maxItemLevel);
+    }
+
+    /// <summary>
+    /// 대기석에 놓인 같은 아이템과 합성한다. (놓은 칸의 아이템이 레벨업, 대기석은 이어서 합성하지 않음)
+    /// </summary>
+    private static CItem MergeIntoItem(CItem item, CItem target)
+    {
+        CPoolSpawner.Despawn(item.gameObject);
+        target.SetLevel(target.Level + 1);
+        return target;
     }
 
     /// <summary>
@@ -371,6 +388,4 @@ public class CItemBoard : MonoBehaviour
             cell.Grid.SetItem(cell.Cell, item);
         }
     }
-
-    #endregion
 }
