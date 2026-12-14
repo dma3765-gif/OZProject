@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -28,9 +27,6 @@ public sealed class CBattleHUDController : MonoBehaviour
     [SerializeField] private TMP_Text _lifeCountText;
     [SerializeField] private TMP_Text _populationText;
     [SerializeField] private TMP_Text _nextActionText;
-
-    [Header("목숨 표시 아이콘")]
-    [SerializeField] private Image _lifeIcon;
 
     [Header("인구 표시 아이콘")]
     [SerializeField] private Image _populationIcon;
@@ -64,7 +60,6 @@ public sealed class CBattleHUDController : MonoBehaviour
     #region 내부 변수
 
     private CurrencyManager _currencyManager;
-    private readonly List<Image> _lifeIconList = new List<Image>();
     private int _silver;
     private int _stageNumber = 1;
     private int _roundNumber = 1;
@@ -326,32 +321,6 @@ public sealed class CBattleHUDController : MonoBehaviour
 
     private void RenderLives()
     {
-        if (_lifeIcon != null)
-        {
-            if (_lifeIconList.Count == 0)
-            {
-                _lifeIconList.Add(_lifeIcon);
-            }
-
-            RectTransform baseRect = _lifeIcon.rectTransform;
-            while (_lifeIconList.Count < _maxLives)
-            {
-                GameObject iconObject = Instantiate(_lifeIcon.gameObject, _lifeIcon.transform.parent);
-                iconObject.name = $"imgLife{_lifeIconList.Count + 1}";
-                RectTransform iconRect = iconObject.GetComponent<RectTransform>();
-                iconRect.anchoredPosition = baseRect.anchoredPosition + new Vector2((_lifeIconList.Count) * 19f, 0f);
-                _lifeIconList.Add(iconObject.GetComponent<Image>());
-            }
-
-            for (int i = 0; i < _lifeIconList.Count; i++)
-            {
-                if (_lifeIconList[i] != null)
-                {
-                    _lifeIconList[i].gameObject.SetActive(i < _currentLives);
-                }
-            }
-        }
-
         if (_lifeCountText != null)
         {
             _lifeCountText.text = $"{_currentLives}/{_maxLives}";
