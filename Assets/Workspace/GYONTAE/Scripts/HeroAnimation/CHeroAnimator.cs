@@ -1,7 +1,5 @@
 using UnityEngine;
 
-#region Enum
-
 /// <summary>
 /// 영웅 애니메이션 상태
 /// </summary>
@@ -22,8 +20,6 @@ public enum EHeroAnimState
     /// </summary>
     Attack
 }
-
-#endregion
 
 /// <summary>
 /// 전투 중 이동 / 공격에 맞춰 영웅 그림을 프레임 단위로 바꾼다.

@@ -20,6 +20,9 @@ public class CHero : MonoBehaviour
     // 기본 그림 윗변 높이 (영웅 로컬 단위) → 별 / 아이템 슬롯이 영웅 종류, 애니메이션과 상관없이 같은 높이에 놓이게
     public float VisualTop => _footOffset + _visualHeight;
 
+    // 드래그 중인지 여부 (사거리 표시 등)
+    public bool IsDragging => _isDragging;
+
     [Header("참조")]
     [SerializeField] private SpriteRenderer _renderer;
     [SerializeField] private CHeroStarView _starView;    // 머리 위 별 표시 (없으면 별 없이 동작)
@@ -33,6 +36,7 @@ public class CHero : MonoBehaviour
     private CHeroBoard _board;
     private SCellRef _currentCell;
     private Vector3 _scaleBeforeDrag;
+    private bool _isDragging;
 
     // 기본 그림을 _visualHeight 로 맞춘 배율 → 애니메이션 프레임도 같은 배율을 써서 크기가 튀지 않게
     private float _visualScale = 1f;
@@ -91,6 +95,7 @@ public class CHero : MonoBehaviour
     {
         _currentCell = cell;
         UpdateSortingOrder();
+        FitColliderToCell();
     }
 
     /// <summary>
@@ -98,6 +103,8 @@ public class CHero : MonoBehaviour
     /// </summary>
     public void SetDragging(bool isDragging)
     {
+        _isDragging = isDragging;
+
         if (isDragging)
         {
             // 레벨별 크기 등이 이미 적용되어 있을 수 있으니 시작 시점의 크기를 기억
@@ -174,7 +181,7 @@ public class CHero : MonoBehaviour
     }
 
     /// <summary>
-    /// 스프라이트 발(아랫변)이 칸 중앙보다 살짝 아래에 오도록 그림 위치를 맞추고, 판정 영역도 그림에 맞춘다.
+    /// 스프라이트 발(아랫변)이 칸 중앙보다 살짝 아래에 오도록 그림 위치를 맞춘다.
     /// </summary>
     private void AlignToFoot()
     {
@@ -193,12 +200,22 @@ public class CHero : MonoBehaviour
 
         // 피벗 위치와 상관없이 아랫변이 _footOffset 에 오도록 올린다 (그림 배율 포함)
         _renderer.transform.localPosition = new Vector3(0f, _footOffset - bounds.min.y * _visualScale, 0f);
+    }
 
-        if (_collider != null)
+    /// <summary>
+    /// 클릭 판정 영역을 놓인 칸 크기에 맞춘다.
+    /// ㄴ 그림 크기(투명 여백 포함)로 잡으면 옆 / 위 칸과 겹쳐서 엉뚱한 영웅이 잡히거나 칸 아래쪽이 안 잡힌다.
+    /// </summary>
+    private void FitColliderToCell()
+    {
+        if (_collider == null || !_currentCell.IsValid)
         {
-            _collider.size = bounds.size * _visualScale;
-            _collider.offset = (Vector2)_renderer.transform.localPosition + (Vector2)bounds.center * _visualScale;
+            return;
         }
+
+        float cellSize = _currentCell.Grid.CellSize;
+        _collider.size = new Vector2(cellSize, cellSize);
+        _collider.offset = Vector2.zero;
     }
 
     /// <summary>

@@ -60,21 +60,24 @@ public class CHeroGrid : MonoBehaviour
     {
         Gizmos.color = _gizmoColor;
 
-        Vector3 origin = transform.position;
+        // 그리드 회전(기울기)까지 반영해서 그린다
+        Gizmos.matrix = Matrix4x4.TRS(transform.position, transform.rotation, Vector3.one);
         float sizeX = _width * _cellSize;
         float sizeY = _height * _cellSize;
 
         for (int x = 0; x <= _width; x++)
         {
-            Vector3 start = origin + new Vector3(x * _cellSize, 0f, 0f);
+            Vector3 start = new Vector3(x * _cellSize, 0f, 0f);
             Gizmos.DrawLine(start, start + new Vector3(0f, sizeY, 0f));
         }
 
         for (int y = 0; y <= _height; y++)
         {
-            Vector3 start = origin + new Vector3(0f, y * _cellSize, 0f);
+            Vector3 start = new Vector3(0f, y * _cellSize, 0f);
             Gizmos.DrawLine(start, start + new Vector3(sizeX, 0f, 0f));
         }
+
+        Gizmos.matrix = Matrix4x4.identity;
     }
 
     /// <summary>
@@ -86,11 +89,12 @@ public class CHeroGrid : MonoBehaviour
     }
 
     /// <summary>
-    /// 월드 좌표를 칸 좌표로 바꾼다. 그리드 밖이면 false
+    /// 월드 좌표를 칸 좌표로 바꾼다. 그리드 밖이면 false (그리드 평면 위의 점이어야 한다 → TryRayToCell 참고)
     /// </summary>
     public bool TryWorldToCell(Vector3 world, out Vector2Int cell)
     {
-        Vector3 local = world - transform.position;
+        // 그리드가 기울어져 있어도 그리드 기준 좌표로 계산
+        Vector3 local = Quaternion.Inverse(transform.rotation) * (world - transform.position);
 
         cell = new Vector2Int
             (
@@ -106,7 +110,24 @@ public class CHeroGrid : MonoBehaviour
     /// </summary>
     public Vector3 CellToWorld(Vector2Int cell)
     {
-        return transform.position + new Vector3((cell.x + 0.5f) * _cellSize, (cell.y + 0.5f) * _cellSize);
+        return transform.position + transform.rotation * new Vector3((cell.x + 0.5f) * _cellSize, (cell.y + 0.5f) * _cellSize, 0f);
+    }
+
+    /// <summary>
+    /// 광선이 그리드 평면과 만나는 칸을 구한다. 평면과 만나지 않거나 그리드 밖이면 false
+    /// ㄴ 그리드가 기울어져 있으면 화면 좌표 → 칸 변환은 이 방법으로 해야 보이는 칸과 맞는다.
+    /// </summary>
+    public bool TryRayToCell(Ray ray, out Vector2Int cell)
+    {
+        cell = default;
+        Plane plane = new Plane(transform.rotation * Vector3.forward, transform.position);
+
+        if (!plane.Raycast(ray, out float enter))
+        {
+            return false;
+        }
+
+        return TryWorldToCell(ray.GetPoint(enter), out cell);
     }
 
     /// <summary>

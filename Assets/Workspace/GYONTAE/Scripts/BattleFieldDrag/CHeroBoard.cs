@@ -85,11 +85,14 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
     private readonly CHeroDropRule _dropRule = new CHeroDropRule();
 
     private CBoardServices _services;
+
+    // 처음 쓸 때 만든다 → 플레이 중 스크립트가 다시 컴파일돼 비어도 다시 만들어진다
+    private CBoardServices Services => _services ??= new CBoardServices(_camera, _fieldGrid, _benchGrid, _highlight);
     private CHero _draggingHero;
     private bool _isBattle;
 
     /// <summary>
-    /// 카메라를 찾고 보드 공용 기능을 만든다. (아이템 보드가 Start 전에 써도 되도록 Awake 에서)
+    /// 카메라를 찾는다. (보드 공용 기능은 처음 쓸 때 이 카메라로 만든다)
     /// </summary>
     private void Awake()
     {
@@ -97,8 +100,6 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
         {
             _camera = Camera.main;
         }
-
-        _services = new CBoardServices(_camera, _fieldGrid, _benchGrid, _highlight);
     }
 
     /// <summary>
@@ -106,11 +107,9 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
     /// </summary>
     private void Start()
     {
-        _services.CheckSceneSetup(this);
+        Services.CheckSceneSetup(this);
         HideHighlight();
     }
-
-    #region 영웅 배치 (Public)
 
     /// <summary>
     /// 대기석 빈 칸에 영웅을 생성한다. 꽉 차면 false
@@ -198,16 +197,12 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
         return true;
     }
 
-    #endregion
-
-    #region 영웅 드래그 (Public)
-
     /// <summary>
     /// 드래그를 시작할 수 있으면 시작한다.
     /// </summary>
     public bool TryBeginDrag(CHero hero)
     {
-        if (hero == null || !_services.HasCamera || !hero.CurrentCell.IsValid)
+        if (hero == null || !Services.HasCamera || !hero.CurrentCell.IsValid)
         {
             return false;
         }
@@ -242,7 +237,8 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
         Vector3 world = GetPointerWorld(screenPosition);
 
         // z는 유지 (2D 정렬은 sortingOrder로 처리)
-        hero.transform.position = new Vector3(world.x, world.y, hero.transform.position.z);
+        // 화면의 포인터 위치에 그대로 따라오게 (카메라 광선 위의 점)
+        hero.transform.position = world;
 
         SCellRef target = FindCell(world);
         ShowHighlight(target, Evaluate(hero, target));
@@ -275,10 +271,6 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
         FinishDrag(hero, default, EDropResult.Return);
     }
 
-    #endregion
-
-    #region IBoardServices / IHeroBoardEvents
-
     /// <summary>
     /// 영웅이 필드 칸에 배치되어 있는지 여부
     /// </summary>
@@ -292,7 +284,7 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
     /// </summary>
     public Vector3 GetPointerWorld(Vector2 screenPosition)
     {
-        return _services.GetPointerWorld(screenPosition);
+        return Services.GetPointerWorld(screenPosition);
     }
 
     /// <summary>
@@ -300,7 +292,7 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
     /// </summary>
     public SCellRef FindCell(Vector3 world)
     {
-        return _services.FindCell(world);
+        return Services.FindCell(world);
     }
 
     /// <summary>
@@ -308,7 +300,7 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
     /// </summary>
     public void ShowHighlight(SCellRef target, EDropResult result)
     {
-        _services.ShowHighlight(target, result);
+        Services.ShowHighlight(target, result);
     }
 
     /// <summary>
@@ -316,7 +308,7 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
     /// </summary>
     public void HideHighlight()
     {
-        _services?.HideHighlight();
+        Services.HideHighlight();
     }
 
     /// <summary>
@@ -324,7 +316,7 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
     /// </summary>
     public bool TryAcquireDragLock(object owner)
     {
-        return _services.TryAcquireDragLock(owner);
+        return Services.TryAcquireDragLock(owner);
     }
 
     /// <summary>
@@ -332,7 +324,7 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
     /// </summary>
     public void ReleaseDragLock(object owner)
     {
-        _services.ReleaseDragLock(owner);
+        Services.ReleaseDragLock(owner);
     }
 
     /// <summary>
@@ -350,10 +342,6 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
     {
         _dropRule.RemoveMergeRule(rule);
     }
-
-    #endregion
-
-    #region 판정 / 실행 (Private)
 
     /// <summary>
     /// 현재 보드 상태로 드롭 결과를 판정한다. (판정 규칙은 CHeroDropRule)
@@ -492,6 +480,4 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
 
         return _defaultHeroPrefab;
     }
-
-    #endregion
 }
