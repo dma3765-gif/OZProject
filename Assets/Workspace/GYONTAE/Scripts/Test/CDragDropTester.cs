@@ -32,7 +32,7 @@ public class CDragDropTester : MonoBehaviour
     [SerializeField] private CHeroBoard _board;
     [SerializeField] private CItemBoard _itemBoard;
     [SerializeField] private CBattleManager _battle;
-    [SerializeField] private CHeroSummoner _summoner;     // 랜덤 소환 (Space) 은 소환기가 담당
+    [SerializeField] private CHeroSummoner _summoner;     // 랜덤 소환은 소환기가 담당 (키는 소환기에서 설정)
     [SerializeField] private CStageRoundRunner _runner;   // CStageSO 라운드 진행 (없으면 라운드 표시 생략)
 
     [Header("소환 (1성 데이터 목록)")]

@@ -9,11 +9,10 @@ public class CBattleField
     // 몬스터 영역이 시작되는 x (= 아군 필드 가로 칸 수)
     public int MonsterStartX => _monsterStartX;
 
-    private readonly Vector3 _origin;
+    private readonly CHeroGrid _fieldGrid;
     private readonly int _width;
     private readonly int _height;
     private readonly int _monsterStartX;
-    private readonly float _cellSize;
     private readonly CBattleUnitBase[,] _units;
 
     /// <summary>
@@ -21,8 +20,7 @@ public class CBattleField
     /// </summary>
     public CBattleField(CHeroGrid fieldGrid, CHeroGrid monsterArea)
     {
-        _origin = fieldGrid.transform.position;
-        _cellSize = fieldGrid.CellSize;
+        _fieldGrid = fieldGrid;
         _monsterStartX = fieldGrid.Width;
         _width = fieldGrid.Width + monsterArea.Width;
         _height = Mathf.Max(fieldGrid.Height, monsterArea.Height);
@@ -76,7 +74,8 @@ public class CBattleField
     /// </summary>
     public Vector3 CellToWorld(Vector2Int cell)
     {
-        return _origin + new Vector3((cell.x + 0.5f) * _cellSize, (cell.y + 0.5f) * _cellSize, 0f);
+        // 몬스터 영역은 필드 오른쪽에 이어진다 → 필드 그리드 기준(기울기 포함)으로 계산
+        return _fieldGrid.CellToWorld(cell);
     }
 
     /// <summary>

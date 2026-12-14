@@ -29,11 +29,12 @@ public class CDropHighlight : MonoBehaviour
     /// <summary>
     /// 칸 위치에 결과 색으로 표시한다.
     /// </summary>
-    public void Show(Vector3 position, float cellSize, EDropResult result)
+    public void Show(Vector3 position, Quaternion rotation, float cellSize, EDropResult result)
     {
         gameObject.SetActive(true);
 
-        transform.position = position;
+        // 그리드가 기울어져 있으면 바닥에 깔리도록 같은 각도로 눕힌다
+        transform.SetPositionAndRotation(position, rotation);
         transform.localScale = new Vector3(cellSize, cellSize, 1f);
 
         if (_renderer != null)

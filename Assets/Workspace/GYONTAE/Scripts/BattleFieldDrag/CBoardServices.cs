@@ -69,16 +69,19 @@ public class CBoardServices
     }
 
     /// <summary>
-    /// 월드 좌표가 속한 그리드(필드 → 대기석 순)의 칸을 찾는다. 없으면 IsValid == false
+    /// 월드 좌표가 화면에서 겹쳐 보이는 그리드(필드 → 대기석 순)의 칸을 찾는다. 없으면 IsValid == false
+    /// ㄴ 카메라에서 그 점을 지나는 광선으로 찾는다 → 그리드가 기울어져 있어도 화면에 보이는 칸과 맞는다.
     /// </summary>
     public SCellRef FindCell(Vector3 world)
     {
-        if (TryFindCellInGrid(_fieldGrid, world, out SCellRef cell))
+        Ray ray = GetViewRay(world);
+
+        if (TryFindCellInGrid(_fieldGrid, ray, out SCellRef cell))
         {
             return cell;
         }
 
-        if (TryFindCellInGrid(_benchGrid, world, out cell))
+        if (TryFindCellInGrid(_benchGrid, ray, out cell))
         {
             return cell;
         }
@@ -102,7 +105,7 @@ public class CBoardServices
             return;
         }
 
-        _highlight.Show(target.Grid.CellToWorld(target.Cell), target.Grid.CellSize, result);
+        _highlight.Show(target.Grid.CellToWorld(target.Cell), target.Grid.transform.rotation, target.Grid.CellSize, result);
     }
 
     /// <summary>
@@ -152,13 +155,33 @@ public class CBoardServices
     }
 
     /// <summary>
-    /// 그리드 하나에서 월드 좌표가 속한 칸을 찾는다.
+    /// 카메라에서 월드 좌표를 지나는 광선 (Orthographic 은 카메라 정면 방향)
     /// </summary>
-    private static bool TryFindCellInGrid(CHeroGrid grid, Vector3 world, out SCellRef cellRef)
+    private Ray GetViewRay(Vector3 world)
+    {
+        if (_camera == null)
+        {
+            return new Ray(world - Vector3.forward, Vector3.forward);
+        }
+
+        Transform cameraTransform = _camera.transform;
+
+        if (_camera.orthographic)
+        {
+            return new Ray(world - cameraTransform.forward, cameraTransform.forward);
+        }
+
+        return new Ray(cameraTransform.position, world - cameraTransform.position);
+    }
+
+    /// <summary>
+    /// 그리드 하나에서 광선이 닿는 칸을 찾는다.
+    /// </summary>
+    private static bool TryFindCellInGrid(CHeroGrid grid, Ray ray, out SCellRef cellRef)
     {
         cellRef = default;
 
-        if (grid == null || !grid.TryWorldToCell(world, out Vector2Int cell))
+        if (grid == null || !grid.TryRayToCell(ray, out Vector2Int cell))
         {
             return false;
         }

@@ -104,6 +104,7 @@ public class CItem : MonoBehaviour
 
         transform.localRotation = Quaternion.identity;
         FitSize(GetBenchSize());
+        FitColliderToCell();
         UpdateSortingOrder();
     }
 
@@ -119,6 +120,7 @@ public class CItem : MonoBehaviour
         transform.localPosition = localPosition;
         transform.localRotation = Quaternion.identity;
         FitSize(localSize);
+        FitColliderToSprite();
     }
 
     /// <summary>
@@ -172,11 +174,44 @@ public class CItem : MonoBehaviour
         int index = Mathf.Clamp(_level - 1, 0, _data.Sprites.Length - 1);
         _renderer.sprite = _data.Sprites[index];
 
-        if (_collider != null && _renderer.sprite != null)
+        if (_currentCell.IsValid)
         {
-            _collider.size = _renderer.sprite.bounds.size;
-            _collider.offset = _renderer.sprite.bounds.center;
+            FitColliderToCell();
+            return;
         }
+
+        FitColliderToSprite();
+    }
+
+    /// <summary>
+    /// 대기석에서는 칸 전체를 클릭 판정으로 쓴다. (아이템 그림은 칸보다 작게 그려지므로)
+    /// </summary>
+    private void FitColliderToCell()
+    {
+        float scale = transform.localScale.x;
+
+        if (_collider == null || scale <= 0f)
+        {
+            return;
+        }
+
+        // 아이템 자체 배율을 상쇄 → 부모(보드) 기준으로 칸 크기
+        _collider.size = Vector2.one * (_cellSize / scale);
+        _collider.offset = Vector2.zero;
+    }
+
+    /// <summary>
+    /// 영웅 슬롯에 장착된 동안은 아이콘 그림만큼만 판정한다. (슬롯끼리 겹치지 않게)
+    /// </summary>
+    private void FitColliderToSprite()
+    {
+        if (_collider == null || _renderer == null || _renderer.sprite == null)
+        {
+            return;
+        }
+
+        _collider.size = _renderer.sprite.bounds.size;
+        _collider.offset = _renderer.sprite.bounds.center;
     }
 
     /// <summary>

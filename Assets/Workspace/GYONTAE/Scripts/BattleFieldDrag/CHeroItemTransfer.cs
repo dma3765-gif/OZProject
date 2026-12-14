@@ -122,21 +122,9 @@ public class CHeroItemTransfer : IHeroMergeRule
         {
             CItem item = items[i];
 
-            if (slots != null)
+            if (slots != null && (slots.TryMergeIn(item, _maxItemLevel) != null || slots.TryEquip(item)))
             {
-                CItem mergeTarget = slots.FindMergeTarget(item, _maxItemLevel);
-
-                if (mergeTarget != null)
-                {
-                    mergeTarget.SetLevel(mergeTarget.Level + 1);
-                    CPoolSpawner.Despawn(item.gameObject);
-                    continue;
-                }
-
-                if (slots.TryEquip(item))
-                {
-                    continue;
-                }
+                continue;
             }
 
             ReturnItemToBench(item);
