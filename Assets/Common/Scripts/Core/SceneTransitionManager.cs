@@ -116,6 +116,11 @@ public class SceneTransitionManager : PersistentSingleton<SceneTransitionManager
             yield return null;
         }
 
+        if (sceneName == _battleSceneName && AudioManager.HasInstance)
+        {
+            AudioManager.Instance.Play(AudioKey.Battle);
+        }
+
         // 새 씬의 UI가 표시될 수 있도록 한 프레임 대기
         yield return null;
 

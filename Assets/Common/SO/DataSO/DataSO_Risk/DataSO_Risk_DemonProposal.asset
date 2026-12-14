@@ -26,7 +26,7 @@ MonoBehaviour:
     _minMonsterAttackIncrease: 5
     _maxMonsterAttackIncrease: 10
     _enableEquipmentReward: 0
-    _equipmentCandidates:
+    _equipmentItems:
     - {fileID: 11400000, guid: f33eb164a7fc06144a154cd337646e28, type: 2}
     - {fileID: 11400000, guid: 2f8dcae4920af024da7628e8de24136b, type: 2}
     - {fileID: 11400000, guid: 2856f61c98156c54488aa72f7cbcf625, type: 2}
@@ -48,7 +48,7 @@ MonoBehaviour:
     _minMonsterAttackIncrease: 15
     _maxMonsterAttackIncrease: 30
     _enableEquipmentReward: 1
-    _equipmentCandidates:
+    _equipmentItems:
     - {fileID: 11400000, guid: 2856f61c98156c54488aa72f7cbcf625, type: 2}
     - {fileID: 11400000, guid: 2f8dcae4920af024da7628e8de24136b, type: 2}
     - {fileID: 11400000, guid: f33eb164a7fc06144a154cd337646e28, type: 2}

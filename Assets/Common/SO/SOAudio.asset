@@ -16,6 +16,9 @@ MonoBehaviour:
   - _id: Title
     _type: 0
     _clip: {fileID: 8300000, guid: 5b9ae13134064104fa12b5381d4880ca, type: 3}
+  - _id: Battle
+    _type: 0
+    _clip: {fileID: 8300000, guid: e9125c8c22b6fef42b9e0a507cf990d4, type: 3}
   - _id: UIButton01
     _type: 1
     _clip: {fileID: 8300000, guid: 9692e0c135c5c3e408baf0307dbafcec, type: 3}
