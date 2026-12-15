@@ -1,7 +1,10 @@
 using System;
 using UnityEngine;
 
-
+/// <summary>
+/// 스테이지 정보 SO
+/// 은화 보상, 금화 보상, 라운드 수, 적 스폰 정보, 난이도
+/// </summary>
 [CreateAssetMenu(menuName = "StageSO", fileName = "Stage_")]
 public class CStageSO : ScriptableObject
 {
