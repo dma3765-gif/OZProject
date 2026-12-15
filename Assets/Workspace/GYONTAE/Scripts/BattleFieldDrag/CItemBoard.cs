@@ -115,7 +115,7 @@ public class CItemBoard : MonoBehaviour
     /// </summary>
     public bool TryPlaceItemToBench(CDataSO_Object_Item data, int level = 1)
     {
-        if (data == null || _itemPrefab == null || _board == null || _board.BenchGrid == null)
+        if (!CanPlaceItemToBench(data))
         {
             return false;
         }
@@ -132,6 +132,14 @@ public class CItemBoard : MonoBehaviour
         bench.SetItem(cell, item);
         OnItemPlaced?.Invoke(item);
         return true;
+    }
+
+    /// <summary>
+    /// 장비 보상을 대기석에 배치할 수 있는지 확인
+    /// </summary>
+    public bool CanPlaceItemToBench(CDataSO_Object_Item data)
+    {
+        return data != null && _itemPrefab != null && _board != null && _board.BenchGrid != null && _board.BenchGrid.TryFindEmptyCell(out _);
     }
 
     /// <summary>

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 /// <summary>
 /// 전투 화면 하단 버튼을 기능에 연결한다. (랜덤 영웅 뽑기 → 소환기, 진영 확장 → 영웅 보드)
@@ -10,6 +11,8 @@ public class CBattleControlsUI : MonoBehaviour
     [Header("버튼")]
     [SerializeField] private Button _summonButton;
     [SerializeField] private Button _expandButton;
+    [SerializeField] private TMP_Text _summonCostText;
+    [SerializeField] private TMP_Text _expandCostText;
 
     [Header("기능 (비워 두면 씬에서 찾음)")]
     [SerializeField] private CHeroSummoner _summoner;
@@ -39,6 +42,7 @@ public class CBattleControlsUI : MonoBehaviour
 
         _expandAmount = Mathf.Max(1, _expandAmount);
         _expandSilverCost = Mathf.Max(0, _expandSilverCost);
+        RefreshCostLabels();
     }
 
     /// <summary>
@@ -46,6 +50,8 @@ public class CBattleControlsUI : MonoBehaviour
     /// </summary>
     private void OnEnable()
     {
+        RefreshCostLabels();
+
         if (_summonButton != null)
         {
             _summonButton.onClick.AddListener(HandleSummonClicked);
@@ -70,6 +76,45 @@ public class CBattleControlsUI : MonoBehaviour
         if (_expandButton != null)
         {
             _expandButton.onClick.RemoveListener(HandleExpandClicked);
+        }
+    }
+
+    /// <summary>
+    /// 소환 비용과 표시 문구 설정
+    /// </summary>
+    public void SetSummonCost(int cost)
+    {
+        if (_summoner != null)
+        {
+            _summoner.SetSummonCost(cost);
+        }
+
+        RefreshCostLabels();
+    }
+
+    /// <summary>
+    /// 진영 확장 수치와 비용 설정
+    /// </summary>
+    public void SetExpansionSettings(int amount, int cost)
+    {
+        _expandAmount = Mathf.Max(1, amount);
+        _expandSilverCost = Mathf.Max(0, cost);
+        RefreshCostLabels();
+    }
+
+    /// <summary>
+    /// 버튼 비용 숫자를 표시
+    /// </summary>
+    public void RefreshCostLabels()
+    {
+        if (_summonCostText != null)
+        {
+            _summonCostText.text = _summoner != null ? _summoner.SummonCost.ToString() : "0";
+        }
+
+        if (_expandCostText != null)
+        {
+            _expandCostText.text = _expandSilverCost.ToString();
         }
     }
 
