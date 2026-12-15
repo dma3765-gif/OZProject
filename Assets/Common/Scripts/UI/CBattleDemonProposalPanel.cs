@@ -3,17 +3,19 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// ¹«ÀÛÀ§ ¾Ç¸¶ Á¦¾ÈÀ» Ç¥½ÃÇÏ°í ¼±ÅÃ Ã³¸®
+/// ë¬´ì‘ìœ„ ì•…ë§ˆ ì œì•ˆì„ í‘œì‹œí•˜ê³  ì„ íƒ ì²˜ë¦¬
 /// </summary>
 public sealed class CBattleDemonProposalPanel : MonoBehaviour
 {
-    #region ÀÎ½ºÆåÅÍ
+    #region ì¸ìŠ¤í™í„°
 
-    [Header("µ¥ÀÌÅÍ")]
+    [Header("ë°ì´í„°")]
     [SerializeField] private CDataSO_Risk _riskData;
     [SerializeField] private int _stageNumber = 1;
+    [SerializeField, Min(1)] private int _effectDurationTurns = 3;
+    [SerializeField] private CBattleDemonEffectStatus _effectStatus;
 
-    [Header("ÆĞ³Î UI")]
+    [Header("íŒ¨ë„ UI")]
     [SerializeField] private TMP_Text _titleText;
     [SerializeField] private TMP_Text _conditionText;
     [SerializeField] private TMP_Text _rewardText;
@@ -21,11 +23,10 @@ public sealed class CBattleDemonProposalPanel : MonoBehaviour
     [SerializeField] private Image _rewardIcon;
     [SerializeField] private Button _acceptButton;
     [SerializeField] private Button _rejectButton;
-    [SerializeField] private Button _closeButton;
 
     #endregion
 
-    #region ³»ºÎ º¯¼ö
+    #region ë‚´ë¶€ ë³€ìˆ˜
 
     private SRiskProposal _currentProposal;
     private SRolledRisk _currentRisk;
@@ -33,7 +34,7 @@ public sealed class CBattleDemonProposalPanel : MonoBehaviour
 
     #endregion
 
-    #region ÀÌº¥Æ® ÇÔ¼ö
+    #region ì´ë²¤íŠ¸ í•¨ìˆ˜
 
     private void OnEnable()
     {
@@ -44,10 +45,6 @@ public sealed class CBattleDemonProposalPanel : MonoBehaviour
         if (_rejectButton != null)
         {
             _rejectButton.onClick.AddListener(OnRejectClicked);
-        }
-        if (_closeButton != null)
-        {
-            _closeButton.onClick.AddListener(OnCloseClicked);
         }
     }
 
@@ -61,30 +58,26 @@ public sealed class CBattleDemonProposalPanel : MonoBehaviour
         {
             _rejectButton.onClick.RemoveListener(OnRejectClicked);
         }
-        if (_closeButton != null)
-        {
-            _closeButton.onClick.RemoveListener(OnCloseClicked);
-        }
     }
 
     #endregion
 
-    #region Ä¿½ºÅÒ ¸Ş¼Òµå (Public)
+    #region ì»¤ìŠ¤í…€ ë©”ì†Œë“œ (Public)
 
     /// <summary>
-    /// µ¥ÀÌÅÍ¿¡¼­ Á¦¾ÈÀ» ¹«ÀÛÀ§·Î »Ì¾Æ ÆĞ³Î Ç¥½Ã
+    /// ë°ì´í„°ì—ì„œ ì œì•ˆì„ ë¬´ì‘ìœ„ë¡œ ë½‘ì•„ íŒ¨ë„ í‘œì‹œ
     /// </summary>
     public void ShowRandomProposal()
     {
         if (_riskData == null || !_riskData.TryRollRandomProposal(_stageNumber, out _currentProposal, out _currentRisk, out _currentReward))
         {
-            Debug.LogWarning("[CBattleDemonProposalPanel] ÇöÀç ½ºÅ×ÀÌÁö¿¡ Ç¥½ÃÇÒ Á¦¾ÈÀÌ ¾ø½À´Ï´Ù.", this);
+            Debug.LogWarning("[CBattleDemonProposalPanel] í˜„ì¬ ìŠ¤í…Œì´ì§€ì— í‘œì‹œí•  ì œì•ˆì´ ì—†ìŠµë‹ˆë‹¤.", this);
             return;
         }
 
         if (_titleText != null)
         {
-            _titleText.text = "¾Ç¸¶ÀÇ À¯È¤";
+            _titleText.text = "ì•…ë§ˆì˜ ìœ í˜¹";
         }
         if (_conditionText != null)
         {
@@ -106,51 +99,43 @@ public sealed class CBattleDemonProposalPanel : MonoBehaviour
         }
 
         SetChoiceButtons(true);
-        if (_closeButton != null)
-        {
-            _closeButton.gameObject.SetActive(false);
-        }
         transform.SetAsLastSibling();
         gameObject.SetActive(true);
     }
 
     /// <summary>
-    /// À¯È¤À» ¼ö¶ôÇÏ°í °á°ú Ç¥½Ã
+    /// ìœ í˜¹ì„ ìˆ˜ë½í•˜ê³  íš¨ê³¼ ì ìš© í›„ íŒ¨ë„ ë‹«ê¸°
     /// </summary>
     public void OnAcceptClicked()
     {
-        if (_resultText != null)
+        if (!TryApplyReward())
         {
-            _resultText.text = "Á¦¾ÈÀ» ¼ö¶ôÇß½À´Ï´Ù";
+            return;
         }
-        SetChoiceButtons(false);
-        SetCloseButtonActive(true);
+
+        if (_effectStatus == null)
+        {
+            _effectStatus = FindFirstObjectByType<CBattleDemonEffectStatus>();
+        }
+        if (_effectStatus != null)
+        {
+            _effectStatus.ApplyEffect(_currentRisk, _effectDurationTurns);
+        }
+
+        gameObject.SetActive(false);
     }
 
     /// <summary>
-    /// À¯È¤À» °ÅÀıÇÏ°í °á°ú Ç¥½Ã
+    /// ìœ í˜¹ì„ ê±°ì ˆí•˜ê³  íŒ¨ë„ ë‹«ê¸°
     /// </summary>
     public void OnRejectClicked()
-    {
-        if (_resultText != null)
-        {
-            _resultText.text = "Á¦¾ÈÀ» °ÅÀıÇß½À´Ï´Ù";
-        }
-        SetChoiceButtons(false);
-        SetCloseButtonActive(true);
-    }
-
-    /// <summary>
-    /// °á°ú¸¦ È®ÀÎÇÏ°í ÆĞ³Î ´İ±â
-    /// </summary>
-    public void OnCloseClicked()
     {
         gameObject.SetActive(false);
     }
 
     #endregion
 
-    #region Ä¿½ºÅÒ ¸Ş¼Òµå (Private)
+    #region ì»¤ìŠ¤í…€ ë©”ì†Œë“œ (Private)
 
     private string BuildRiskMessage()
     {
@@ -158,17 +143,17 @@ public sealed class CBattleDemonProposalPanel : MonoBehaviour
         switch (_currentRisk.Type)
         {
             case EMonsterRiskType.MonsterCount:
-                riskText = $"¸ó½ºÅÍ ¼ö +{_currentRisk.Value}";
+                riskText = $"ëª¬ìŠ¤í„° ìˆ˜ +{_currentRisk.Value}";
                 break;
             case EMonsterRiskType.MonsterHp:
-                riskText = $"¸ó½ºÅÍ Ã¼·Â +{_currentRisk.Value}%";
+                riskText = $"ëª¬ìŠ¤í„° ì²´ë ¥ +{_currentRisk.Value}%";
                 break;
             default:
-                riskText = $"¸ó½ºÅÍ °ø°İ·Â +{_currentRisk.Value}%";
+                riskText = $"ëª¬ìŠ¤í„° ê³µê²©ë ¥ +{_currentRisk.Value}%";
                 break;
         }
 
-        return $"{riskText}\n(½ºÅ×ÀÌÁö {_currentProposal.MinStage}~{_currentProposal.MaxStage})";
+        return $"{riskText}\n(ìŠ¤í…Œì´ì§€ {_currentProposal.MinStage}~{_currentProposal.MaxStage})";
     }
 
     private string BuildRewardMessage()
@@ -176,19 +161,78 @@ public sealed class CBattleDemonProposalPanel : MonoBehaviour
         string rewardText = string.Empty;
         if (_currentReward.HasSilver)
         {
-            rewardText = $"ÀºÈ­ {_currentReward.SilverAmount}°³";
+            rewardText = $"ì€í™” {_currentReward.SilverAmount}ê°œ";
         }
         if (_currentReward.HasEquipment && _currentReward.Equipment != null)
         {
-            string itemName = string.IsNullOrWhiteSpace(_currentReward.Equipment.name) ? "Àåºñ" : _currentReward.Equipment.name;
+            string itemName = string.IsNullOrWhiteSpace(_currentReward.Equipment.name) ? "ì¥ë¹„" : _currentReward.Equipment.name;
             if (!string.IsNullOrEmpty(rewardText))
             {
                 rewardText += "\n";
             }
-            rewardText += $"{_currentReward.Grade} Àåºñ: {itemName}";
+            rewardText += $"{_currentReward.Grade} ì¥ë¹„: {itemName}";
         }
 
         return rewardText;
+    }
+
+    /// <summary>
+    /// ìˆ˜ë½ ë³´ìƒì„ ì‹¤ì œ ì¬í™”ì™€ ëŒ€ê¸°ì„ ì¥ë¹„ë¡œ ì§€ê¸‰í•œë‹¤.
+    /// </summary>
+    private bool TryApplyReward()
+    {
+        if (!_currentReward.HasEquipment && !_currentReward.HasSilver)
+        {
+            ShowRewardError("ì§€ê¸‰í•  ë³´ìƒì´ ì—†ìŠµë‹ˆë‹¤");
+            return false;
+        }
+
+        CurrencyManager currencyManager = CurrencyManager.Instance;
+        if (_currentReward.HasSilver && _currentReward.SilverAmount > 0)
+        {
+            if (currencyManager == null || _currentReward.SilverAmount > int.MaxValue - currencyManager.Silver)
+            {
+                ShowRewardError("ì€í™” ë³´ìƒì„ ì§€ê¸‰í•  ìˆ˜ ì—†ìŠµë‹ˆë‹¤");
+                return false;
+            }
+        }
+
+        CItemBoard itemBoard = null;
+        if (_currentReward.HasEquipment)
+        {
+            itemBoard = FindFirstObjectByType<CItemBoard>();
+            if (itemBoard == null || !itemBoard.CanPlaceItemToBench(_currentReward.Equipment))
+            {
+                ShowRewardError("ì¥ë¹„ë¥¼ ë°›ì„ ëŒ€ê¸°ì„ ê³µê°„ì´ ì—†ìŠµë‹ˆë‹¤");
+                return false;
+            }
+        }
+
+        if (_currentReward.HasEquipment)
+        {
+            int itemLevel = (int)_currentReward.Grade + 1;
+            if (!itemBoard.TryPlaceItemToBench(_currentReward.Equipment, itemLevel))
+            {
+                ShowRewardError("ì¥ë¹„ ë³´ìƒ ì§€ê¸‰ì— ì‹¤íŒ¨í–ˆìŠµë‹ˆë‹¤");
+                return false;
+            }
+        }
+
+        if (_currentReward.HasSilver && _currentReward.SilverAmount > 0 && !currencyManager.AddSilver(_currentReward.SilverAmount))
+        {
+            Debug.LogError("[CBattleDemonProposalPanel] ì¥ë¹„ëŠ” ì§€ê¸‰í–ˆì§€ë§Œ ì€í™” ë³´ìƒ ì§€ê¸‰ì— ì‹¤íŒ¨í–ˆìŠµë‹ˆë‹¤", this);
+        }
+
+        return true;
+    }
+
+    private void ShowRewardError(string message)
+    {
+        if (_resultText != null)
+        {
+            _resultText.text = message;
+        }
+        Debug.LogWarning($"[CBattleDemonProposalPanel] {message}", this);
     }
 
     private void SetChoiceButtons(bool isActive)
@@ -200,14 +244,6 @@ public sealed class CBattleDemonProposalPanel : MonoBehaviour
         if (_rejectButton != null)
         {
             _rejectButton.gameObject.SetActive(isActive);
-        }
-    }
-
-    private void SetCloseButtonActive(bool isActive)
-    {
-        if (_closeButton != null)
-        {
-            _closeButton.gameObject.SetActive(isActive);
         }
     }
 
