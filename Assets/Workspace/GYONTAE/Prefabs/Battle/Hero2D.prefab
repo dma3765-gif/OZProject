@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 3331594391889656855}
   - component: {fileID: 7302614458820193746}
   - component: {fileID: 7302614458820193747}
+  - component: {fileID: 477536101681075688}
   m_Layer: 0
   m_Name: Hero2D
   m_TagString: Untagged
@@ -303,3 +304,24 @@ MonoBehaviour:
   _skillFillColor: {r: 0.25, g: 0.5, b: 1, a: 0.2}
   _skillBorderColor: {r: 0.35, g: 0.6, b: 1, a: 0.9}
   _borderWidth: 0.06
+--- !u!114 &477536101681075688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1794203846309464731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60efae24fc15451782813d714f3a89d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _bodyRenderer: {fileID: 8139519772925120524}
+  _size: {x: 0.7, y: 0.09}
+  _gap: 0.08
+  _border: 0.02
+  _fillColor: {r: 0.3, g: 0.85, b: 0.35, a: 1}
+  _backColor: {r: 0.08, g: 0.08, b: 0.1, a: 0.85}
+  _damageColor: {r: 1, g: 0.95, b: 0.7, a: 1}
+  _damageFollowSpeed: 1.5
+  _hideWhenFull: 0

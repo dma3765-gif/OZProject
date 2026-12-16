@@ -37,7 +37,7 @@ public class CItem : MonoBehaviour
     private BoxCollider2D _collider;
 
     // 마지막으로 놓였던 칸의 크기 → 슬롯에서 꺼내 드래그할 때도 대기석 크기로 보이게
-    private float _cellSize = 1f;
+    private Vector2 _cellSize = Vector2.one;
 
     /// <summary>
     /// 렌더러 / 콜라이더를 캐싱하고 크기 값을 보정한다.
@@ -64,6 +64,19 @@ public class CItem : MonoBehaviour
         _currentCell = default;
 
         SetLevel(level);
+    }
+
+    /// <summary>
+    /// 레벨에 맞는 아이템 그림 (1레벨 = 0번, 목록보다 크면 마지막). 그림이 없으면 null → 정보창 등에서도 같은 규칙으로
+    /// </summary>
+    public static Sprite GetLevelSprite(CDataSO_Object_Item data, int level)
+    {
+        if (data == null || data.Sprites == null || data.Sprites.Length == 0)
+        {
+            return null;
+        }
+
+        return data.Sprites[Mathf.Clamp(level - 1, 0, data.Sprites.Length - 1)];
     }
 
     /// <summary>
@@ -99,7 +112,7 @@ public class CItem : MonoBehaviour
 
         if (cell.Grid != null)
         {
-            _cellSize = cell.Grid.CellSize;
+            _cellSize = cell.Grid.CellWorldSize;
         }
 
         transform.localRotation = Quaternion.identity;
@@ -162,17 +175,18 @@ public class CItem : MonoBehaviour
     }
 
     /// <summary>
-    /// 레벨에 맞는 스프라이트를 넣고 판정 영역을 그림에 맞춘다. (1레벨 = 0번, 목록보다 크면 마지막)
+    /// 레벨에 맞는 스프라이트를 넣고 판정 영역을 그림에 맞춘다.
     /// </summary>
     private void ApplySprite()
     {
-        if (_renderer == null || _data == null || _data.Sprites == null || _data.Sprites.Length == 0)
+        Sprite sprite = GetLevelSprite(_data, _level);
+
+        if (_renderer == null || sprite == null)
         {
             return;
         }
 
-        int index = Mathf.Clamp(_level - 1, 0, _data.Sprites.Length - 1);
-        _renderer.sprite = _data.Sprites[index];
+        _renderer.sprite = sprite;
 
         if (_currentCell.IsValid)
         {
@@ -196,7 +210,7 @@ public class CItem : MonoBehaviour
         }
 
         // 아이템 자체 배율을 상쇄 → 부모(보드) 기준으로 칸 크기
-        _collider.size = Vector2.one * (_cellSize / scale);
+        _collider.size = _cellSize / scale;
         _collider.offset = Vector2.zero;
     }
 
@@ -219,7 +233,7 @@ public class CItem : MonoBehaviour
     /// </summary>
     private float GetBenchSize()
     {
-        return _benchSize * _cellSize;
+        return _benchSize * Mathf.Min(_cellSize.x, _cellSize.y);
     }
 
     /// <summary>

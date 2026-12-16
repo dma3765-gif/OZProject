@@ -8655,13 +8655,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 884101131394081436}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.1478094, y: 0, z: 0, w: 0.9890159}
-  m_LocalPosition: {x: -1, y: -0.14707, z: -1.0233}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0.15147, y: 0, z: 0, w: 0.98846}
+  m_LocalPosition: {x: -0.04162, y: 0.25431, z: -0.92273}
+  m_LocalScale: {x: 0.94081, y: 0.91077, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2574618019360340004}
-  m_LocalEulerAnglesHint: {x: 17, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 17.42411, y: 0, z: 0}
 --- !u!212 &1018402500973445726
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -8727,9 +8727,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _summonButton: {fileID: 2101034691}
-  _expandButton: {fileID: 0}
+  _expandButton: {fileID: 452029040}
+  _startBattleButton: {fileID: 1405137621}
+  _summonCostText: {fileID: 1334398423}
+  _expandCostText: {fileID: 1327797975}
   _summoner: {fileID: 1892051172922948750}
   _board: {fileID: 1217892937360482667}
+  _battle: {fileID: 2779124468315116197}
   _expandAmount: 1
   _expandSilverCost: 0
   _logClick: 1
@@ -8959,13 +8963,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4438499182652084903}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.1795491, y: 0, z: 0, w: 0.983749}
-  m_LocalPosition: {x: -6, y: -4.65812, z: -0.5034}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0.17955, y: 0, z: 0, w: 0.98375}
+  m_LocalPosition: {x: -5.30091, y: -4.43787, z: -0.46345}
+  m_LocalScale: {x: 0.91524, y: 0.86475, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 324118185089003729}
-  m_LocalEulerAnglesHint: {x: 20.687, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 20.68705, y: 0, z: 0}
 --- !u!114 &1892051172922948750
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9107,13 +9111,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1440587203125867813}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.1478094, y: 0, z: 0, w: 0.9890159}
-  m_LocalPosition: {x: -6, y: -0.14707, z: -1.0233}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0.15147, y: 0, z: 0, w: 0.98846}
+  m_LocalPosition: {x: -4.74565, y: 0.25431, z: -0.92273}
+  m_LocalScale: {x: 0.94081, y: 0.91077, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 324118185089003729}
-  m_LocalEulerAnglesHint: {x: 17, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 17.42411, y: 0, z: 0}
 --- !u!4 &2574618019360340004
 Transform:
   m_ObjectHideFlags: 0
@@ -9283,6 +9287,74 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!1 &1144551794000842899
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3367744273216999918}
+  - component: {fileID: 5045320192057784458}
+  - component: {fileID: 7449742538138318311}
+  m_Layer: 0
+  m_Name: HeroInfoOpener
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3367744273216999918
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1144551794000842899}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5045320192057784458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1144551794000842899}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08c70e4ef7034b19be88548b01d1dd56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _panelPrefab: {fileID: 6909564908201676007, guid: 481f9c85f73a4e25a5a4be7f33095e93, type: 3}
+  _canvas: {fileID: 967807612}
+  _seller: {fileID: 7449742538138318311}
+  _heroLayer:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  _clickMoveLimit: 10
+  _closeOnEmptyClick: 1
+--- !u!114 &7449742538138318311
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1144551794000842899}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d50e30d0155144e39bc9c12dd7bf214a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _board: {fileID: 1217892937360482667}
+  _baseSellPrice: 1
+  _logSell: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -9299,3 +9371,4 @@ SceneRoots:
   - {fileID: 2574618019360340004}
   - {fileID: 431065042552988981}
   - {fileID: 349533681605101626}
+  - {fileID: 3367744273216999918}

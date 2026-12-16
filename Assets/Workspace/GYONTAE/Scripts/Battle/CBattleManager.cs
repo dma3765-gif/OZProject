@@ -60,7 +60,11 @@ public class CBattleManager : MonoBehaviour
     [SerializeField] private bool _logState = true;
     [SerializeField] private bool _showSpawnGizmo = true;
 
+    // 살아서 싸우는 영웅
     private readonly List<CHeroCombat> _heroes = new List<CHeroCombat>();
+
+    // 이번 라운드에 쓰러진 영웅 → 라운드가 끝나면 배치했던 칸에서 부활
+    private readonly List<CHeroCombat> _fallenHeroes = new List<CHeroCombat>();
 
     private CBattleField _field;
     private EBattleState _state = EBattleState.Ready;
@@ -113,7 +117,8 @@ public class CBattleManager : MonoBehaviour
             return;
         }
 
-        float size = monsterArea.CellSize * 0.8f;
+        Vector2 cellWorld = monsterArea.CellWorldSize;
+        float size = Mathf.Min(cellWorld.x, cellWorld.y) * 0.8f;
 
         for (int w = 0; w < _stage.Waves.Length; w++)
         {
@@ -270,7 +275,7 @@ public class CBattleManager : MonoBehaviour
     }
 
     /// <summary>
-    /// 전투를 끝내고 살아남은 영웅을 원래 칸으로 돌려보낸 뒤 보드 잠금을 푼다.
+    /// 전투를 끝내고 쓰러진 영웅을 부활시킨 뒤, 모든 영웅을 원래 칸으로 돌려보내고 보드 잠금을 푼다. 패배면 남은 몬스터도 치운다.
     /// </summary>
     private void EndBattle(EBattleState result)
     {
@@ -278,6 +283,8 @@ public class CBattleManager : MonoBehaviour
         {
             _board.SetBattle(false);
         }
+
+        ReviveFallenHeroes();
 
         for (int i = 0; i < _heroes.Count; i++)
         {
@@ -290,11 +297,18 @@ public class CBattleManager : MonoBehaviour
         }
 
         UnbindHeroes();
+
+        // 패배 시 살아남은 몬스터가 정비 시간 동안 필드에 남지 않게 치운다 (다음 전투 시작 때 새로 소환)
+        if (result == EBattleState.Lose && _spawner != null)
+        {
+            _spawner.Clear();
+        }
+
         SetState(result);
     }
 
     /// <summary>
-    /// 영웅 사망 → 목록에서 빼고 보드에서 제거
+    /// 영웅 사망 → 싸우는 목록에서 빼고 라운드가 끝날 때까지 숨긴다. (보드의 배치 칸은 그대로 유지)
     /// </summary>
     private void HandleHeroDied(CBattleUnitBase unit)
     {
@@ -302,23 +316,38 @@ public class CBattleManager : MonoBehaviour
 
         combat.OnDied -= HandleHeroDied;
         _heroes.Remove(combat);
+        _fallenHeroes.Add(combat);
+        combat.SetFallen(true);
 
         if (_logState)
         {
-            Debug.Log($"[Battle] 영웅 사망 : {combat.Hero.Data.Id}");
+            Debug.Log($"[Battle] 영웅 사망 : {combat.Hero.Data.Id} (라운드 종료 후 부활)");
         }
-
-        if (_board != null)
-        {
-            _board.RemoveHero(combat.Hero);
-            return;
-        }
-
-        Destroy(combat.gameObject);
     }
 
     /// <summary>
-    /// 영웅 사망 구독을 모두 풀고 목록을 비운다.
+    /// 쓰러진 영웅을 다시 보이게 하고 돌려보낼 목록에 넣는다. (체력은 다음 전투 시작 때 가득 채워짐)
+    /// </summary>
+    private void ReviveFallenHeroes()
+    {
+        for (int i = 0; i < _fallenHeroes.Count; i++)
+        {
+            CHeroCombat combat = _fallenHeroes[i];
+
+            if (combat == null)
+            {
+                continue;
+            }
+
+            combat.SetFallen(false);
+            _heroes.Add(combat);
+        }
+
+        _fallenHeroes.Clear();
+    }
+
+    /// <summary>
+    /// 영웅 사망 구독을 모두 풀고 목록(싸우는 / 쓰러진 영웅)을 비운다.
     /// </summary>
     private void UnbindHeroes()
     {
@@ -333,6 +362,7 @@ public class CBattleManager : MonoBehaviour
         }
 
         _heroes.Clear();
+        _fallenHeroes.Clear();
     }
 
     /// <summary>

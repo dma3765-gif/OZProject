@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2381946605127734652}
   - component: {fileID: 2381946605127734653}
   - component: {fileID: 2381946605127734654}
+  - component: {fileID: 2082875901681682915}
   m_Layer: 0
   m_Name: Monster2D
   m_TagString: Untagged
@@ -98,3 +99,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _renderer: {fileID: 2381946605127734653}
+--- !u!114 &2082875901681682915
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2381946605127734651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60efae24fc15451782813d714f3a89d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _bodyRenderer: {fileID: 2381946605127734653}
+  _size: {x: 0.7, y: 0.09}
+  _gap: 0.08
+  _border: 0.02
+  _fillColor: {r: 0.9, g: 0.25, b: 0.22, a: 1}
+  _backColor: {r: 0.08, g: 0.08, b: 0.1, a: 0.85}
+  _damageColor: {r: 1, g: 0.95, b: 0.7, a: 1}
+  _damageFollowSpeed: 1.5
+  _hideWhenFull: 0

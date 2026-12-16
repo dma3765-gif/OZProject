@@ -105,7 +105,7 @@ public class CBoardServices
             return;
         }
 
-        _highlight.Show(target.Grid.CellToWorld(target.Cell), target.Grid.transform.rotation, target.Grid.CellSize, result);
+        _highlight.Show(target.Grid.CellToWorld(target.Cell), target.Grid.transform.rotation, target.Grid.CellWorldSize, result);
     }
 
     /// <summary>

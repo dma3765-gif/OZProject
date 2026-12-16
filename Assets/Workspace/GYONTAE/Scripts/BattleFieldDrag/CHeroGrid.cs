@@ -14,8 +14,8 @@ public class CHeroGrid : MonoBehaviour
     // 세로 칸 수
     public int Height => _height;
 
-    // 한 칸 크기
-    public float CellSize => _cellSize;
+    // 월드에서 한 칸의 가로 / 세로 길이 (그리드 배율 포함 → 바닥 그림 칸이 정사각형이 아니어도 맞출 수 있다)
+    public Vector2 CellWorldSize => new Vector2(_cellSize * transform.lossyScale.x, _cellSize * transform.lossyScale.y);
 
     // 현재 배치된 영웅 수
     public int HeroCount => _heroCount;
@@ -60,8 +60,8 @@ public class CHeroGrid : MonoBehaviour
     {
         Gizmos.color = _gizmoColor;
 
-        // 그리드 회전(기울기)까지 반영해서 그린다
-        Gizmos.matrix = Matrix4x4.TRS(transform.position, transform.rotation, Vector3.one);
+        // 그리드 위치 / 회전(기울기) / 배율까지 반영해서 그린다
+        Gizmos.matrix = transform.localToWorldMatrix;
         float sizeX = _width * _cellSize;
         float sizeY = _height * _cellSize;
 
@@ -93,8 +93,8 @@ public class CHeroGrid : MonoBehaviour
     /// </summary>
     public bool TryWorldToCell(Vector3 world, out Vector2Int cell)
     {
-        // 그리드가 기울어져 있어도 그리드 기준 좌표로 계산
-        Vector3 local = Quaternion.Inverse(transform.rotation) * (world - transform.position);
+        // 그리드가 기울어져 있거나 배율이 있어도 그리드 기준 좌표로 계산
+        Vector3 local = transform.InverseTransformPoint(world);
 
         cell = new Vector2Int
             (
@@ -110,7 +110,7 @@ public class CHeroGrid : MonoBehaviour
     /// </summary>
     public Vector3 CellToWorld(Vector2Int cell)
     {
-        return transform.position + transform.rotation * new Vector3((cell.x + 0.5f) * _cellSize, (cell.y + 0.5f) * _cellSize, 0f);
+        return transform.TransformPoint(new Vector3((cell.x + 0.5f) * _cellSize, (cell.y + 0.5f) * _cellSize, 0f));
     }
 
     /// <summary>

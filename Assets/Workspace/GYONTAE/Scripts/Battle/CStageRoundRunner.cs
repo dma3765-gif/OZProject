@@ -3,12 +3,10 @@ using UnityEngine;
 
 /// <summary>
 /// 팀 공용 스테이지 데이터(CStageSO)를 라운드 단위로 진행한다.
-/// 라운드 하나 = 전투 하나 (웨이브 1개) → 승리 / 클리어를 이벤트로 알린다. (보상 지급은 CStageRewardGiver)
+/// 라운드 하나 = 전투 하나 (웨이브 1개) → 승리 / 패배 / 클리어를 이벤트로 알린다. (보상 지급은 CStageRewardGiver)
 /// </summary>
 public class CStageRoundRunner : MonoBehaviour
 {
-    private const int LoseSilverReward = 5;
-
     // 진행 중인 스테이지 (없으면 null → 전투 매니저의 테스트 스테이지를 그대로 쓴다)
     public CStageSO Stage => _stage;
 
@@ -38,6 +36,9 @@ public class CStageRoundRunner : MonoBehaviour
 
     // 라운드를 이겼을 때 (라운드 번호, 라운드 보상 은화) → 지급은 CStageRewardGiver 가 맡는다
     public event Action<int, int> OnRoundWon;
+
+    // 라운드를 졌지만 목숨이 남았을 때 (라운드 번호, 남은 목숨) → 위로 보상은 CStageRewardGiver 가 맡는다
+    public event Action<int, int> OnRoundLost;
 
     // 마지막 라운드까지 이겼을 때 (클리어 골드)
     public event Action<int> OnStageCleared;
@@ -164,7 +165,7 @@ public class CStageRoundRunner : MonoBehaviour
     }
 
     /// <summary>
-    /// 전투가 끝나면 승리 → 보상 + 다음 라운드, 패배 → 목숨 차감 후 같은 라운드 재도전
+    /// 전투가 끝나면 승리 → 보상 + 다음 라운드, 패배 → 목숨 차감 (같은 라운드는 전투 시작 버튼으로 재도전)
     /// </summary>
     private void HandleBattleStateChanged(EBattleState prev, EBattleState next)
     {
@@ -215,7 +216,7 @@ public class CStageRoundRunner : MonoBehaviour
     }
 
     /// <summary>
-    /// 목숨을 하나 잃는다. 0 이 되면 게임오버
+    /// 목숨을 하나 잃는다. 0 이 되면 게임오버, 남았으면 패배를 알린다.
     /// </summary>
     private void HandleRoundLost()
     {
@@ -233,15 +234,8 @@ public class CStageRoundRunner : MonoBehaviour
             return;
         }
 
-        if (CurrencyManager.HasInstance)
-        {
-            CurrencyManager.Instance.AddSilver(LoseSilverReward);
-        }
-
-        if (_battle != null)
-        {
-            _battle.StartBattle();
-        }
+        // 바로 재시작하지 않는다 → 배치 / 소환을 다시 정비한 뒤 전투 시작 버튼으로 같은 라운드 재도전
+        OnRoundLost?.Invoke(_roundIndex, _lives);
     }
 
     /// <summary>
