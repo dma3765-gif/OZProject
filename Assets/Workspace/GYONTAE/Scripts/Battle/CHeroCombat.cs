@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -12,9 +13,17 @@ public class CHeroCombat : CBattleUnitBase
     // 레벨 + 아이템이 적용된 현재 스탯
     public override SStatData Stat => _stat;
 
+    // 쓰러져서 라운드 종료까지 숨겨진 상태인지
+    public bool IsFallen => _isFallen;
+
     private CHero _hero;
     private CHeroItemSlots _itemSlots;
     private SStatData _stat;
+
+    // 쓰러질 때 꺼 둔 그림 / 클릭 판정 → 부활 때 그대로 다시 켠다
+    private readonly List<Renderer> _hiddenRenderers = new List<Renderer>();
+    private readonly List<Collider2D> _hiddenColliders = new List<Collider2D>();
+    private bool _isFallen;
 
     /// <summary>
     /// 영웅 본체를 캐싱합니다.
@@ -35,11 +44,19 @@ public class CHeroCombat : CBattleUnitBase
     }
 
     /// <summary>
+    /// 지금 레벨 / 장착 아이템 기준 스탯. 전투 전 정보창 / 사거리 표시용
+    /// </summary>
+    public SStatData GetPreviewStat()
+    {
+        return CalculateStat();
+    }
+
+    /// <summary>
     /// 지금 레벨 / 장착 아이템 기준 공격 사거리 (칸 수, 최소 1). 전투 전 사거리 표시용
     /// </summary>
     public float GetPreviewAttackRange()
     {
-        return Mathf.Max(1, CalculateStat().AttackRange);
+        return Mathf.Max(1, GetPreviewStat().AttackRange);
     }
 
     /// <summary>
@@ -57,6 +74,88 @@ public class CHeroCombat : CBattleUnitBase
         }
 
         transform.position = placement.Grid.CellToWorld(placement.Cell);
+    }
+
+    /// <summary>
+    /// 쓰러짐 표시를 켜고 끈다. 오브젝트는 켜 둔 채 그림 / 클릭 판정만 숨긴다.
+    /// ㄴ 오브젝트를 끄면 공용 오브젝트 풀이 빈 오브젝트로 보고 새 영웅 소환에 재사용해 버린다.
+    /// </summary>
+    public void SetFallen(bool fallen)
+    {
+        if (_isFallen == fallen)
+        {
+            return;
+        }
+
+        _isFallen = fallen;
+
+        if (fallen)
+        {
+            HideAll();
+            return;
+        }
+
+        ShowHidden();
+    }
+
+    /// <summary>
+    /// 켜져 있는 그림 / 클릭 판정을 모두 끄고 기억해 둔다.
+    /// </summary>
+    private void HideAll()
+    {
+        _hiddenRenderers.Clear();
+        _hiddenColliders.Clear();
+
+        Renderer[] renderers = GetComponentsInChildren<Renderer>();
+
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            if (!renderers[i].enabled)
+            {
+                continue;
+            }
+
+            renderers[i].enabled = false;
+            _hiddenRenderers.Add(renderers[i]);
+        }
+
+        Collider2D[] colliders = GetComponentsInChildren<Collider2D>();
+
+        for (int i = 0; i < colliders.Length; i++)
+        {
+            if (!colliders[i].enabled)
+            {
+                continue;
+            }
+
+            colliders[i].enabled = false;
+            _hiddenColliders.Add(colliders[i]);
+        }
+    }
+
+    /// <summary>
+    /// 숨겼던 그림 / 클릭 판정만 다시 켠다.
+    /// </summary>
+    private void ShowHidden()
+    {
+        for (int i = 0; i < _hiddenRenderers.Count; i++)
+        {
+            if (_hiddenRenderers[i] != null)
+            {
+                _hiddenRenderers[i].enabled = true;
+            }
+        }
+
+        for (int i = 0; i < _hiddenColliders.Count; i++)
+        {
+            if (_hiddenColliders[i] != null)
+            {
+                _hiddenColliders[i].enabled = true;
+            }
+        }
+
+        _hiddenRenderers.Clear();
+        _hiddenColliders.Clear();
     }
 
     /// <summary>

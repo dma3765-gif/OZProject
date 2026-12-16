@@ -73,7 +73,7 @@ public class CHeroRangeView : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     /// </summary>
     private void LateUpdate()
     {
-        ERangeViewType type = DecideView(out Vector3 center, out Quaternion rotation, out float cellSize);
+        ERangeViewType type = DecideView(out Vector3 center, out Quaternion rotation, out Vector2 cellSize);
 
         if (type == ERangeViewType.None)
         {
@@ -124,11 +124,11 @@ public class CHeroRangeView : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     /// <summary>
     /// 지금 보여 줄 사거리 종류와 기준 칸 중앙 / 칸 크기를 정한다.
     /// </summary>
-    private ERangeViewType DecideView(out Vector3 center, out Quaternion rotation, out float cellSize)
+    private ERangeViewType DecideView(out Vector3 center, out Quaternion rotation, out Vector2 cellSize)
     {
         center = default;
         rotation = Quaternion.identity;
-        cellSize = 0f;
+        cellSize = Vector2.zero;
 
         // 드래그 중 → 놓으려는 필드 칸 기준으로 공격 / 스킬 사거리 반복 (대기석 / 칸 밖이면 숨김)
         if (_hero.IsDragging)
@@ -148,7 +148,7 @@ public class CHeroRangeView : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
             center = target.Grid.CellToWorld(target.Cell);
             rotation = target.Grid.transform.rotation;
-            cellSize = target.Grid.CellSize;
+            cellSize = target.Grid.CellWorldSize;
             return TickLoop(target);
         }
 
@@ -169,7 +169,7 @@ public class CHeroRangeView : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
         center = transform.position;
         rotation = cell.Grid.transform.rotation;
-        cellSize = cell.Grid.CellSize;
+        cellSize = cell.Grid.CellWorldSize;
         return ERangeViewType.Attack;
     }
 

@@ -213,8 +213,7 @@ public class CHero : MonoBehaviour
             return;
         }
 
-        float cellSize = _currentCell.Grid.CellSize;
-        _collider.size = new Vector2(cellSize, cellSize);
+        _collider.size = _currentCell.Grid.CellWorldSize;
         _collider.offset = Vector2.zero;
     }
 

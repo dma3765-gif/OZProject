@@ -7,7 +7,6 @@ using UnityEngine;
 public class CRangeRectRenderer
 {
     // 생성한 흰색 사각형 스프라이트 (모든 사용처가 함께 쓴다)
-    private static Sprite _squareSprite;
 
     private readonly Transform _owner;
     private readonly Transform _root;
@@ -50,18 +49,18 @@ public class CRangeRectRenderer
     /// <summary>
     /// 기준 칸 중앙에서 칸 범위(min ~ max, 양 끝 포함)만큼의 사각형을 색 / 정렬 레이어와 함께 그린다.
     /// </summary>
-    public void Draw(Vector3 center, Quaternion rotation, float cellSize, Vector2Int min, Vector2Int max, Color fill, Color border, int sortingLayerId)
+    public void Draw(Vector3 center, Quaternion rotation, Vector2 cellSize, Vector2Int min, Vector2Int max, Color fill, Color border, int sortingLayerId)
     {
         // 부모 배율을 상쇄 → 자식은 월드 단위로 배치
         Vector3 parentScale = _owner.lossyScale;
         _root.localScale = new Vector3(1f / Mathf.Max(0.0001f, parentScale.x), 1f / Mathf.Max(0.0001f, parentScale.y), 1f);
 
-        Vector2 offset = (Vector2)(min + max) * 0.5f * cellSize;
+        Vector2 offset = Vector2.Scale((Vector2)(min + max) * 0.5f, cellSize);
         // 그리드 기울기대로 바닥에 깐다 (center 는 칸 중앙 월드 좌표)
         _root.SetPositionAndRotation(center + rotation * (Vector3)offset, rotation);
 
-        float width = (max.x - min.x + 1) * cellSize;
-        float height = (max.y - min.y + 1) * cellSize;
+        float width = (max.x - min.x + 1) * cellSize.x;
+        float height = (max.y - min.y + 1) * cellSize.y;
         float halfW = width * 0.5f;
         float halfH = height * 0.5f;
         float line = Mathf.Min(_borderWidth, Mathf.Min(halfW, halfH));
@@ -84,7 +83,7 @@ public class CRangeRectRenderer
         go.transform.SetParent(_root, false);
 
         SpriteRenderer spriteRenderer = go.AddComponent<SpriteRenderer>();
-        spriteRenderer.sprite = GetSquareSprite();
+        spriteRenderer.sprite = CSquareSprite.Sprite;
         spriteRenderer.sortingOrder = sortingOrder;
         return spriteRenderer;
     }
@@ -98,24 +97,5 @@ public class CRangeRectRenderer
         spriteRenderer.transform.localScale = new Vector3(size.x, size.y, 1f);
         spriteRenderer.color = color;
         spriteRenderer.sortingLayerID = sortingLayerId;
-    }
-
-    /// <summary>
-    /// 1 × 1 월드 크기의 흰색 사각형 스프라이트를 만든다. (처음 한 번만)
-    /// </summary>
-    private static Sprite GetSquareSprite()
-    {
-        if (_squareSprite != null)
-        {
-            return _squareSprite;
-        }
-
-        Texture2D texture = new Texture2D(1, 1);
-        texture.SetPixel(0, 0, Color.white);
-        texture.Apply();
-
-        _squareSprite = Sprite.Create(texture, new Rect(0f, 0f, 1f, 1f), new Vector2(0.5f, 0.5f), 1f);
-        _squareSprite.name = "RangeSquare";
-        return _squareSprite;
     }
 }

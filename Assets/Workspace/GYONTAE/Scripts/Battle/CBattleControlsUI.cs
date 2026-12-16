@@ -3,7 +3,7 @@ using UnityEngine.UI;
 using TMPro;
 
 /// <summary>
-/// 전투 화면 하단 버튼을 기능에 연결한다. (랜덤 영웅 뽑기 → 소환기, 진영 확장 → 영웅 보드)
+/// 전투 화면 버튼을 기능에 연결한다. (랜덤 영웅 뽑기 → 소환기, 진영 확장 → 영웅 보드, 전투 시작 → 전투 매니저)
 /// ㄴ 버튼은 이 컴포넌트가 코드로 구독하므로 Button 의 OnClick 은 비워 둔다. (HUD 컨트롤러와 같은 방식)
 /// </summary>
 public class CBattleControlsUI : MonoBehaviour
@@ -11,12 +11,14 @@ public class CBattleControlsUI : MonoBehaviour
     [Header("버튼")]
     [SerializeField] private Button _summonButton;
     [SerializeField] private Button _expandButton;
+    [SerializeField] private Button _startBattleButton;
     [SerializeField] private TMP_Text _summonCostText;
     [SerializeField] private TMP_Text _expandCostText;
 
     [Header("기능 (비워 두면 씬에서 찾음)")]
     [SerializeField] private CHeroSummoner _summoner;
     [SerializeField] private CHeroBoard _board;
+    [SerializeField] private CBattleManager _battle;
 
     [Header("진영 확장")]
     [SerializeField] private int _expandAmount = 1;        // 한 번에 늘어나는 배치 인원
@@ -40,6 +42,11 @@ public class CBattleControlsUI : MonoBehaviour
             _board = FindFirstObjectByType<CHeroBoard>();
         }
 
+        if (_battle == null)
+        {
+            _battle = FindFirstObjectByType<CBattleManager>();
+        }
+
         _expandAmount = Mathf.Max(1, _expandAmount);
         _expandSilverCost = Mathf.Max(0, _expandSilverCost);
         RefreshCostLabels();
@@ -61,6 +68,11 @@ public class CBattleControlsUI : MonoBehaviour
         {
             _expandButton.onClick.AddListener(HandleExpandClicked);
         }
+
+        if (_startBattleButton != null)
+        {
+            _startBattleButton.onClick.AddListener(HandleStartBattleClicked);
+        }
     }
 
     /// <summary>
@@ -76,6 +88,11 @@ public class CBattleControlsUI : MonoBehaviour
         if (_expandButton != null)
         {
             _expandButton.onClick.RemoveListener(HandleExpandClicked);
+        }
+
+        if (_startBattleButton != null)
+        {
+            _startBattleButton.onClick.RemoveListener(HandleStartBattleClicked);
         }
     }
 
@@ -161,6 +178,20 @@ public class CBattleControlsUI : MonoBehaviour
         }
 
         Log($"진영 확장: 최대 {_board.MaxFieldCount}명");
+    }
+
+    /// <summary>
+    /// 전투 시작. 이미 전투 중이면 전투 매니저가 무시한다.
+    /// </summary>
+    private void HandleStartBattleClicked()
+    {
+        if (_battle == null)
+        {
+            Debug.LogWarning("[CBattleControlsUI] 전투 매니저(CBattleManager)가 없습니다.", this);
+            return;
+        }
+
+        _battle.StartBattle();
     }
 
     /// <summary>

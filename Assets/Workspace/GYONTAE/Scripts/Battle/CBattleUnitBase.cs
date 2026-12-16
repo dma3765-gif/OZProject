@@ -20,6 +20,9 @@ public abstract class CBattleUnitBase : MonoBehaviour
     // 사망 여부
     public bool IsDead => _hp <= 0;
 
+    // 전투 그리드에 올라가 있는지 (전투 중)
+    public bool IsInBattle => _field != null;
+
     // 현재 월드 위치
     public Vector3 Position => transform.position;
 
