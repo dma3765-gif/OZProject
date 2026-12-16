@@ -4,6 +4,7 @@ using UnityEngine;
 /// 영웅 머리 위 별 배지 표시. 레벨마다 배지 그림 하나를 보여 준다.
 /// ㄴ 배지 그림에 별 개수와 색이 들어 있다. (1: 동 1개, 2: 동 2개, 3: 은 1개, 4: 은 2개, 5: 금 1개, 6: 금 2개)
 /// </summary>
+[RequireComponent(typeof(CHero))]
 public class CHeroStarView : MonoBehaviour
 {
     // 별 정렬 순서 = 영웅 정렬 순서 + 이 값 → 항상 영웅 위에 보인다
@@ -109,9 +110,8 @@ public class CHeroStarView : MonoBehaviour
     {
         float scale = _starSize / sprite.bounds.size.y;
 
-        // 영웅 기본 그림 윗변 → 영웅 종류 / 애니메이션과 상관없이 같은 높이 (CHero 가 없으면 그림 기준)
-        float top = _hero != null ? _hero.VisualTop : CSpriteUtil.GetTopLocalY(transform, _heroRenderer, 0.5f);
-        float y = top + _topMargin + _starSize * 0.5f;
+        // 영웅 기본 그림 윗변 → 영웅 종류 / 애니메이션과 상관없이 같은 높이
+        float y = _hero.VisualTop + _topMargin + _starSize * 0.5f;
 
         _badge.transform.localScale = Vector3.one * scale;
         _badge.transform.localPosition = new Vector3(0f, y, 0f);
