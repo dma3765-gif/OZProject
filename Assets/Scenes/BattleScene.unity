@@ -9019,6 +9019,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 324118185089003729}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5823091746205531847
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1566206095847348448}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab2f04e8a682441e9aac8070577a085a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _heroScale: 0.6
+  _showNameLabel: 1
+  _labelCharacterSize: 0.08
+  _labelOffsetY: -0.45
 --- !u!114 &1217892937360482667
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9104,6 +9120,7 @@ GameObject:
   - component: {fileID: 324118185089003729}
   - component: {fileID: 1217892937360482667}
   - component: {fileID: 198647116098460248}
+  - component: {fileID: 5823091746205531847}
   m_Layer: 0
   m_Name: HeroBoard
   m_TagString: Untagged
@@ -9328,10 +9345,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d73060c22aad4979b0d92bf5d554c53f, type: 2}
   - {fileID: 11400000, guid: 0b21c05254d141d3a86a23c4b5b5b0a0, type: 2}
   _itemPool:
-  - {fileID: 11400000, guid: 92361ad4177b4f718288f2e474c90d48, type: 2}
-  - {fileID: 11400000, guid: 914c08cfcaff404483ce36af2bc23b74, type: 2}
-  - {fileID: 11400000, guid: 345b8e8f85424e01a51b1df367e650eb, type: 2}
-  - {fileID: 11400000, guid: 240a255de2b94a538b5ba370de9df540, type: 2}
+  - {fileID: 11400000, guid: 2856f61c98156c54488aa72f7cbcf625, type: 2}
+  - {fileID: 11400000, guid: 2f8dcae4920af024da7628e8de24136b, type: 2}
+  - {fileID: 11400000, guid: 1d118e0867d3b0d478190c1392a09e61, type: 2}
+  - {fileID: 11400000, guid: f33eb164a7fc06144a154cd337646e28, type: 2}
   _startBattleKey: 13
   _expandKey: 0
   _helpKey: 282
@@ -9486,7 +9503,7 @@ GameObject:
   - component: {fileID: 2287196841412846909}
   - component: {fileID: 1892051172922948750}
   m_Layer: 0
-  m_Name: DragDropTester
+  m_Name: DragDrop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
