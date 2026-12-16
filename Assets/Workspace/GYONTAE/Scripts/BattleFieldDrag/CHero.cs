@@ -18,7 +18,7 @@ public class CHero : MonoBehaviour
     public SCellRef CurrentCell => _currentCell;
 
     // 기본 그림 윗변 높이 (영웅 로컬 단위) → 별 / 아이템 슬롯이 영웅 종류, 애니메이션과 상관없이 같은 높이에 놓이게
-    public float VisualTop => _footOffset + _visualHeight;
+    public float VisualTop => _footOffset + _visualTopFromFoot;
 
     // 드래그 중인지 여부 (사거리 표시 등)
     public bool IsDragging => _isDragging;
@@ -28,7 +28,7 @@ public class CHero : MonoBehaviour
     [SerializeField] private CHeroStarView _starView;    // 머리 위 별 표시 (없으면 별 없이 동작)
 
     [Header("배치")]
-    [SerializeField] private float _footOffset = -0.15f;    // 칸 중앙 기준 발 위치 (음수 = 중앙보다 아래, 영웅 로컬 단위)
+    [SerializeField] private float _footOffset = -0.15f;    // 칸 중앙 기준 발 위치 (음수 = 중앙보다 아래, 영웅 로컬 단위) → 스프라이트 피벗이 여기에 놓인다
     [SerializeField] private float _visualHeight = 2.3f;    // 기본 그림 높이 (영웅 로컬 단위) → 이미지 크기가 달라도 모든 영웅을 같은 키로
 
     private CDataSO_Object_Player _data;
@@ -40,6 +40,9 @@ public class CHero : MonoBehaviour
 
     // 기본 그림을 _visualHeight 로 맞춘 배율 → 애니메이션 프레임도 같은 배율을 써서 크기가 튀지 않게
     private float _visualScale = 1f;
+
+    // 기본 그림의 피벗(발)에서 윗변까지 높이 (영웅 로컬 단위) → 머리 위 별 / 아이템 슬롯 위치용
+    private float _visualTopFromFoot = 2.3f;
 
     // 프리팹에 원래 들어 있던 스프라이트 → 데이터에 스프라이트가 없을 때 사용
     private Sprite _defaultSprite;
@@ -124,7 +127,7 @@ public class CHero : MonoBehaviour
     }
 
     /// <summary>
-    /// 애니메이션 프레임처럼 다른 그림을 잠시 표시한다. 발 위치는 그림마다 다시 맞춘다.
+    /// 애니메이션 프레임처럼 다른 그림을 잠시 표시한다. 발 위치는 각 프레임의 스프라이트 피벗을 그대로 따른다.
     /// </summary>
     public void SetDisplaySprite(Sprite sprite, bool flipX)
     {
@@ -135,7 +138,6 @@ public class CHero : MonoBehaviour
 
         _renderer.sprite = sprite;
         _renderer.flipX = flipX;
-        AlignToFoot();
     }
 
     /// <summary>
@@ -161,8 +163,7 @@ public class CHero : MonoBehaviour
         _renderer.flipX = false;
 
         UpdateVisualScale();
-
-        AlignToFoot();
+        PlacePivotAtFoot();
     }
 
     /// <summary>
@@ -175,31 +176,24 @@ public class CHero : MonoBehaviour
             return;
         }
 
-        float spriteHeight = _renderer.sprite.bounds.size.y;
-        _visualScale = spriteHeight > 0f ? Mathf.Max(0.01f, _visualHeight) / spriteHeight : 1f;
+        Bounds bounds = _renderer.sprite.bounds;
+        _visualScale = bounds.size.y > 0f ? Mathf.Max(0.01f, _visualHeight) / bounds.size.y : 1f;
         _renderer.transform.localScale = new Vector3(_visualScale, _visualScale, 1f);
+        _visualTopFromFoot = bounds.max.y * _visualScale;
     }
 
     /// <summary>
-    /// 스프라이트 발(아랫변)이 칸 중앙보다 살짝 아래에 오도록 그림 위치를 맞춘다.
+    /// 그림(자식 Visual)을 발 위치에 놓는다. 스프라이트 피벗이 발이므로 그림마다 따로 맞추지 않는다.
     /// </summary>
-    private void AlignToFoot()
+    private void PlacePivotAtFoot()
     {
-        if (_renderer == null || _renderer.sprite == null)
-        {
-            return;
-        }
-
         // 렌더러가 영웅 자신에 붙어 있으면 그림만 옮길 수 없다 → 자식(Visual)에 있을 때만
-        if (_renderer.transform == transform)
+        if (_renderer == null || _renderer.transform == transform)
         {
             return;
         }
 
-        Bounds bounds = _renderer.sprite.bounds;
-
-        // 피벗 위치와 상관없이 아랫변이 _footOffset 에 오도록 올린다 (그림 배율 포함)
-        _renderer.transform.localPosition = new Vector3(0f, _footOffset - bounds.min.y * _visualScale, 0f);
+        _renderer.transform.localPosition = new Vector3(0f, _footOffset, 0f);
     }
 
     /// <summary>
