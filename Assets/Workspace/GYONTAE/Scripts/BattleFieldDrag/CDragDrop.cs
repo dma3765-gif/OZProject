@@ -1,25 +1,10 @@
 using UnityEngine;
 
 /// <summary>
-/// 전투 테스트 씬용 키 입력 / 상태 표시 도구 (영웅 · 아이템 소환, 전투 시작, 은화 지급)
+/// 전투 씬 단축키 / 상태 창 (영웅 · 아이템 지정 소환, 진영 확장, 전투 시작, 은화 지급 · 표시)
 /// </summary>
-public class CDragDropTester : MonoBehaviour
+public class CDragDrop : MonoBehaviour
 {
-    // 영웅 크기 (레벨과 상관없이 고정)
-    private const float HeroScale = 0.6f;
-
-    // 라벨 글자 크기
-    private const float LabelCharacterSize = 0.08f;
-
-    // 라벨 글꼴 크기 (characterSize 로 실제 크기를 줄인다)
-    private const int LabelFontSize = 48;
-
-    // 라벨 정렬 순서 (드래그 중인 영웅보다도 위)
-    private const int LabelSortingOrder = 2000;
-
-    // 라벨 위치 (스프라이트를 가리지 않게 발밑)
-    private const float LabelOffsetY = -0.45f;
-
     // 상태 창 크기 (화면 왼쪽 아래 = 인벤토리 영역 왼쪽 빈 곳)
     private const float StatusWidth = 320f;
     private const float StatusHeight = 210f;
@@ -49,8 +34,8 @@ public class CDragDropTester : MonoBehaviour
     // 아이템 지정 소환 키 (아이템 목록 순서: 검 / 활 / 지팡이 / 갑옷)
     [SerializeField] private KeyCode[] _itemKeys = { KeyCode.Z, KeyCode.X, KeyCode.C, KeyCode.V };
 
-    [Header("재화 (테스트)")]
-    // 시작 은화 → 이 씬만 단독 실행했을 때만 지급 (소환 비용 테스트용)
+    [Header("재화 (단독 실행)")]
+    // 시작 은화 → 타이틀을 거치지 않고 이 씬만 실행했을 때만 지급
     [SerializeField] private int _startSilver = 10;
     [SerializeField] private KeyCode _addSilverKey = KeyCode.S;
     [SerializeField] private int _addSilverAmount = 5;
@@ -60,14 +45,13 @@ public class CDragDropTester : MonoBehaviour
 
     private EDropResult _lastResult = EDropResult.None;
     private string _lastMessage = "";
-    private Font _labelFont;
     private bool _isHelpOpen;
 
-    // 이 테스터가 재화 매니저를 직접 만들었는지 → 그때만 시작 은화를 지급 (타이틀에서 넘어온 은화는 유지)
-    private bool _ownsTestCurrency;
+    // 이 컴포넌트가 재화 매니저를 직접 만들었는지 → 그때만 시작 은화를 지급 (타이틀에서 넘어온 은화는 유지)
+    private bool _ownsCurrency;
 
     /// <summary>
-    /// 참조가 비어 있으면 씬에서 찾고, 재화 매니저가 없으면 테스트용으로 만든다.
+    /// 참조가 비어 있으면 씬에서 찾고, 재화 매니저가 없으면 새로 만든다.
     /// </summary>
     private void Awake()
     {
@@ -96,13 +80,11 @@ public class CDragDropTester : MonoBehaviour
             _runner = FindFirstObjectByType<CStageRoundRunner>();
         }
 
-        _labelFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-
-        // 타이틀을 거치지 않고 이 씬만 실행하면 재화 매니저가 없으므로 테스트용으로 만든다
+        // 타이틀을 거치지 않고 이 씬만 실행하면 재화 매니저가 없으므로 새로 만든다
         if (!CurrencyManager.HasInstance)
         {
-            new GameObject("CurrencyManager (Test)").AddComponent<CurrencyManager>();
-            _ownsTestCurrency = true;
+            new GameObject("CurrencyManager (Standalone)").AddComponent<CurrencyManager>();
+            _ownsCurrency = true;
         }
     }
 
@@ -113,7 +95,7 @@ public class CDragDropTester : MonoBehaviour
     {
         if (_board == null)
         {
-            Debug.LogWarning("[CDragDropTester] CHeroBoard 를 찾지 못했습니다.", this);
+            Debug.LogWarning("[CDragDrop] CHeroBoard 를 찾지 못했습니다.", this);
             return;
         }
 
@@ -128,18 +110,18 @@ public class CDragDropTester : MonoBehaviour
     }
 
     /// <summary>
-    /// 테스트용 재화 매니저를 만들었으면 시작 은화를 지급한다.
+    /// 재화 매니저를 직접 만들었으면 시작 은화를 지급한다.
     /// </summary>
     private void Start()
     {
-        if (_ownsTestCurrency && CurrencyManager.HasInstance)
+        if (_ownsCurrency && CurrencyManager.HasInstance)
         {
             CurrencyManager.Instance.InitializeSilver(_startSilver);
         }
     }
 
     /// <summary>
-    /// 테스트 키 입력을 처리한다.
+    /// 소환 / 확장 / 전투 시작 키 입력을 처리한다.
     /// </summary>
     private void Update()
     {
@@ -159,7 +141,7 @@ public class CDragDropTester : MonoBehaviour
             _isHelpOpen = !_isHelpOpen;
         }
 
-        // 숫자 키 1 ~ 9 → 소환 목록의 해당 영웅을 소환 (합성 테스트용)
+        // 숫자 키 1 ~ 9 → 소환 목록의 해당 영웅을 지정 소환
         for (int i = 0; i < _spawnPool.Length && i < 9; i++)
         {
             if (Input.GetKeyDown(KeyCode.Alpha1 + i))
@@ -363,7 +345,7 @@ public class CDragDropTester : MonoBehaviour
     }
 
     /// <summary>
-    /// 지정한 영웅을 대기석에 놓는다. (합성 테스트용, 소환 비용 없음)
+    /// 지정한 영웅을 대기석에 놓는다. (소환 비용 없음)
     /// </summary>
     private void Spawn(CDataSO_Object_Player data)
     {
@@ -379,20 +361,18 @@ public class CDragDropTester : MonoBehaviour
     }
 
     /// <summary>
-    /// 영웅이 놓이면 크기 / 라벨을 맞추고 메시지를 남긴다.
+    /// 영웅이 놓이면 상태 창에 메시지를 남긴다.
     /// </summary>
     private void HandleHeroPlaced(CHero hero)
     {
-        ApplyVisual(hero);
         _lastMessage = $"소환: {hero.Data.Id} {hero.Level}성";
     }
 
     /// <summary>
-    /// 합성되면 크기 / 라벨을 맞추고 메시지를 남긴다.
+    /// 합성되면 상태 창에 메시지를 남긴다.
     /// </summary>
     private void HandleHeroMerged(CHero hero)
     {
-        ApplyVisual(hero);
         _lastMessage = $"합성: {hero.Data.Id} {hero.Level}성";
     }
 
@@ -410,60 +390,5 @@ public class CDragDropTester : MonoBehaviour
     private void HandleSummonFailed(string reason)
     {
         _lastMessage = reason;
-    }
-
-    /// <summary>
-    /// 영웅 크기를 고정값으로 맞추고 이름 라벨을 붙인다.
-    /// </summary>
-    private void ApplyVisual(CHero hero)
-    {
-        if (hero == null || hero.Data == null)
-        {
-            return;
-        }
-
-        // 합성해도 크기는 그대로 → 레벨은 별로만 표시
-        hero.transform.localScale = Vector3.one * HeroScale;
-
-        CreateLabel(hero);
-    }
-
-    /// <summary>
-    /// 영웅 발밑에 이름 라벨을 만든다. 이미 있으면 글자만 바꾼다.
-    /// </summary>
-    private void CreateLabel(CHero hero)
-    {
-        if (_labelFont == null)
-        {
-            return;
-        }
-
-        // 풀에서 재사용된 영웅은 라벨이 이미 있다 → 글자만 바꾼다
-        Transform existing = hero.transform.Find("Label");
-
-        if (existing != null && existing.TryGetComponent(out TextMesh existingLabel))
-        {
-            existingLabel.text = hero.Data.Id;
-            return;
-        }
-
-        GameObject labelObject = new GameObject("Label");
-        labelObject.transform.SetParent(hero.transform, false);
-        // 2D → 회전 없이 영웅 발밑에 표시
-        labelObject.transform.localPosition = new Vector3(0f, LabelOffsetY, 0f);
-
-        TextMesh label = labelObject.AddComponent<TextMesh>();
-        label.font = _labelFont;
-        label.fontSize = LabelFontSize;
-        label.characterSize = LabelCharacterSize;
-        label.anchor = TextAnchor.MiddleCenter;
-        label.alignment = TextAlignment.Center;
-        label.color = Color.white;
-        // 레벨은 머리 위 별로 표시 → 라벨은 이름만
-        label.text = hero.Data.Id;
-
-        MeshRenderer labelRenderer = labelObject.GetComponent<MeshRenderer>();
-        labelRenderer.sharedMaterial = _labelFont.material;
-        labelRenderer.sortingOrder = LabelSortingOrder;
     }
 }

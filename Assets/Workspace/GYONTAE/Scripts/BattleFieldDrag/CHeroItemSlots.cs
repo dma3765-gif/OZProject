@@ -263,8 +263,7 @@ public class CHeroItemSlots : MonoBehaviour
     public Vector3 GetSlotPosition(int index)
     {
         // 영웅 기본 그림 윗변 → 영웅 종류 / 애니메이션과 상관없이 같은 높이
-        float top = _hero != null ? _hero.VisualTop : CSpriteUtil.GetTopLocalY(transform, _heroRenderer, 0.5f);
-        float y = top + _topMargin + _slotSize * 0.5f;
+        float y = _hero.VisualTop + _topMargin + _slotSize * 0.5f;
 
         float totalWidth = _slotSize * MaxSlotCount + _slotSpacing * (MaxSlotCount - 1);
         float x = -totalWidth * 0.5f + _slotSize * 0.5f + (_slotSize + _slotSpacing) * index;
