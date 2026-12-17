@@ -22,3 +22,6 @@ MonoBehaviour:
   - _id: UIButton01
     _type: 1
     _clip: {fileID: 8300000, guid: 9692e0c135c5c3e408baf0307dbafcec, type: 3}
+  - _id: BattleShopOpen
+    _type: 1
+    _clip: {fileID: 8300000, guid: a759de67524e5b046979cbe738930435, type: 3}

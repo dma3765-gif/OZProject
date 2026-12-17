@@ -31,6 +31,9 @@ public sealed class CBattleDemonProposalPanel : MonoBehaviour
     private SRiskProposal _currentProposal;
     private SRolledRisk _currentRisk;
     private SRolledReward _currentReward;
+    private bool _isProposalOpen;
+
+    public event System.Action OnProposalClosed;
 
     #endregion
 
@@ -69,10 +72,19 @@ public sealed class CBattleDemonProposalPanel : MonoBehaviour
     /// </summary>
     public void ShowRandomProposal()
     {
+        ShowRandomProposal(_stageNumber);
+    }
+
+    /// <summary>
+    /// 스테이지 번호에 맞는 제안을 무작위로 뽑아 패널 표시
+    /// </summary>
+    public bool ShowRandomProposal(int stageNumber)
+    {
+        _stageNumber = Mathf.Max(1, stageNumber);
         if (_riskData == null || !_riskData.TryRollRandomProposal(_stageNumber, out _currentProposal, out _currentRisk, out _currentReward))
         {
             Debug.LogWarning("[CBattleDemonProposalPanel] 현재 스테이지에 표시할 제안이 없습니다.", this);
-            return;
+            return false;
         }
 
         if (_titleText != null)
@@ -100,7 +112,9 @@ public sealed class CBattleDemonProposalPanel : MonoBehaviour
 
         SetChoiceButtons(true);
         transform.SetAsLastSibling();
+        _isProposalOpen = true;
         gameObject.SetActive(true);
+        return true;
     }
 
     /// <summary>
@@ -122,7 +136,7 @@ public sealed class CBattleDemonProposalPanel : MonoBehaviour
             _effectStatus.ApplyEffect(_currentRisk, _effectDurationTurns);
         }
 
-        gameObject.SetActive(false);
+        CloseProposal();
     }
 
     /// <summary>
@@ -130,7 +144,7 @@ public sealed class CBattleDemonProposalPanel : MonoBehaviour
     /// </summary>
     public void OnRejectClicked()
     {
-        gameObject.SetActive(false);
+        CloseProposal();
     }
 
     #endregion
@@ -245,6 +259,18 @@ public sealed class CBattleDemonProposalPanel : MonoBehaviour
         {
             _rejectButton.gameObject.SetActive(isActive);
         }
+    }
+
+    private void CloseProposal()
+    {
+        gameObject.SetActive(false);
+        if (!_isProposalOpen)
+        {
+            return;
+        }
+
+        _isProposalOpen = false;
+        OnProposalClosed?.Invoke();
     }
 
     #endregion
