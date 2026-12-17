@@ -23,7 +23,7 @@ MonoBehaviour:
       _level: 1
       _items: []
     _roundReward: 6
-  - _stageType: 0
+  - _stageType: 1
     _enemys:
     - _spwanPoint: {x: 12, y: 5}
       _id: enemy_test01

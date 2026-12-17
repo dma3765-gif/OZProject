@@ -4033,7 +4033,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &609561703
 RectTransform:
   m_ObjectHideFlags: 0
@@ -13477,6 +13477,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _battle: {fileID: 2779124468315116197}
+  _shopPanel: {fileID: 0}
+  _demonProposalPanel: {fileID: 0}
+  _demonProposalChance: 1
   _testStage: {fileID: 11400000, guid: b75f83f47c4e7dd429122d38b5927381, type: 2}
   _converter:
     _monsterStartX: 5

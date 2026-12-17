@@ -15,4 +15,14 @@ public static class AudioKey
     /// </summary>
     public const string UIButton01 = "UIButton01";
 
+    /// <summary>
+    /// SFX_BattleShopOpen
+    /// </summary>
+    public const string BattleShopOpen = "BattleShopOpen";
+
+    /// <summary>
+    /// SFX_BattleDomonProposal
+    /// </summary>
+    public const string BattleDomonProposal = "BattleDomonProposal";
+
 }

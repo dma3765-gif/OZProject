@@ -45,6 +45,9 @@ public sealed class CBattleShopPanel : MonoBehaviour
     private UnityAction[] _offerActions;
     private UnityAction[] _purchaseActions;
     private int _selectedIndex = -1;
+    private bool _isShopOpen;
+
+    public event Action OnShopClosed;
 
     #endregion
 
@@ -109,6 +112,7 @@ public sealed class CBattleShopPanel : MonoBehaviour
     {
         gameObject.SetActive(true);
         transform.SetAsLastSibling();
+        _isShopOpen = true;
         SetShopWindowVisible(true);
         RefreshOffers();
     }
@@ -175,6 +179,13 @@ public sealed class CBattleShopPanel : MonoBehaviour
     public void CloseShop()
     {
         SetShopWindowVisible(false);
+        if (!_isShopOpen)
+        {
+            return;
+        }
+
+        _isShopOpen = false;
+        OnShopClosed?.Invoke();
     }
 
     /// <summary>
