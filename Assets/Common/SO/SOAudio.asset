@@ -25,3 +25,6 @@ MonoBehaviour:
   - _id: BattleShopOpen
     _type: 1
     _clip: {fileID: 8300000, guid: a759de67524e5b046979cbe738930435, type: 3}
+  - _id: BattleDomonProposal
+    _type: 1
+    _clip: {fileID: 8300000, guid: 49082966357d85846ad417b8e2942aa3, type: 3}
