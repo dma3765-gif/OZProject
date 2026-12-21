@@ -49,10 +49,15 @@ public class CSlotUpgrader : MonoBehaviour
         if (CSaveLoad.Instance != null)
         {
             _save = CSaveLoad.Instance;
-            _slots = _save.SaveInfo.SlotPoint;
-            if (_slots == null )
+            if (_save.SaveInfo.SlotPoint == null)
             {
                 _slots = new SSlotPoint[4];
+                _save.SetSlotPoint(_slots);
+                _save.Save();
+            }
+            else
+            {
+                _slots = _save.SaveInfo.SlotPoint;
             }
             RefreshUI(_slots[_index]);
             IsReady = true;
