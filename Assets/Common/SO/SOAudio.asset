@@ -88,3 +88,9 @@ MonoBehaviour:
   - _id: BattleDomonProposal
     _type: 1
     _clip: {fileID: 8300000, guid: 49082966357d85846ad417b8e2942aa3, type: 3}
+  - _id: BattleRouletteResult
+    _type: 1
+    _clip: {fileID: 8300000, guid: c7a1deba62a0bc84a8b298d4bc80eff9, type: 3}
+  - _id: BattleRouletteSpin
+    _type: 1
+    _clip: {fileID: 8300000, guid: cfd23116f16e43a47863eb4578e74b9d, type: 3}
