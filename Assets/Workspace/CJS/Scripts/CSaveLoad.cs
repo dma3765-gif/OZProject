@@ -14,7 +14,7 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
         public string[] SelectHeros;
         public float VolumeBG;
         public float VolumeFX;
-        // TODO : 슬롯 강화 저장 추가
+        public SSlotPoint[] SlotPoint;
 
         /// <summary>
         /// 초기값으로 변수 초기화
@@ -26,7 +26,7 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
             SelectHeros = new string[4];
             VolumeBG = 1;
             VolumeFX = 1;
-            // TODO : 슬롯 강화 저장 추가
+            SlotPoint = new SSlotPoint[4];
         }
     }
     #endregion
@@ -50,8 +50,6 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
 
     #region 이벤트
     public event Action<int> OnChangedGold;
-    public event Action<string[]> OnChangedHeros;
-
     #endregion
 
     #region 유니티 이벤트
@@ -177,16 +175,15 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
     }
 
     /// <summary>
-    /// 저장할 선택 영웅ID 설정 (string 배열4개)
+    /// 저장할 선택 영웅ID 설정 (string 배열 4개)
     /// </summary>
     /// <param name="heros"></param>
     public void SetHeros(string[] heros)
     {
-        _isDirty = true;
         if (heros.Length == 4)
         {
+            _isDirty = true;
             _saveInfo.SelectHeros = heros;
-            OnChangedHeros?.Invoke(heros);
         }
     }
 
@@ -197,6 +194,25 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
     public void SetStageSO(CStageSO stage)
     {
         _selectedStageSO = stage;
+    }
+
+    /// <summary>
+    /// 슬롯 강화 정보를 설정 (구조체 배열 4개)
+    /// </summary>
+    /// <param name="slots"></param>
+    public void SetSlotPoint(SSlotPoint[] slots)
+    {
+        if (slots.Length == 4)
+        {
+            _isDirty = true;
+            _saveInfo.SlotPoint = slots;
+        }
+    }
+
+    public void SetClearStage(int clearStage)
+    {
+        _isDirty = true;
+        _saveInfo.ClearStage = clearStage;
     }
     #endregion
 }

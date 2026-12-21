@@ -56,7 +56,7 @@ public class CStageSO : ScriptableObject
     #region 프로퍼티
     public string Name => _name;
     public EDifficult Difficult => _difficult;
-    public int ClearGold => _clearGold;
+    public int ClearGold => DifficultAplyGold(_difficult);
     public SStageInfo[] StageInfos => _stageInfos;
     #endregion
 
@@ -64,6 +64,21 @@ public class CStageSO : ScriptableObject
     public void SetDifficult(EDifficult difficult)
     {
         _difficult = difficult;
+    }
+    #endregion
+
+    #region private 메소드
+    private int DifficultAplyGold(EDifficult difficult)
+    {
+        int gold = _clearGold;
+        switch (difficult)
+        {
+            case EDifficult.Easy:
+                return Mathf.RoundToInt(gold * 0.7f);
+            case EDifficult.Hard:
+                return Mathf.RoundToInt(gold * 1.3f);
+        }
+        return gold;
     }
     #endregion
 }

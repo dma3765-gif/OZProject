@@ -16,8 +16,9 @@ public class CHeroSelecter : MonoBehaviour
     [SerializeField] private CHeroSlot[] _selectSlots;
     [SerializeField] private CHeroSlot[] _waitSlots;
     [SerializeField] private LayerMask _targetLayer;
-    [SerializeField] private CStageSelecter _stageUI;
+    [SerializeField] private GameObject _stageUI;
     [SerializeField] private CanvasGroup _warningUI;
+    [SerializeField] private CSlotUpgrader _slotUp;
     #endregion
 
     #region 내부 변수
@@ -33,6 +34,16 @@ public class CHeroSelecter : MonoBehaviour
     {
         _players = CAllDataBase.Instance.Players;
         LoadHero();
+
+        _uni.Run(async ct =>
+        {
+            if (!_slotUp.IsReady)
+            {
+                await UniTask.Yield();
+            }
+            AplySlotUp();
+        });
+
     }
 
     private void Update()
@@ -105,6 +116,28 @@ public class CHeroSelecter : MonoBehaviour
         _uni.Cancel();
     }
 
+    // 선택 슬롯에 있는 영웅의 슬롯강화 적용
+    public void AplySlotUp()
+    {
+        if (_slotUp == null || _players == null)
+        {
+            return;
+        }
+
+        SStatData[] slotStats = _slotUp.GetSlotUpgrade();
+
+        // 슬롯강화 초기화
+        _players.ClearSlotUp();
+
+        // 칸에 있는 영웅의 슬롯강화 적용
+        for (int i = 0; i < _selectSlots.Length; i++)
+        {
+            if (_players.TryGetData(_selectSlots[i].Id, out CDataSO_Object_Player data))
+            {
+                data.SetSlotStat(slotStats[i]);
+            }
+        }
+    }
 
     #endregion
 
@@ -144,17 +177,17 @@ public class CHeroSelecter : MonoBehaviour
             return;
         }
         _state = EDragState.Get;
-        _prevPos = hit.collider.transform.position;
+        _prevPos = slot.Sprite.transform.position;
         _currentSlot = slot;
-        slot.Sprite.sortingOrder += 1;
     }
 
     // 마우스 팔로우
     private void DragHero()
     {
         Vector3 mouse = Input.mousePosition;
-        mouse.z = 10;
+        mouse.z = 8f;
         Vector3 pos = Camera.main.ScreenToWorldPoint(mouse);
+        pos.y -= 0.5f;
 
         _currentSlot.Sprite.transform.position = pos;
     }
@@ -169,7 +202,6 @@ public class CHeroSelecter : MonoBehaviour
 
         // 들고있던 스프라이트 원래자리로 되돌림
         _currentSlot.Sprite.transform.position = _prevPos;
-        _currentSlot.Sprite.sortingOrder -= 1;
         _state = EDragState.None;
 
         // 레이 검색
@@ -260,7 +292,10 @@ public class CHeroSelecter : MonoBehaviour
             }
         }
         SaveSelectHeros();
+        AplySlotUp();
     }
+
+    
     #endregion
 
 }

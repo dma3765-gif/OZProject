@@ -16,17 +16,17 @@ MonoBehaviour:
   _objectType: 1
   _prefab: {fileID: 1794203846309464731, guid: f5fe235386909ee41a993633d663bf7a, type: 3}
   _multiply: 1.5
-  _skill: {fileID: 0}
+  _skill: {fileID: 11400000, guid: 0cb76ef532604283a0238a412ee20377, type: 2}
   _statData:
     Hp: 75
     Attack: 14
-    Magic: 0
+    Magic: 8
     Defense: 0
     MagicDefense: 0
     AttackSpeed: 1.2
     MpStart: 0
-    MpMax: 0
-    MpRegen: 0
+    MpMax: 60
+    MpRegen: 3
     MoveSpeed: 1.5
     AttackRange: 4
   _sprite: {fileID: 21300000, guid: a057eff689fc1a94e9f68b46b0ab0624, type: 3}

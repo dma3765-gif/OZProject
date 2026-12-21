@@ -19,6 +19,75 @@ public struct SStatData
     public int AttackRange;
 }
 
+public static class CStatCalculator
+{
+    /// <summary>
+    /// 스탯 구조체 2가지의 합계를 반환
+    /// </summary>
+    /// <param name="stat1">더할 스탯 1</param>
+    /// <param name="stat2">더할 스탯 2</param>
+    /// <returns></returns>
+    public static SStatData StatPlus(SStatData stat1, SStatData stat2)
+    {
+        SStatData stat = default;
+
+        // 배율 적용 스탯
+        stat.Attack = stat1.Attack + stat2.Attack;
+        stat.Hp = stat1.Hp + stat2.Hp;
+        stat.Magic = stat1.Magic + stat2.Magic;
+        stat.Defense = stat1.Defense + stat2.Defense;
+        stat.MagicDefense = stat1.MagicDefense + stat2.MagicDefense;
+        stat.AttackSpeed = stat1.AttackSpeed + stat2.AttackSpeed;
+
+        // 배율 미적용 스탯
+        stat.AttackRange = stat1.AttackRange + stat2.AttackRange;
+        stat.MoveSpeed = stat1.MoveSpeed + stat2.MoveSpeed;
+        stat.MpMax = Mathf.Max(stat1.MpMax, stat2.MpMax);
+        stat.MpStart = stat1.MpStart + stat2.MpStart;
+        stat.MpRegen = stat1.MpRegen + stat2.MpRegen;
+
+        return stat;
+    }
+
+
+    /// <summary>
+    /// 스탯에 아이템 배율 적용 
+    /// 계산식 스탯 + (스탯 * 아이템배율)
+    /// </summary>
+    /// <param name="stat">캐릭터 스탯</param>
+    /// <param name="item">아이템 배율 0이상</param>
+    /// <returns></returns>
+    public static SStatData ItemStatAply(SStatData stat, SStatData item)
+    {
+        // 레벨 배율 적용 스탯
+        stat.Attack += stat.Attack * item.Attack;
+        stat.Hp += stat.Hp * item.Hp;
+        stat.Magic += stat.Magic * item.Magic;
+        stat.AttackSpeed += stat.AttackSpeed * item.AttackSpeed;
+
+        return stat;
+    }
+
+    /// <summary>
+    /// 스탯에 곱하기 적용
+    /// </summary>
+    /// <param name="statData">곱할 스탯</param>
+    /// <param name="multyply">배율</param>
+    /// <returns></returns>
+    public static SStatData StatMultiply(SStatData statData, float multyply)
+    {
+        // 레벨 배율 적용 스탯
+        statData.Attack *= multyply;
+        statData.Hp *= multyply;
+        statData.Magic *= multyply;
+        statData.Defense *= multyply;
+        statData.MagicDefense *= multyply;
+        statData.AttackSpeed *= multyply;
+
+        return statData;
+    }
+}
+
 
 public class CAllDataBase : PersistentSingleton<CAllDataBase>
 {
@@ -31,7 +100,6 @@ public class CAllDataBase : PersistentSingleton<CAllDataBase>
     public CDataBaseSO_Items Items => _items;
 
     #region public 메소드
-
     /// <summary>
     /// 검색할 데이터베이스 타입, ID, 레벨 입력시 스탯정보 out
     /// </summary>
@@ -78,67 +146,6 @@ public class CAllDataBase : PersistentSingleton<CAllDataBase>
         Debug.LogWarning($"{id} : 데이터 베이스에 없음");
         return false;
     }
-
-    
-    /// <summary>
-    /// 스탯 구조체 2가지의 합계를 반환
-    /// </summary>
-    /// <param name="stat1">더할 스탯 1</param>
-    /// <param name="stat2">더할 스탯 2</param>
-    /// <returns></returns>
-    public SStatData StatPlus(SStatData stat1, SStatData stat2)
-    {
-        SStatData stat = default;
-
-        // 배율 적용 스탯
-        stat.Attack = stat1.Attack + stat2.Attack;
-        stat.Hp = stat1.Hp + stat2.Hp;
-        stat.Magic = stat1.Magic + stat2.Magic;
-        stat.Defense = stat1.Defense + stat2.Defense;
-        stat.MagicDefense = stat1.MagicDefense + stat2.MagicDefense;
-        stat.AttackSpeed = stat1.AttackSpeed + stat2.AttackSpeed;
-
-        // 배율 미적용 스탯
-        stat.AttackRange = stat1.AttackRange + stat2.AttackRange;
-        stat.MoveSpeed = stat1.MoveSpeed + stat2.MoveSpeed;
-        stat.MpMax = Mathf.Max(stat1.MpMax, stat2.MpMax);
-        stat.MpStart = stat1.MpStart + stat2.MpStart;
-        stat.MpRegen = stat1.MpRegen + stat2.MpRegen;
-
-        return stat;
-    }
-    
-
-    /// <summary>
-    /// 스탯에 아이템 배율 적용 
-    /// 계산식 스탯 + (스탯 * 아이템배율)
-    /// </summary>
-    /// <param name="stat">캐릭터 스탯</param>
-    /// <param name="item">아이템 배율 0이상</param>
-    /// <returns></returns>
-    public SStatData ItemStatAply(SStatData stat, SStatData item)
-    {
-        // 레벨 배율 적용 스탯
-        stat.Attack += stat.Attack * item.Attack;
-        stat.Hp += stat.Hp * item.Hp;
-        stat.Magic += stat.Magic * item.Magic;
-        stat.AttackSpeed += stat.AttackSpeed * item.AttackSpeed;
-
-        return stat;
-    }
-
-    public SStatData GetMultiplyLevel(SStatData statData, float multyply)
-    {
-        // 레벨 배율 적용 스탯
-        statData.Attack *= multyply;
-        statData.Hp *= multyply;
-        statData.Magic *= multyply;
-        statData.Defense *= multyply;
-        statData.MagicDefense *= multyply;
-        statData.AttackSpeed *= multyply;
-
-        return statData;
-    }
     #endregion
 
 
@@ -149,7 +156,7 @@ public class CAllDataBase : PersistentSingleton<CAllDataBase>
 
         for (int i = 0; i < level - 1; i++)
         {
-            GetMultiplyLevel(stat, enemy.Multiply);
+            CStatCalculator.StatMultiply(stat, enemy.Multiply);
         }
 
         return stat;
@@ -161,7 +168,7 @@ public class CAllDataBase : PersistentSingleton<CAllDataBase>
 
         for (int i = 0; i < level - 1; i++)
         {
-            GetMultiplyLevel(stat, player.Multiply);
+            CStatCalculator.StatMultiply(stat, player.Multiply);
         }
 
         return stat;
@@ -173,7 +180,7 @@ public class CAllDataBase : PersistentSingleton<CAllDataBase>
 
         for (int i = 0; i < level - 1; i++)
         {
-            GetMultiplyLevel(stat, item.Multiply);
+            CStatCalculator.StatMultiply(stat, item.Multiply);
         }
 
         return stat;

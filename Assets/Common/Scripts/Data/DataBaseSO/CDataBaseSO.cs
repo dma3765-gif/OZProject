@@ -23,6 +23,12 @@ public class CDataBaseSO<T> : ScriptableObject, ISerializationCallbackReceiver w
     /// <returns></returns>
     public bool TryGetData(string id, out T data)
     {
+        if (string.IsNullOrWhiteSpace(id))
+        {
+            data = null;
+            return false;
+        }
+
         // 리턴 하기 전에 확인
         EnsureLookup();
 

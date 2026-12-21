@@ -3520,7 +3520,7 @@ SpriteRenderer:
   m_Size: {x: 12.36, y: 5.45}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!4 &516835468
@@ -3960,7 +3960,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -4832,7 +4832,7 @@ SpriteRenderer:
   m_Size: {x: 12.36, y: 5.45}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!4 &757456968
@@ -13145,10 +13145,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _itemPrefab: {fileID: 3158204967381520694, guid: c80ed966a3fe4b9c9f8c044312b61a7c, type: 3}
   _maxItemLevel: 3
-  _moveSfxId: 
-  _swapSfxId: 
-  _mergeSfxId: 
-  _equipSfxId: 
   _logDrop: 1
 --- !u!4 &324118185089003729
 Transform:
@@ -13279,7 +13275,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!114 &1113261678645370839
@@ -13375,9 +13371,6 @@ MonoBehaviour:
   _maxLevel: 6
   _defaultHeroPrefab: {fileID: 4968938875973855030, guid: f5fe235386909ee41a993633d663bf7a, type: 3}
   _usePool: 1
-  _moveSfxId: 
-  _swapSfxId: 
-  _mergeSfxId: 
   _logDrop: 1
 --- !u!114 &1228527821019230425
 MonoBehaviour:
@@ -13479,7 +13472,7 @@ MonoBehaviour:
   _battle: {fileID: 2779124468315116197}
   _shopPanel: {fileID: 0}
   _demonProposalPanel: {fileID: 0}
-  _demonProposalChance: 1
+  _demonProposalChance: 0.35
   _testStage: {fileID: 11400000, guid: b75f83f47c4e7dd429122d38b5927381, type: 2}
   _converter:
     _monsterStartX: 5
@@ -13602,6 +13595,7 @@ GameObject:
   - component: {fileID: 1991514671690964185}
   - component: {fileID: 1616151835880389503}
   - component: {fileID: 3419581782978395060}
+  - component: {fileID: 6809054294726878269}
   m_Layer: 0
   m_Name: BattleManager
   m_TagString: Untagged
@@ -13623,6 +13617,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _monsterArea: {fileID: 1191972200169014416}
   _defaultMonsterPrefab: {fileID: 2381946605127734651, guid: 22a67d5a06e340f2a0f978e35f8dba50, type: 3}
+  _demonEffect: {fileID: 0}
   _usePool: 1
   _logWave: 1
 --- !u!1 &2032622659657229167
@@ -13901,6 +13896,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   _seller: {fileID: 7449742538138318311}
+  _itemBoard: {fileID: 0}
 --- !u!114 &5823091746205531847
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13949,3 +13945,18 @@ SceneRoots:
   - {fileID: 431065042552988981}
   - {fileID: 349533681605101626}
   - {fileID: 3367744273216999918}
+--- !u!114 &6809054294726878269
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1943326077021538863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e575be4a9df40d2b3c1fc085b0ac393, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _startSfxId: BattleStart
+  _victorySfxId: BattleVictory
+  _defeatSfxId: BattleDefeat

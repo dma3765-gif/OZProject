@@ -35,6 +35,12 @@ public abstract class CBattleUnitBase : MonoBehaviour
     // 칸 사이를 이동 중인지 (걷기 애니메이션 등)
     public bool IsMoving => _isMoving;
 
+    // 기절 중인지 (이동 / 공격 / 스킬 정지)
+    public bool IsStunned => _status.IsStunned;
+
+    // 남은 보호막 (피해를 체력보다 먼저 받는다)
+    public int Shield => _status.Shield;
+
     // 이동 중인 방향 (출발 → 도착, 이동 중이 아니면 마지막 이동 방향)
     public Vector3 MoveDirection => _moveTo - _moveFrom;
 
@@ -56,11 +62,17 @@ public abstract class CBattleUnitBase : MonoBehaviour
     // 이동 속도 (초당 칸 수)
     public float MoveSpeed => Stat.MoveSpeed;
 
+    // 앞쪽 방향 (x 부호, 영웅 +1). 0 이면 방향 구분 없이 사방을 공격 (몬스터)
+    protected virtual int ForwardX => 0;
+
     // 사망했을 때
     public event Action<CBattleUnitBase> OnDied;
 
     // 체력이 바뀌었을 때 (현재, 최대)
     public event Action<int, int> OnHpChanged;
+
+    // 체력이 깎였을 때 (보호막을 뺀 실제 피해량) → 피격음 / 연출
+    public event Action<int> OnDamaged;
 
     // 공격했을 때 (공격 대상) → 공격 애니메이션 등
     public event Action<CBattleUnitBase> OnAttacked;
@@ -69,6 +81,9 @@ public abstract class CBattleUnitBase : MonoBehaviour
     private Vector2Int _cell;
     private int _hp;
     private float _attackTimer;
+
+    // 기절 / 보호막
+    private readonly CUnitStatusEffects _status = new CUnitStatusEffects();
 
     private bool _isMoving;
     private Vector3 _moveFrom;
@@ -85,6 +100,7 @@ public abstract class CBattleUnitBase : MonoBehaviour
         _hp = MaxHp;
         _attackTimer = 0f;
         _isMoving = false;
+        _status.Clear();
 
         _field.SetUnit(_cell, this);
         transform.position = _field.CellToWorld(_cell);
@@ -116,13 +132,21 @@ public abstract class CBattleUnitBase : MonoBehaviour
             return;
         }
 
-        _attackTimer -= deltaTime;
+        _status.Tick(deltaTime);
 
         if (_isMoving)
         {
             TickMove(deltaTime);
             return;
         }
+
+        // 기절 중에는 공격 쿨타임도 멈춘다
+        if (IsStunned)
+        {
+            return;
+        }
+
+        _attackTimer -= deltaTime;
 
         T target = FindNearest(enemies);
 
@@ -150,7 +174,16 @@ public abstract class CBattleUnitBase : MonoBehaviour
             return;
         }
 
+        // 보호막이 먼저 막는다
+        damage = _status.AbsorbDamage(damage);
+
+        if (damage <= 0)
+        {
+            return;
+        }
+
         _hp = Mathf.Max(0, _hp - damage);
+        OnDamaged?.Invoke(damage);
         OnHpChanged?.Invoke(_hp, MaxHp);
 
         if (!IsDead)
@@ -163,12 +196,63 @@ public abstract class CBattleUnitBase : MonoBehaviour
     }
 
     /// <summary>
-    /// 칸 거리 기준으로 가장 가까운 살아 있는 적을 찾는다.
+    /// 체력을 회복한다. (최대 체력까지)
+    /// </summary>
+    public void Heal(int amount)
+    {
+        if (IsDead || amount <= 0 || _hp >= MaxHp)
+        {
+            return;
+        }
+
+        _hp = Mathf.Min(MaxHp, _hp + amount);
+        OnHpChanged?.Invoke(_hp, MaxHp);
+    }
+
+    /// <summary>
+    /// 보호막을 준다. (겹쳐 쌓이지 않고 큰 값 / 새 시간)
+    /// </summary>
+    public void AddShield(int amount, float seconds)
+    {
+        if (IsDead)
+        {
+            return;
+        }
+
+        _status.AddShield(amount, seconds);
+    }
+
+    /// <summary>
+    /// 기절시킨다. 이미 기절 중이면 남은 시간이 긴 쪽을 쓴다.
+    /// </summary>
+    public void ApplyStun(float seconds)
+    {
+        if (IsDead)
+        {
+            return;
+        }
+
+        _status.ApplyStun(seconds);
+    }
+
+    /// <summary>
+    /// 공격 / 스킬을 썼다고 알린다. (애니메이션 방향 등)
+    /// </summary>
+    protected void NotifyAttacked(CBattleUnitBase target)
+    {
+        OnAttacked?.Invoke(target);
+    }
+
+    /// <summary>
+    /// 칸 거리 기준으로 가장 가까운 살아 있는 적을 찾는다. 앞쪽(같은 줄 포함)에 적이 있으면 뒤쪽 적은 고르지 않는다.
+    /// ㄴ 앞쪽 적이 하나도 없을 때만 뒤쪽 적을 고른다 → 뒤로 빠진 적 때문에 전투가 멈추지 않게
     /// </summary>
     private T FindNearest<T>(IReadOnlyList<T> enemies) where T : CBattleUnitBase
     {
         T nearest = null;
         int bestSqr = int.MaxValue;
+        T nearestFront = null;
+        int bestFrontSqr = int.MaxValue;
 
         for (int i = 0; i < enemies.Count; i++)
         {
@@ -181,20 +265,33 @@ public abstract class CBattleUnitBase : MonoBehaviour
 
             int sqr = (enemy.Cell - _cell).sqrMagnitude;
 
-            if (sqr >= bestSqr)
+            if (!IsBehind(enemy) && sqr < bestFrontSqr)
             {
-                continue;
+                bestFrontSqr = sqr;
+                nearestFront = enemy;
             }
 
-            bestSqr = sqr;
-            nearest = enemy;
+            if (sqr < bestSqr)
+            {
+                bestSqr = sqr;
+                nearest = enemy;
+            }
         }
 
-        return nearest;
+        return nearestFront != null ? nearestFront : nearest;
+    }
+
+    /// <summary>
+    /// 대상이 내 뒤쪽 칸에 있는지 (앞쪽 방향이 없으면 항상 false)
+    /// </summary>
+    private bool IsBehind(CBattleUnitBase target)
+    {
+        return ForwardX != 0 && (target.Cell.x - _cell.x) * ForwardX < 0;
     }
 
     /// <summary>
     /// 사거리 판정. 대각선도 1칸으로 친다. (가로/세로 차이 중 큰 값)
+    /// ㄴ 영웅은 앞쪽 적을 먼저 고르므로 실제 사거리는 앞쪽 반 사각형 (뒤쪽은 앞쪽 적이 없을 때만)
     /// </summary>
     private bool IsInRange(CBattleUnitBase target)
     {
@@ -219,6 +316,15 @@ public abstract class CBattleUnitBase : MonoBehaviour
         // 대상이 죽기 전에 알린다 → 대상 위치로 방향을 잡을 수 있게
         OnAttacked?.Invoke(target);
         target.TakeDamage(Attack);
+        OnBasicAttack();
+    }
+
+    /// <summary>
+    /// 기본 공격을 한 직후 (영웅: 마나 획득)
+    /// </summary>
+    protected virtual void OnBasicAttack()
+    {
+        // Do Nothing
     }
 
     /// <summary>

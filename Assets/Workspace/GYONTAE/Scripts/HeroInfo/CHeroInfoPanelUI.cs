@@ -13,6 +13,9 @@ public class CHeroInfoPanelUI : MonoBehaviour
     // 판매 버튼 클릭 → 실제 판매는 창을 연 쪽(CBattleHeroInfoOpener)이 처리
     public event Action OnSellClicked;
 
+    // 아이템 빼기 버튼 클릭 (슬롯 번호) → 실제 해제는 창을 연 쪽이 처리
+    public event Action<int> OnUnequipClicked;
+
     [Header("머리")]
     [SerializeField] private TMP_Text _levelText;
     [SerializeField] private TMP_Text _nameText;
@@ -23,13 +26,15 @@ public class CHeroInfoPanelUI : MonoBehaviour
     [SerializeField] private TMP_Text _magicText;
     [SerializeField] private TMP_Text _attackSpeedText;
     [SerializeField] private TMP_Text _hpText;
-    [SerializeField] private GameObject _expRoot;      // 경험치 데이터가 없어 지금은 숨김
 
     [Header("스킬")]
     [SerializeField] private Image _skillIcon;
     [SerializeField] private TMP_Text _skillNameText;
     [SerializeField] private TMP_Text _tierText;
     [SerializeField] private TMP_Text _descriptionText;
+
+    // 설명이 상자보다 길면 스크롤로 내려 본다
+    [SerializeField] private ScrollRect _descriptionScroll;
 
     [Header("장착 아이템")]
     [SerializeField] private GameObject _itemRoot;              // 아이템 목록 전체 (장착 아이템이 없으면 숨김)
@@ -48,10 +53,18 @@ public class CHeroInfoPanelUI : MonoBehaviour
     [SerializeField] private string _noSkillLabel = "스킬 없음";
 
     /// <summary>
-    /// 닫기 / 판매 버튼을 연결한다.
+    /// 닫기 / 판매 / 아이템 빼기 버튼을 연결한다.
     /// </summary>
     private void OnEnable()
     {
+        for (int i = 0; _itemRows != null && i < _itemRows.Length; i++)
+        {
+            if (_itemRows[i] != null)
+            {
+                _itemRows[i].OnUnequipClicked += HandleRowUnequip;
+            }
+        }
+
         if (_closeButton != null)
         {
             _closeButton.onClick.AddListener(Hide);
@@ -64,10 +77,18 @@ public class CHeroInfoPanelUI : MonoBehaviour
     }
 
     /// <summary>
-    /// 닫기 / 판매 버튼 연결을 해제한다.
+    /// 닫기 / 판매 / 아이템 빼기 버튼 연결을 해제한다.
     /// </summary>
     private void OnDisable()
     {
+        for (int i = 0; _itemRows != null && i < _itemRows.Length; i++)
+        {
+            if (_itemRows[i] != null)
+            {
+                _itemRows[i].OnUnequipClicked -= HandleRowUnequip;
+            }
+        }
+
         if (_closeButton != null)
         {
             _closeButton.onClick.RemoveListener(Hide);
@@ -91,14 +112,14 @@ public class CHeroInfoPanelUI : MonoBehaviour
 
         Open();
         ShowBase(data, _level, data.StatData);
-        ShowItems(null);
+        ShowItems(null, false);
         SetSell(false, false, 0);
     }
 
     /// <summary>
-    /// 보드 위 영웅으로 창을 연다. (전투 씬 — 레벨 / 아이템 적용 스탯, 장착 아이템, 판매 버튼)
+    /// 보드 위 영웅으로 창을 연다. (전투 씬 — 레벨 / 아이템 적용 스탯, 장착 아이템 + 빼기, 판매 버튼)
     /// </summary>
-    public void ShowHero(CHero hero, SStatData stat, bool canSell, int sellPrice)
+    public void ShowHero(CHero hero, SStatData stat, bool canSell, int sellPrice, bool canUnequip)
     {
         if (hero == null || hero.Data == null)
         {
@@ -107,7 +128,7 @@ public class CHeroInfoPanelUI : MonoBehaviour
 
         Open();
         ShowBase(hero.Data, hero.Level, stat);
-        ShowItems(hero.GetComponent<CHeroItemSlots>());
+        ShowItems(hero.GetComponent<CHeroItemSlots>(), canUnequip);
         SetSell(true, canSell, sellPrice);
     }
 
@@ -146,18 +167,13 @@ public class CHeroInfoPanelUI : MonoBehaviour
             _portrait.enabled = data.Sprite != null;
         }
 
-        if (_expRoot != null)
-        {
-            _expRoot.SetActive(false);
-        }
-
-        ShowSkill(data, level, stat.Magic);
+        ShowSkill(data, level, stat);
     }
 
     /// <summary>
     /// 스킬 이름 / 티어 / 설명을 채운다. 스킬이 없으면 없음 표시
     /// </summary>
-    private void ShowSkill(CDataSO_Object_Player data, int level, float magic)
+    private void ShowSkill(CDataSO_Object_Player data, int level, SStatData stat)
     {
         CDataSO_Object_Skill skill = data.Skill;
 
@@ -172,19 +188,40 @@ public class CHeroInfoPanelUI : MonoBehaviour
         {
             SetText(_skillNameText, _noSkillLabel);
             SetText(_tierText, "");
-            SetText(_descriptionText, "");
+            ShowDescription("");
             return;
         }
 
         SetText(_skillNameText, skill.DisplayName);
         SetText(_tierText, $"{level}티어");
-        SetText(_descriptionText, CSkillDescription.Build(skill, magic, level));
+        ShowDescription(CSkillDescription.Build(skill, stat, level));
+    }
+
+    /// <summary>
+    /// 스킬 설명을 채운다. 내용이 바뀌었을 때만 스크롤을 맨 위로 되돌린다. (같은 영웅 갱신 중에는 보던 위치 유지)
+    /// </summary>
+    private void ShowDescription(string text)
+    {
+        if (_descriptionText != null && _descriptionText.text == text)
+        {
+            return;
+        }
+
+        SetText(_descriptionText, text);
+
+        if (_descriptionScroll == null || _descriptionScroll.content == null)
+        {
+            return;
+        }
+
+        _descriptionScroll.StopMovement();
+        _descriptionScroll.content.anchoredPosition = Vector2.zero;
     }
 
     /// <summary>
     /// 장착 아이템을 슬롯 순서대로 한 줄씩 채운다. 하나도 없으면 목록을 숨긴다.
     /// </summary>
-    private void ShowItems(CHeroItemSlots slots)
+    private void ShowItems(CHeroItemSlots slots, bool canUnequip)
     {
         int shown = 0;
 
@@ -205,7 +242,7 @@ public class CHeroInfoPanelUI : MonoBehaviour
                     continue;
                 }
 
-                _itemRows[i].Show(item);
+                _itemRows[i].Show(item, canUnequip);
                 shown++;
             }
         }
@@ -237,6 +274,19 @@ public class CHeroInfoPanelUI : MonoBehaviour
     private void HandleSellButton()
     {
         OnSellClicked?.Invoke();
+    }
+
+    /// <summary>
+    /// 아이템 줄의 빼기 클릭을 슬롯 번호로 바꿔 밖으로 알린다. (줄 순서 = 슬롯 순서)
+    /// </summary>
+    private void HandleRowUnequip(CHeroInfoItemRowUI row)
+    {
+        int index = Array.IndexOf(_itemRows, row);
+
+        if (index >= 0)
+        {
+            OnUnequipClicked?.Invoke(index);
+        }
     }
 
     /// <summary>
