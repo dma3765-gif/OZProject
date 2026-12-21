@@ -211,6 +211,11 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
 
     public void SetClearStage(int clearStage)
     {
+        if (_saveInfo.ClearStage > clearStage)
+        {
+            return;
+        }
+
         _isDirty = true;
         _saveInfo.ClearStage = clearStage;
     }
