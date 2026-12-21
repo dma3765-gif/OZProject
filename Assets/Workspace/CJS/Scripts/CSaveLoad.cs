@@ -15,7 +15,6 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
         public float VolumeBG;
         public float VolumeFX;
         public SSlotPoint[] SlotPoint;
-        public int[] SlotLevels = new int[SlotUpgradeCount];   // 슬롯강화 레벨 (ESlotUpgradeType 순서: 체력 / 공격력 / 주문력 / 공격속도)
 
         /// <summary>
         /// 초기값으로 변수 초기화
@@ -28,7 +27,6 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
             VolumeBG = 1;
             VolumeFX = 1;
             SlotPoint = new SSlotPoint[4];
-            SlotLevels = new int[SlotUpgradeCount];
         }
     }
     #endregion
