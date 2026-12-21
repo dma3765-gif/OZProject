@@ -14,7 +14,7 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
         public string[] SelectHeros;
         public float VolumeBG;
         public float VolumeFX;
-        // TODO : 슬롯 강화 저장 추가
+        public int[] SlotLevels = new int[SlotUpgradeCount];   // 슬롯강화 레벨 (ESlotUpgradeType 순서: 체력 / 공격력 / 주문력 / 공격속도)
 
         /// <summary>
         /// 초기값으로 변수 초기화
@@ -26,13 +26,14 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
             SelectHeros = new string[4];
             VolumeBG = 1;
             VolumeFX = 1;
-            // TODO : 슬롯 강화 저장 추가
+            SlotLevels = new int[SlotUpgradeCount];
         }
     }
     #endregion
 
     #region 상수
     private const string FileName = "GameSave.json";
+    public const int SlotUpgradeCount = 4;
     #endregion
 
     #region 내부 변수
@@ -188,6 +189,47 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
             _saveInfo.SelectHeros = heros;
             OnChangedHeros?.Invoke(heros);
         }
+    }
+
+    /// <summary>
+    /// 슬롯강화 레벨 (번호가 범위 밖이거나 옛 세이브라 값이 없으면 0)
+    /// </summary>
+    /// <param name="index"></param>
+    public int GetSlotLevel(int index)
+    {
+        int[] levels = _saveInfo.SlotLevels;
+        return levels != null && index >= 0 && index < levels.Length ? levels[index] : 0;
+    }
+
+    /// <summary>
+    /// 저장할 슬롯강화 레벨 설정 (0 이상)
+    /// </summary>
+    /// <param name="index"></param>
+    /// <param name="level"></param>
+    public void SetSlotLevel(int index, int level)
+    {
+        if (index < 0 || index >= SlotUpgradeCount)
+        {
+            return;
+        }
+
+        // 슬롯강화 이전에 만든 세이브 → 배열이 없거나 짧을 수 있다
+        if (_saveInfo.SlotLevels == null || _saveInfo.SlotLevels.Length < SlotUpgradeCount)
+        {
+            int[] levels = new int[SlotUpgradeCount];
+
+            if (_saveInfo.SlotLevels != null)
+            {
+                Array.Copy(_saveInfo.SlotLevels, levels, _saveInfo.SlotLevels.Length);
+            }
+
+            _saveInfo.SlotLevels = levels;
+        }
+
+        _isDirty = true;
+        level = Mathf.Max(0, level);
+        Debug.Log($"슬롯강화 {index} : {_saveInfo.SlotLevels[index]} → {level}");
+        _saveInfo.SlotLevels[index] = level;
     }
 
     /// <summary>

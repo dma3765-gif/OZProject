@@ -40,12 +40,13 @@ public class CMonster : CBattleUnitBase
 
     /// <summary>
     /// 생성 직후 데이터 / 레벨 / 스프라이트를 넣고 전투 그리드에 올린다. (풀 재사용 대비)
+    /// ㄴ statRatio : 레벨 스탯에 곱할 비율 보너스 (악마의 제안 체력 / 공격력 증가, 0.2 = 20%)
     /// </summary>
-    public void Init(CDataSO_Object_Enemy data, int level, CBattleField field, Vector2Int cell)
+    public void Init(CDataSO_Object_Enemy data, int level, CBattleField field, Vector2Int cell, SStatData statRatio)
     {
         _data = data;
         _level = Mathf.Max(1, level);
-        _stat = CLevelStat.Apply(data.StatData, data.Multiply, _level);
+        _stat = CLevelStat.ApplyRatio(CLevelStat.Apply(data.StatData, data.Multiply, _level), statRatio);
 
         if (_renderer != null)
         {

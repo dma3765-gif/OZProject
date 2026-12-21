@@ -1,29 +1,63 @@
+using System;
 using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// 정보창의 장착 아이템 한 줄. 아이콘 / 이름 / 티어 / 스탯 보너스(%)를 표시한다.
+/// 정보창의 장착 아이템 한 줄. 아이콘 / 이름 / 티어 / 스탯 보너스(%)와 빼기 버튼을 표시한다.
 /// ㄴ 보너스 값은 전투 계산(CHeroCombat)과 같게 아이템 스탯에 레벨 배율을 적용한 비율이다.
 /// </summary>
 public class CHeroInfoItemRowUI : MonoBehaviour
 {
+    // 빼기 버튼 클릭 → 실제 해제는 정보창을 연 쪽이 처리
+    public event Action<CHeroInfoItemRowUI> OnUnequipClicked;
+
     [Header("표시")]
     [SerializeField] private Image _icon;
     [SerializeField] private TMP_Text _nameText;
     [SerializeField] private TMP_Text _tierText;
     [SerializeField] private TMP_Text _statText;
 
+    [Header("빼기")]
+    [SerializeField] private Button _unequipButton;
+
     // 보너스 문구 조립용 → 매번 새로 만들지 않게
     private readonly StringBuilder _builder = new StringBuilder();
 
     /// <summary>
-    /// 아이템 정보를 채우고 줄을 켠다.
+    /// 빼기 버튼을 연결한다.
     /// </summary>
-    public void Show(CItem item)
+    private void OnEnable()
+    {
+        if (_unequipButton != null)
+        {
+            _unequipButton.onClick.AddListener(HandleUnequipButton);
+        }
+    }
+
+    /// <summary>
+    /// 빼기 버튼 연결을 해제한다.
+    /// </summary>
+    private void OnDisable()
+    {
+        if (_unequipButton != null)
+        {
+            _unequipButton.onClick.RemoveListener(HandleUnequipButton);
+        }
+    }
+
+    /// <summary>
+    /// 아이템 정보를 채우고 줄을 켠다. canUnequip 이 false 면 빼기 버튼을 누를 수 없다.
+    /// </summary>
+    public void Show(CItem item, bool canUnequip)
     {
         gameObject.SetActive(true);
+
+        if (_unequipButton != null)
+        {
+            _unequipButton.interactable = canUnequip;
+        }
 
         CDataSO_Object_Item data = item.Data;
 
@@ -45,6 +79,14 @@ public class CHeroInfoItemRowUI : MonoBehaviour
     public void Clear()
     {
         gameObject.SetActive(false);
+    }
+
+    /// <summary>
+    /// 빼기 버튼 클릭을 밖으로 알린다.
+    /// </summary>
+    private void HandleUnequipButton()
+    {
+        OnUnequipClicked?.Invoke(this);
     }
 
     /// <summary>

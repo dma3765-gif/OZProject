@@ -11,16 +11,28 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cbadce9954024ed796775cbff2ecf6d1, type: 3}
   m_Name: SOSkill_AreaDamage
-  m_EditorClassIdentifier:
-  _displayName: "Ã»·æÂü"
+  m_EditorClassIdentifier: 
+  _displayName: "\uC5D0\uB108\uC9C0 \uD30C\uB3D9"
   _effect: 1
   _intervalSeconds: 5
   _forwardRange: 3
-  _areaRadius: 0
+  _areaRadius: 1
   _durationSeconds: 0
-  _bonusPowerByStar: [10, 15, 20, 25, 30, 35]
+  _bonusPowerByStar:
+  - 10
+  - 15
+  - 23
+  - 34
+  - 51
+  - 76
   _castsToEvolve: 3
-  _evolvedDisplayName: "Ã»·æÂü 2½Ä"
-  _evolvedMultiplierByStar: [2.5, 3, 3.5, 4, 4.5, 5]
-  _evolvedForwardRange: 3
-  _evolvedAreaRadius: 1
+  _evolvedDisplayName: "\uC5D0\uB108\uC9C0 \uD30C\uB3D9"
+  _evolvedMultiplierByStar:
+  - 1.5
+  - 1.5
+  - 1.75
+  - 1.75
+  - 2
+  - 2
+  _evolvedForwardRange: 4
+  _evolvedAreaRadius: 2

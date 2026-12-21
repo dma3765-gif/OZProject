@@ -243,6 +243,14 @@ public class CBattleManager : MonoBehaviour
                 continue;
             }
 
+            _heroes[i].TickSkill(deltaTime, monsters, _heroes);
+
+            // 스킬로 몬스터 / 영웅 목록이 바뀌었을 수 있다
+            if (i >= _heroes.Count)
+            {
+                continue;
+            }
+
             _heroes[i].TickCombat(deltaTime, monsters);
         }
 

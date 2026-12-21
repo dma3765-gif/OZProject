@@ -19,6 +19,8 @@ public sealed class CBattleDemonEffectStatus : MonoBehaviour
     public bool HasActiveEffect => _remainingTurns > 0;
     public int RemainingTurns => _remainingTurns;
     public string EffectDescription => _effectDescription;
+    // 지금 적용 중인 위험 (효과가 없으면 default) → 몬스터 소환(CWaveSpawner)이 읽어서 적용
+    public SRolledRisk ActiveRisk => _activeRisk;
 
     #endregion
 
@@ -31,6 +33,7 @@ public sealed class CBattleDemonEffectStatus : MonoBehaviour
     #region 내부 변수
 
     private string _effectDescription = string.Empty;
+    private SRolledRisk _activeRisk;
     private int _remainingTurns;
 
     #endregion
@@ -73,6 +76,7 @@ public sealed class CBattleDemonEffectStatus : MonoBehaviour
     public void ApplyEffect(SRolledRisk risk, int durationTurns)
     {
         _effectDescription = BuildEffectDescription(risk);
+        _activeRisk = risk;
         _remainingTurns = Mathf.Max(0, durationTurns);
         RenderEffect();
     }
@@ -83,6 +87,7 @@ public sealed class CBattleDemonEffectStatus : MonoBehaviour
     public void ClearEffect()
     {
         _effectDescription = string.Empty;
+        _activeRisk = default;
         _remainingTurns = 0;
         RenderEffect();
     }
@@ -102,6 +107,7 @@ public sealed class CBattleDemonEffectStatus : MonoBehaviour
         if (_remainingTurns == 0)
         {
             _effectDescription = string.Empty;
+            _activeRisk = default;
         }
 
         RenderEffect();
