@@ -25,3 +25,66 @@ MonoBehaviour:
   - _id: BattleShopOpen
     _type: 1
     _clip: {fileID: 8300000, guid: a759de67524e5b046979cbe738930435, type: 3}
+  - _id: BattleDragStartHero
+    _type: 1
+    _clip: {fileID: 8300000, guid: fce230cd593f8144da256eb00a932a6c, type: 3}
+  - _id: BattleDropHero
+    _type: 1
+    _clip: {fileID: 8300000, guid: 7e5dc519eec74534d9b59f695bcc3284, type: 3}
+  - _id: BattleEnterField
+    _type: 1
+    _clip: {fileID: 8300000, guid: 52a4f775212af604c96d395d842f1501, type: 3}
+  - _id: BattleMergeHero_Bronze
+    _type: 1
+    _clip: {fileID: 8300000, guid: baa0a90e9b5210d46905dc9e6748f2eb, type: 3}
+  - _id: BattleMergeHero_Silver
+    _type: 1
+    _clip: {fileID: 8300000, guid: bee82bb1072888e4b94f0ac61c3e6c9d, type: 3}
+  - _id: BattleMergeHero_Gold
+    _type: 1
+    _clip: {fileID: 8300000, guid: 9c83e3d61006d7c40aa4b5dce48fb79d, type: 3}
+  - _id: BattleEquip_Bronze
+    _type: 1
+    _clip: {fileID: 8300000, guid: 4dfec25781fe55f4db7c598aaaf0d26c, type: 3}
+  - _id: BattleEquip_Silver
+    _type: 1
+    _clip: {fileID: 8300000, guid: 4774c8b8756c4f14aae79a3a2acc07fc, type: 3}
+  - _id: BattleEquip_Gold
+    _type: 1
+    _clip: {fileID: 8300000, guid: 9028fff0b11450f4fa971f68d062804b, type: 3}
+  - _id: BattleUnEquip
+    _type: 1
+    _clip: {fileID: 8300000, guid: 517186704239c86498e5a3f72c99aa64, type: 3}
+  - _id: BattleSellHero
+    _type: 1
+    _clip: {fileID: 8300000, guid: 031f3ae329e69d043a77a005e54c7902, type: 3}
+  - _id: BattleSummonHero
+    _type: 1
+    _clip: {fileID: 8300000, guid: 66fc54f670afdad499d880b75a7cddbd, type: 3}
+  - _id: BattleExpandFaction
+    _type: 1
+    _clip: {fileID: 8300000, guid: d359fd5e6fd0ba44aa64b3efcd331be6, type: 3}
+  - _id: BattleStart
+    _type: 1
+    _clip: {fileID: 8300000, guid: 330d0b6af58d14b48ac7c8e3d5a44194, type: 3}
+  - _id: BattleVictory
+    _type: 1
+    _clip: {fileID: 8300000, guid: 6583e14d1a02b4742a710f788be6d4d0, type: 3}
+  - _id: BattleDefeat
+    _type: 1
+    _clip: {fileID: 8300000, guid: e702d14dab3705a47bd320f179b8d501, type: 3}
+  - _id: Battle_Hit_01
+    _type: 1
+    _clip: {fileID: 8300000, guid: af8d7c67cf5244a4081270553f84a9c5, type: 3}
+  - _id: Battle_BeHit_01
+    _type: 1
+    _clip: {fileID: 8300000, guid: c32c4258ab0fffa42b8f5eface77c9e3, type: 3}
+  - _id: Hit_02
+    _type: 1
+    _clip: {fileID: 8300000, guid: a77beb27af19e7a44b21253a1299f588, type: 3}
+  - _id: Spawn
+    _type: 1
+    _clip: {fileID: 8300000, guid: d160bab5f3668294888a33b398577844, type: 3}
+  - _id: BattleDomonProposal
+    _type: 1
+    _clip: {fileID: 8300000, guid: 49082966357d85846ad417b8e2942aa3, type: 3}

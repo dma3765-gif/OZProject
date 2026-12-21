@@ -42,6 +42,11 @@ public interface IBoardServices
     void HideHighlight();
 
     /// <summary>
+    /// 영웅 / 아이템 드래그가 진행 중이라 잠금이 잡혀 있는지
+    /// </summary>
+    bool IsDragLocked { get; }
+
+    /// <summary>
     /// 드래그 잠금을 잡는다. 다른 드래그가 진행 중이면 false
     /// </summary>
     bool TryAcquireDragLock(object owner);

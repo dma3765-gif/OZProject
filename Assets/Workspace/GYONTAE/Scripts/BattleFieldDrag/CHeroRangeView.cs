@@ -206,12 +206,13 @@ public class CHeroRangeView : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     }
 
     /// <summary>
-    /// 공격 사거리 영역 (기준 칸에서의 칸 차이, 양 끝 포함)
+    /// 공격 사거리 영역 (기준 칸에서의 칸 차이, 양 끝 포함): 같은 열 ~ 앞쪽(+x) range 칸, 위아래 range 칸
+    /// ㄴ 영웅은 뒤쪽을 공격하지 않으므로 뒤쪽 반은 그리지 않는다
     /// </summary>
     private void GetAttackArea(out Vector2Int min, out Vector2Int max)
     {
         int range = Mathf.FloorToInt(_combat.GetPreviewAttackRange());
-        min = new Vector2Int(-range, -range);
+        min = new Vector2Int(0, -range);
         max = new Vector2Int(range, range);
     }
 
@@ -220,11 +221,7 @@ public class CHeroRangeView : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     /// </summary>
     private void GetSkillArea(out Vector2Int min, out Vector2Int max)
     {
-        CDataSO_Object_Skill skill = _hero.Data.Skill;
-        int forward = Mathf.Max(1, skill.ForwardRange);
-        int radius = Mathf.Max(0, skill.AreaRadius);
-
-        min = new Vector2Int(1, -radius);
-        max = new Vector2Int(forward, radius);
+        // 전투 발동과 같은 범위 규칙 (일반 스킬 기준)
+        CHeroSkillRule.GetArea(_hero.Data.Skill, false, out min, out max);
     }
 }

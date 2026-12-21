@@ -13,6 +13,9 @@ public class CHeroSeller : MonoBehaviour
     // 1레벨 영웅 판매 가격 (은화). 레벨이 1 오를 때마다 2배 → 합성에 들어간 영웅 수만큼
     [SerializeField] private int _baseSellPrice = 1;
 
+    [Header("효과음 (AudioManager SFX id, 비우면 재생 안 함)")]
+    [SerializeField] private string _sellSfxId = "BattleSellHero";
+
     [Header("디버그")]
     [SerializeField] private bool _logSell = true;
 
@@ -76,6 +79,7 @@ public class CHeroSeller : MonoBehaviour
         string id = hero.Data != null ? hero.Data.Id : hero.name;
 
         _board.RemoveHero(hero);
+        CSfxPlayer.Play(_sellSfxId);
 
         if (price > 0)
         {

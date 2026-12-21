@@ -27,6 +27,24 @@ public class CUnitHpBar : MonoBehaviour
     [SerializeField] private float _damageFollowSpeed = 1.5f;  // 초당 줄어드는 비율 (0 이면 연출 없음)
     [SerializeField] private bool _hideWhenFull = false;       // 체력이 가득이면 숨김
 
+    // 체력바 루트 (월드 단위 배율, 숨기면 자식도 같이 숨는다) → 마나바 등을 아래에 붙일 때 쓴다
+    public Transform Root => _root;
+
+    // 체력바 높이 (월드 단위)
+    public float Height => _size.y;
+
+    // 체력바 너비 (월드 단위)
+    public float Width => _size.x;
+
+    // 체력바 테두리 두께 (월드 단위)
+    public float Border => _border;
+
+    // 체력바 정렬 레이어 (유닛 그림과 같음)
+    public int SortingLayerId => _back.sortingLayerID;
+
+    // 체력바 정렬 순서 시작값
+    public int SortingOrder => BarSortingOrder;
+
     private CBattleUnitBase _unit;
     private Transform _root;
     private SpriteRenderer _back;
@@ -200,24 +218,9 @@ public class CUnitHpBar : MonoBehaviour
         _root = root.transform;
         _root.SetParent(transform, false);
 
-        _back = CreateRenderer("Back", _backColor, BarSortingOrder);
-        _damage = CreateRenderer("Damage", _damageColor, BarSortingOrder + 1);
-        _fill = CreateRenderer("Fill", _fillColor, BarSortingOrder + 2);
-    }
-
-    /// <summary>
-    /// 흰색 사각형 렌더러 하나를 만든다.
-    /// </summary>
-    private SpriteRenderer CreateRenderer(string objectName, Color color, int order)
-    {
-        GameObject go = new GameObject(objectName);
-        go.transform.SetParent(_root, false);
-
-        SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
-        sr.sprite = CSquareSprite.Sprite;
-        sr.color = color;
-        sr.sortingOrder = order;
-        return sr;
+        _back = CSquareSprite.CreateRenderer(_root, "Back", _backColor, BarSortingOrder);
+        _damage = CSquareSprite.CreateRenderer(_root, "Damage", _damageColor, BarSortingOrder + 1);
+        _fill = CSquareSprite.CreateRenderer(_root, "Fill", _fillColor, BarSortingOrder + 2);
     }
 
     /// <summary>
