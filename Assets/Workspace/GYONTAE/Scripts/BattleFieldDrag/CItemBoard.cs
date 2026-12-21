@@ -24,11 +24,15 @@ public class CItemBoard : MonoBehaviour
     [SerializeField] private CItem _itemPrefab;
     [SerializeField] private int _maxItemLevel = 3;    // 아이템 스프라이트가 동 / 은 / 금 3단계
 
-    [Header("효과음 (CAudioManager SFX id, 비우면 재생 안 함)")]
-    [SerializeField] private string _moveSfxId = "";
-    [SerializeField] private string _swapSfxId = "";
-    [SerializeField] private string _mergeSfxId = "";
-    [SerializeField] private string _equipSfxId = "";
+    [Header("효과음 (AudioManager SFX id, 비우면 재생 안 함)")]
+    [SerializeField] private string _dragStartSfxId = "BattleDragStartHero";
+    [SerializeField] private string _moveSfxId = "BattleDropHero";
+    [SerializeField] private string _swapSfxId = "BattleDropHero";
+    [SerializeField] private string _unequipSfxId = "BattleUnEquip";
+
+    // 아이템 레벨별 (0번 = 1레벨): 동 / 은 / 금. 합성은 결과 레벨, 장착은 장착한 아이템 레벨
+    [SerializeField] private string[] _mergeSfxIds = { "BattleEquip_Bronze", "BattleEquip_Silver", "BattleEquip_Gold" };
+    [SerializeField] private string[] _equipSfxIds = { "BattleEquip_Bronze", "BattleEquip_Silver", "BattleEquip_Gold" };
 
     [Header("디버그")]
     [SerializeField] private bool _logDrop = true;
@@ -143,6 +147,50 @@ public class CItemBoard : MonoBehaviour
     }
 
     /// <summary>
+    /// 장착 중인 아이템을 대기석으로 뺄 수 있는지 (드래그 중 / 전투 중 필드 영웅 / 대기석 가득 → false)
+    /// </summary>
+    public bool CanUnequipToBench(CItem item)
+    {
+        // 영웅 / 아이템을 드래그 중이면 하지 않는다
+        if (item == null || !item.IsEquipped || _board == null || _board.BenchGrid == null || _board.IsDragLocked)
+        {
+            return false;
+        }
+
+        // 전투 중에는 필드 영웅의 아이템을 뺄 수 없다 (드래그와 같은 규칙)
+        if (_board.IsBattle && _board.IsOnField(item.Owner))
+        {
+            return false;
+        }
+
+        return _board.BenchGrid.TryFindEmptyCell(out _);
+    }
+
+    /// <summary>
+    /// 장착 중인 아이템을 영웅 슬롯에서 빼서 대기석 빈 칸에 놓는다. (영웅 정보창의 빼기 버튼)
+    /// </summary>
+    public bool TryUnequipToBench(CItem item)
+    {
+        if (!CanUnequipToBench(item))
+        {
+            return false;
+        }
+
+        _board.BenchGrid.TryFindEmptyCell(out Vector2Int cell);
+
+        DetachItem(item);
+        _board.BenchGrid.SetItem(cell, item);
+        CSfxPlayer.Play(_unequipSfxId);
+
+        if (_logDrop)
+        {
+            Debug.Log($"[CItemBoard] 아이템 {item.Data.Id} Lv{item.Level} → 대기석으로 해제");
+        }
+
+        return true;
+    }
+
+    /// <summary>
     /// 아이템 드래그를 시작할 수 있으면 시작한다. (대기석 / 영웅 슬롯 모두)
     /// </summary>
     public bool TryBeginItemDrag(CItem item)
@@ -171,6 +219,7 @@ public class CItemBoard : MonoBehaviour
 
         _draggingItem = item;
         item.SetDragging(true);
+        CSfxPlayer.Play(_dragStartSfxId);
         return true;
     }
 
@@ -316,14 +365,14 @@ public class CItemBoard : MonoBehaviour
                 DetachItem(item);
                 CItem merged = hero != null ? MergeIntoHero(item, hero) : MergeIntoItem(item, other);
 
-                CSfxPlayer.Play(_mergeSfxId);
+                CSfxPlayer.PlayByStep(_mergeSfxIds, merged != null ? merged.Level - 1 : 0);
                 OnItemMerged?.Invoke(merged);
                 break;
 
             case EDropResult.Equip:
                 DetachItem(item);
                 hero.GetComponent<CHeroItemSlots>().TryEquip(item);
-                CSfxPlayer.Play(_equipSfxId);
+                CSfxPlayer.PlayByStep(_equipSfxIds, item.Level - 1);
                 OnItemEquipped?.Invoke(item, hero);
                 break;
 

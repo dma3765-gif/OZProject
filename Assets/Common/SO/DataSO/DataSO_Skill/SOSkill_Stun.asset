@@ -11,16 +11,28 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cbadce9954024ed796775cbff2ecf6d1, type: 3}
   m_Name: SOSkill_Stun
-  m_EditorClassIdentifier:
-  _displayName: "Ãæ°ÝÅº"
+  m_EditorClassIdentifier: 
+  _displayName: "\uAC15\uD0C0"
   _effect: 2
-  _intervalSeconds: 5
-  _forwardRange: 4
-  _areaRadius: 0
+  _intervalSeconds: 6
+  _forwardRange: 1
+  _areaRadius: 1
   _durationSeconds: 1
-  _bonusPowerByStar: [10, 15, 20, 25, 30, 35]
+  _bonusPowerByStar:
+  - 4
+  - 6
+  - 9
+  - 14
+  - 20
+  - 30
   _castsToEvolve: 3
-  _evolvedDisplayName: "°­È­ Ãæ°ÝÅº"
-  _evolvedMultiplierByStar: [2.5, 3, 3.5, 4, 4.5, 5]
-  _evolvedForwardRange: 5
-  _evolvedAreaRadius: 0
+  _evolvedDisplayName: "\uAC15\uD0C0"
+  _evolvedMultiplierByStar:
+  - 1.5
+  - 1.5
+  - 1.75
+  - 1.75
+  - 2
+  - 2
+  _evolvedForwardRange: 2
+  _evolvedAreaRadius: 1

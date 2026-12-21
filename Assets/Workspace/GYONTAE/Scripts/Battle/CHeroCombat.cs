@@ -13,12 +13,20 @@ public class CHeroCombat : CBattleUnitBase
     // 레벨 + 아이템이 적용된 현재 스탯
     public override SStatData Stat => _stat;
 
+    // 영웅은 오른쪽(+x, 몬스터 쪽)이 앞 → 뒤쪽 적은 앞쪽 적이 없을 때만 노린다
+    protected override int ForwardX => 1;
+
+    // 현재 마나 / 최대 마나 (마나 바 등)
+    public float Mana => _skillCaster.Mana;
+    public float MaxMana => _skillCaster.MaxMana;
+
     // 쓰러져서 라운드 종료까지 숨겨진 상태인지
     public bool IsFallen => _isFallen;
 
     private CHero _hero;
     private CHeroItemSlots _itemSlots;
     private SStatData _stat;
+    private CHeroSkillCaster _skillCaster;
 
     // 쓰러질 때 꺼 둔 그림 / 클릭 판정 → 부활 때 그대로 다시 켠다
     private readonly List<Renderer> _hiddenRenderers = new List<Renderer>();
@@ -32,6 +40,7 @@ public class CHeroCombat : CBattleUnitBase
     {
         _hero = GetComponent<CHero>();
         _itemSlots = GetComponent<CHeroItemSlots>();
+        _skillCaster = new CHeroSkillCaster(this);
     }
 
     /// <summary>
@@ -41,6 +50,23 @@ public class CHeroCombat : CBattleUnitBase
     {
         _stat = CalculateStat();
         BeginBattle(field, cell);
+        _skillCaster.Reset(GetSkill(), _stat);
+    }
+
+    /// <summary>
+    /// 스킬 쿨타임을 진행하고, 준비되었으면 범위 안 대상에게 스킬을 쓴다. (기본 공격과 따로 돈다)
+    /// </summary>
+    public void TickSkill(float deltaTime, IReadOnlyList<CBattleUnitBase> enemies, IReadOnlyList<CBattleUnitBase> allies)
+    {
+        if (!_skillCaster.Tick(GetSkill(), _hero.Level, deltaTime, enemies, allies))
+        {
+            return;
+        }
+
+        if (_skillCaster.LastTarget != null)
+        {
+            NotifyAttacked(_skillCaster.LastTarget);
+        }
     }
 
     /// <summary>
@@ -159,7 +185,23 @@ public class CHeroCombat : CBattleUnitBase
     }
 
     /// <summary>
-    /// 영웅 기본 스탯에 레벨 배율을 적용한 뒤, 장착 아이템의 비율 보너스를 곱한다.
+    /// 기본 공격마다 마나를 얻는다.
+    /// </summary>
+    protected override void OnBasicAttack()
+    {
+        _skillCaster.AddMana(CHeroSkillRule.ManaPerAttack);
+    }
+
+    /// <summary>
+    /// 이 영웅의 스킬 데이터 (없으면 null)
+    /// </summary>
+    private CDataSO_Object_Skill GetSkill()
+    {
+        return _hero.Data != null ? _hero.Data.Skill : null;
+    }
+
+    /// <summary>
+    /// 영웅 기본 스탯에 레벨 배율을 적용한 뒤, 장착 아이템 + 슬롯강화의 비율 보너스를 곱한다.
     /// </summary>
     private SStatData CalculateStat()
     {
@@ -172,7 +214,10 @@ public class CHeroCombat : CBattleUnitBase
 
         SStatData stat = CLevelStat.Apply(data.StatData, data.Multiply, _hero.Level);
 
-        return CLevelStat.ApplyRatio(stat, CalculateItemRatio());
+        // 슬롯강화(메인 씬에서 골드로 올린 레벨)는 모든 영웅에게 같은 비율로 더한다
+        SStatData ratio = CLevelStat.Add(CalculateItemRatio(), CSlotUpgrade.GetStatRatio());
+
+        return CLevelStat.ApplyRatio(stat, ratio);
     }
 
     /// <summary>

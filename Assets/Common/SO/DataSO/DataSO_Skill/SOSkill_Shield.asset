@@ -11,16 +11,28 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cbadce9954024ed796775cbff2ecf6d1, type: 3}
   m_Name: SOSkill_Shield
-  m_EditorClassIdentifier:
-  _displayName: "Ã¶º® ¹æÆÐ"
+  m_EditorClassIdentifier: 
+  _displayName: "\uCCA0\uBCBD \uBC29\uD328"
   _effect: 4
-  _intervalSeconds: 6
+  _intervalSeconds: 7
   _forwardRange: 1
   _areaRadius: 0
   _durationSeconds: 3
-  _bonusPowerByStar: [10, 15, 20, 25, 30, 35]
+  _bonusPowerByStar:
+  - 14
+  - 21
+  - 32
+  - 48
+  - 71
+  - 106
   _castsToEvolve: 3
-  _evolvedDisplayName: "Ã¶º® ÁøÇü"
-  _evolvedMultiplierByStar: [2.5, 3, 3.5, 4, 4.5, 5]
-  _evolvedForwardRange: 1
+  _evolvedDisplayName: "\uCCA0\uBCBD \uBC29\uD328"
+  _evolvedMultiplierByStar:
+  - 1.5
+  - 1.5
+  - 1.75
+  - 1.75
+  - 2
+  - 2
+  _evolvedForwardRange: 2
   _evolvedAreaRadius: 0
