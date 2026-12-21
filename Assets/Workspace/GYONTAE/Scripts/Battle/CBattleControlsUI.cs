@@ -19,6 +19,7 @@ public class CBattleControlsUI : MonoBehaviour
     [SerializeField] private CHeroSummoner _summoner;
     [SerializeField] private CHeroBoard _board;
     [SerializeField] private CBattleManager _battle;
+    [SerializeField] private CStageRoundRunner _runner;
 
     [Header("진영 확장")]
     [SerializeField] private int _expandAmount = 1;        // 한 번에 늘어나는 배치 인원
@@ -45,6 +46,10 @@ public class CBattleControlsUI : MonoBehaviour
         if (_battle == null)
         {
             _battle = FindFirstObjectByType<CBattleManager>();
+        }
+        if (_runner == null)
+        {
+            _runner = FindFirstObjectByType<CStageRoundRunner>();
         }
 
         _expandAmount = Mathf.Max(1, _expandAmount);
@@ -188,6 +193,11 @@ public class CBattleControlsUI : MonoBehaviour
         if (_battle == null)
         {
             Debug.LogWarning("[CBattleControlsUI] 전투 매니저(CBattleManager)가 없습니다.", this);
+            return;
+        }
+
+        if (_runner != null && _runner.TryAdvanceSpecialRound())
+        {
             return;
         }
 

@@ -152,7 +152,10 @@ public class CDragDrop : MonoBehaviour
 
         if (Input.GetKeyDown(_startBattleKey) && _battle != null)
         {
-            _battle.StartBattle();
+            if (_runner == null || !_runner.TryAdvanceSpecialRound())
+            {
+                _battle.StartBattle();
+            }
         }
 
         // 진영 확장 → 배치 가능 인원 +1
@@ -273,7 +276,10 @@ public class CDragDrop : MonoBehaviour
 
         if (GUILayout.Button($"전투 시작 [{_startBattleKey}]"))
         {
-            _battle.StartBattle();
+            if (_runner == null || !_runner.TryAdvanceSpecialRound())
+            {
+                _battle.StartBattle();
+            }
         }
     }
 
