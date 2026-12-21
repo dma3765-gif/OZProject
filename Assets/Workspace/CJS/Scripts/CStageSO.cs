@@ -37,6 +37,8 @@ public class CStageSO : ScriptableObject
     public struct SStageInfo
     {
         public EStageType _stageType;
+        [Header("악마의 제안 활성여부")]
+        public bool _enableDemonProposal;
         public SStageEnemyInfo[] _enemys;
         public int _roundReward;
     }

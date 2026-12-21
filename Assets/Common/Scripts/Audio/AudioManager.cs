@@ -69,7 +69,7 @@ public class AudioManager : PersistentSingleton<AudioManager>
     /// <summary>
     /// 키에 해당하는 효과음을 한 번 재생하거나 배경음악을 반복 재생
     /// </summary>
-    public void Play(string id, float volume = DefaultVolume)
+    public void Play(string id, float volume = DefaultVolume, bool loop = false)
     {
         if (string.IsNullOrWhiteSpace(id) || _audioData == null || !_audioData.TryGetEntry(id, out AudioDataItem entry))
         {
@@ -91,7 +91,7 @@ public class AudioManager : PersistentSingleton<AudioManager>
                 PlayBgm(entry, volume);
                 break;
             case EAudioType.SFX:
-                PlaySfx(entry, volume);
+                PlaySfx(entry, volume, loop);
                 break;
         }
     }
@@ -241,7 +241,7 @@ public class AudioManager : PersistentSingleton<AudioManager>
 
     #region 커스텀 메소드 (Private)
 
-    private void PlaySfx(AudioDataItem entry, float volume)
+    private void PlaySfx(AudioDataItem entry, float volume, bool loop)
     {
         SfxPlayback playback = GetAvailableSfxPlayback();
         if (playback == null) return;
@@ -252,6 +252,7 @@ public class AudioManager : PersistentSingleton<AudioManager>
         playback.IsActive = true;
         playback.IdleTime = 0f;
         playback.Source.clip = entry.Clip;
+        playback.Source.loop = loop;
         playback.Source.volume = _isMuted ? 0f : volume * _sfxMasterVolume;
         playback.Source.Play();
     }
@@ -364,6 +365,7 @@ public class AudioManager : PersistentSingleton<AudioManager>
     private void ResetSfxPlayback(SfxPlayback playback)
     {
         playback.Source.Stop();
+        playback.Source.loop = false;
         playback.Source.clip = null;
         playback.Id = null;
         playback.IsPaused = false;

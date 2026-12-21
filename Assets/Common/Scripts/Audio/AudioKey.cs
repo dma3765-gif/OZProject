@@ -25,4 +25,14 @@ public static class AudioKey
     /// </summary>
     public const string BattleDomonProposal = "BattleDomonProposal";
 
+    /// <summary>
+    /// SFX_BattleRouletteSpin
+    /// </summary>
+    public const string BattleRouletteSpin = "BattleRouletteSpin";
+
+    /// <summary>
+    /// SFX_BattleRouletteResult
+    /// </summary>
+    public const string BattleRouletteResult = "BattleRouletteResult";
+
 }
