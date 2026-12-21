@@ -214,10 +214,7 @@ public class CHeroCombat : CBattleUnitBase
 
         SStatData stat = CLevelStat.Apply(data.StatData, data.Multiply, _hero.Level);
 
-        // 슬롯강화(메인 씬에서 골드로 올린 레벨)는 모든 영웅에게 같은 비율로 더한다
-        SStatData ratio = CLevelStat.Add(CalculateItemRatio(), CSlotUpgrade.GetStatRatio());
-
-        return CLevelStat.ApplyRatio(stat, ratio);
+        return CLevelStat.ApplyRatio(stat, CalculateItemRatio());
     }
 
     /// <summary>
