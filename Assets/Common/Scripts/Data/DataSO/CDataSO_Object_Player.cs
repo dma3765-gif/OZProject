@@ -17,6 +17,9 @@ public class CDataSO_Object_Player : CDataSO_Object
     [Header("기본 스탯")]
     [SerializeField] SStatData _statData;
 
+    [Header("슬롯강화 수치 보기용")]
+    [SerializeField] SStatData _slotStat = default;
+
     [Header("리소스")]
     [SerializeField] private Sprite _sprite;
     #endregion
@@ -24,9 +27,16 @@ public class CDataSO_Object_Player : CDataSO_Object
     #region 프로퍼티
     public GameObject Prefab => _prefab;
     public float Multiply => _multiply;
-    public SStatData StatData => _statData;
+    public SStatData StatData => CStatCalculator.StatPlus(_statData, _slotStat);
     public Sprite Sprite => _sprite;
     public CDataSO_Object_Skill Skill => _skill;
     #endregion
+
+    public void SetSlotStat(SStatData slotStat)
+    {
+        _slotStat = slotStat;
+    }
+
+    
 }
 

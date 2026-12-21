@@ -24,13 +24,24 @@ public class CStageSelecter : MonoBehaviour
 
     #region 내부 변수
     private int _index = 0;
+    private CSaveLoad _save;
     #endregion
 
 
     #region 유니티 이벤트
     private void Awake()
     {
-        // TODO : 스테이지 저장시 인덱스 지정
+        if (CSaveLoad.Instance != null)
+        {
+            _save = CSaveLoad.Instance;
+        }
+        else
+        {
+            enabled = false;
+            return;
+        }
+        _index = Mathf.Min(_save.SaveInfo.ClearStage + 1, _stages.Length);
+        Debug.Log(_index);
         ShowStageRefresh();
     }
     #endregion
@@ -69,11 +80,8 @@ public class CStageSelecter : MonoBehaviour
     public void BattleStart()
     {
         // 선택한 스테이지 SO 기억, 저장
-        if (CSaveLoad.Instance != null)
-        {
-            CSaveLoad.Instance.SetStageSO(_stages[_index]);
-            CSaveLoad.Instance.Save();
-        }
+        _save.SetStageSO(_stages[_index]);
+        _save.Save();
 
         // 씬 전환
         if (SceneTransitionManager.Instance != null)
@@ -94,34 +102,14 @@ public class CStageSelecter : MonoBehaviour
         // 텍스트 설정
         _showStageName.SetText(_stages[_index].Name);
         _showDifficult.SetText($"{_stages[_index].Difficult} Mode");
-        float multi = 1f;
-        switch (_stages[_index].Difficult)
-        {
-            case CStageSO.EDifficult.Easy:
-                _showDifficult.color = Color.green;
-                multi = 0.7f;
-                break;
-            case CStageSO.EDifficult.Normal:
-                _showDifficult.color = Color.blue;
-                multi = 1f;
-                break;
-            case CStageSO.EDifficult.Hard:
-                _showDifficult.color = Color.red;
-                multi = 1.3f;
-                break;
-        }
-        int gold = Mathf.RoundToInt(_stages[_index].ClearGold * multi);
-        _showReward.SetText($"보상 : {gold.ToString("N0")} 금화");
+        _showReward.SetText($"보상 : {_stages[_index].ClearGold} 금화");
 
         // 전 / 다음 스테이지 버튼 표시
         int clear = -1;
-        if (CSaveLoad.Instance != null)
-        {
-            clear = CSaveLoad.Instance.SaveInfo.ClearStage;
-        }
+        clear = _save.SaveInfo.ClearStage;
 
         bool prev = _index > 0;
-        bool next = _index < Mathf.Min(_stages.Length - 1, clear);
+        bool next = _index < Mathf.Min(_stages.Length - 1, clear + 1);
 
         _prevButton.gameObject.SetActive(prev);
         _nextButton.gameObject.SetActive(next);
