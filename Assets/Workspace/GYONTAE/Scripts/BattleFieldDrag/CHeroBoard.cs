@@ -73,10 +73,18 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
     // CObjectPoolManager 가 씬에 있으면 영웅 생성 / 제거에 풀을 쓴다 (없으면 Instantiate / Destroy)
     [SerializeField] private bool _usePool = true;
 
-    // AudioManager 효과음 ID (비워 두면 재생하지 않음)
-    [SerializeField] private string _moveSfxId = "";
-    [SerializeField] private string _swapSfxId = "";
-    [SerializeField] private string _mergeSfxId = "";
+    [Header("효과음 (AudioManager SFX id, 비우면 재생 안 함)")]
+    [SerializeField] private string _dragStartSfxId = "BattleDragStartHero";
+    [SerializeField] private string _moveSfxId = "BattleDropHero";
+    [SerializeField] private string _enterFieldSfxId = "BattleEnterField";    // 대기석 → 필드로 올렸을 때
+    [SerializeField] private string _swapSfxId = "BattleDropHero";
+    [SerializeField] private string _expandSfxId = "BattleExpandFaction";
+
+    // 합성 결과 레벨별 (0번 = 2레벨). 2~3 동, 4~5 은, 6 금
+    [SerializeField] private string[] _mergeSfxIds =
+    {
+        "BattleMergeHero_Bronze", "BattleMergeHero_Silver", "BattleMergeHero_Silver", "BattleMergeHero_Gold", "BattleMergeHero_Gold"
+    };
 
     [Header("디버그")]
     [SerializeField] private bool _logDrop = true;
@@ -193,6 +201,7 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
         }
 
         _maxFieldCount = Mathf.Min(_maxFieldCount + amount, maxCells);
+        CSfxPlayer.Play(_expandSfxId);
         OnMaxFieldCountChanged?.Invoke(_maxFieldCount);
         return true;
     }
@@ -220,6 +229,7 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
 
         _draggingHero = hero;
         hero.SetDragging(true);
+        CSfxPlayer.Play(_dragStartSfxId);
         OnDragStarted?.Invoke(hero);
         return true;
     }
@@ -312,6 +322,11 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
     }
 
     /// <summary>
+    /// 영웅 / 아이템 드래그가 진행 중이라 잠금이 잡혀 있는지
+    /// </summary>
+    public bool IsDragLocked => Services.IsDragLocked;
+
+    /// <summary>
     /// 드래그 잠금을 잡는다. 다른 드래그가 진행 중이면 false (영웅 / 아이템 동시 드래그 방지)
     /// </summary>
     public bool TryAcquireDragLock(object owner)
@@ -391,7 +406,7 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
             case EDropResult.Move:
                 from.Grid.ClearCell(from.Cell);
                 target.Grid.SetHero(target.Cell, hero);
-                CSfxPlayer.Play(_moveSfxId);
+                CSfxPlayer.Play(IsEnteringField(from, target) ? _enterFieldSfxId : _moveSfxId);
                 OnHeroMoved?.Invoke(hero, from, target);
                 break;
 
@@ -453,8 +468,16 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
         // 결과는 놓인 칸에 생성 (아이템 이전은 OnHeroMerged 를 받은 쪽에서)
         CHero mergedHero = CreateHero(mergedData, mergedLevel, target.Grid, target.Cell);
 
-        CSfxPlayer.Play(_mergeSfxId);
+        CSfxPlayer.PlayByStep(_mergeSfxIds, mergedLevel - 2);
         OnHeroMerged?.Invoke(mergedHero);
+    }
+
+    /// <summary>
+    /// 필드 밖(대기석)에서 필드로 들어가는 이동인지
+    /// </summary>
+    private static bool IsEnteringField(SCellRef from, SCellRef target)
+    {
+        return target.Grid.GridType == EGridType.Field && from.Grid.GridType != EGridType.Field;
     }
 
     /// <summary>

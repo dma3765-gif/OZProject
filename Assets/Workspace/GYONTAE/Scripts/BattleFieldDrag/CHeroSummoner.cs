@@ -23,6 +23,9 @@ public class CHeroSummoner : MonoBehaviour
     // 소환 1회에 쓰는 은화 (0 이하면 무료)
     [SerializeField] private int _summonCost = 1;
 
+    [Header("효과음 (AudioManager SFX id, 비우면 재생 안 함)")]
+    [SerializeField] private string _summonSfxId = "BattleSummonHero";
+
     [Header("테스트")]
     // 전투 씬만 단독 실행해서 파티가 비어 있을 때 대신 쓸 목록
     [SerializeField] private CDataSO_Object_Player[] _fallbackPool;
@@ -106,6 +109,8 @@ public class CHeroSummoner : MonoBehaviour
         {
             CurrencyManager.Instance.TrySpendSilver(_summonCost);
         }
+
+        CSfxPlayer.Play(_summonSfxId);
 
         if (_logSummon)
         {

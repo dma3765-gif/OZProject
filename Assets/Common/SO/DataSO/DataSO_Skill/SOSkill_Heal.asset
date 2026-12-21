@@ -11,16 +11,28 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cbadce9954024ed796775cbff2ecf6d1, type: 3}
   m_Name: SOSkill_Heal
-  m_EditorClassIdentifier:
-  _displayName: "치유의 빛"
+  m_EditorClassIdentifier: 
+  _displayName: "\uCE58\uC720\uC758 \uBE5B"
   _effect: 3
   _intervalSeconds: 4
-  _forwardRange: 1
+  _forwardRange: 3
   _areaRadius: 0
   _durationSeconds: 0
-  _bonusPowerByStar: [10, 15, 20, 25, 30, 35]
+  _bonusPowerByStar:
+  - 13
+  - 20
+  - 29
+  - 44
+  - 66
+  - 99
   _castsToEvolve: 3
-  _evolvedDisplayName: "고급 치유"
-  _evolvedMultiplierByStar: [2.5, 3, 3.5, 4, 4.5, 5]
-  _evolvedForwardRange: 1
+  _evolvedDisplayName: "\uCE58\uC720\uC758 \uBE5B"
+  _evolvedMultiplierByStar:
+  - 2
+  - 2
+  - 2.25
+  - 2.25
+  - 2.5
+  - 2.5
+  _evolvedForwardRange: 4
   _evolvedAreaRadius: 0

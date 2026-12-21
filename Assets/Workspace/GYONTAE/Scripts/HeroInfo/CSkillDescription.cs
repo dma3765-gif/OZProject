@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// 스킬 데이터로 설명 문장(TMP 리치 텍스트)을 만든다.
+/// 스킬 데이터로 텍스트를 만든다.
 /// ㄴ 정보창 / 툴팁 등 어디서든 같은 문장을 쓰도록 UI 에서 분리했다.
 /// </summary>
 public static class CSkillDescription
@@ -11,75 +11,99 @@ public static class CSkillDescription
     private const string MagicColor = "#4FC3FF";
 
     /// <summary>
-    /// 스킬 데이터로 설명 문장을 만든다. (범위 + 효과 + 진화 조건) level 은 별 단계 보너스를 고를 때 쓴다.
+    /// 스킬 데이터로 텍스트를 만든다. (발동 조건 + 범위 + 효과 + 강화 스킬) level 은 별 단계 수치를 고를 때 쓴다.
     /// </summary>
-    public static string Build(CDataSO_Object_Skill skill, float magic, int level)
+    public static string Build(CDataSO_Object_Skill skill, SStatData stat, int level)
     {
-        int star = Mathf.Clamp(level - 1, 0, Mathf.Max(0, (skill.BonusPowerByStar?.Length ?? 1) - 1));
-        float bonus = skill.BonusPowerByStar != null && skill.BonusPowerByStar.Length > 0 ? skill.BonusPowerByStar[star] : 0f;
-        string power = $"<color={BonusColor}>{Mathf.RoundToInt(bonus)}</color>+<color={MagicColor}>{Mathf.RoundToInt(magic)}</color>";
+        float magic = stat.Magic;
+        string text = $"{GetTriggerText(skill, stat)} "
+            + $"{GetAreaText(skill, false)}{GetEffectText(skill, GetPowerText(skill, magic, level), false)}";
 
-        string area = $"전방 가로 <color={BonusColor}>{skill.ForwardRange}</color>";
-
-        if (skill.AreaRadius > 0)
+        if (!CHeroSkillRule.IsEvolvedTurn(skill, skill.CastsToEvolve) || string.IsNullOrEmpty(skill.EvolvedDisplayName))
         {
-            area += $" 세로 <color={BonusColor}>{skill.AreaRadius * 2 + 1}</color>";
+            return text;
         }
 
-        string text = $"{area} 범위에 {GetEffectText(skill, power)}";
+        float multiplier = CHeroSkillRule.GetByLevel(skill.EvolvedMultiplierByStar, level);
+        string evolvedPower = $"<color={BonusColor}>{Mathf.RoundToInt(CHeroSkillRule.GetPower(skill, magic, level, true))}</color>"
+            + $"(x{multiplier:0.#})";
 
-        if (skill.CastsToEvolve > 0 && !string.IsNullOrEmpty(skill.EvolvedDisplayName))
-        {
-            text += $" {Bracket(skill.DisplayName)} <color={BonusColor}>{skill.CastsToEvolve}</color>회 사용 후 "
-                + $"{Bracket(skill.EvolvedDisplayName)}{GetObjectParticle(skill.EvolvedDisplayName)} 사용합니다.";
-        }
+        text += $"\n{Bracket(skill.DisplayName)} <color={BonusColor}>{skill.CastsToEvolve}</color>회 사용 후 "
+            + $"{Bracket(skill.EvolvedDisplayName)}: {GetAreaText(skill, true)}{GetEffectText(skill, evolvedPower, true)}";
 
         return text;
     }
 
     /// <summary>
+    /// 발동 조건 문장. 마나를 쓰면 "마나가 N 차면", 아니면 "N초마다"
+    /// </summary>
+    private static string GetTriggerText(CDataSO_Object_Skill skill, SStatData stat)
+    {
+        if (CHeroSkillRule.UsesMana(stat))
+        {
+            return $"마나가 <color={MagicColor}>{Mathf.RoundToInt(stat.MpMax)}</color> 차면";
+        }
+
+        return $"<color={BonusColor}>{skill.IntervalSeconds:0.#}</color>초마다";
+    }
+
+    /// <summary>
+    /// 일반 스킬 위력 문장 (별 단계 보너스 + 주문력)
+    /// </summary>
+    private static string GetPowerText(CDataSO_Object_Skill skill, float magic, int level)
+    {
+        float bonus = CHeroSkillRule.GetByLevel(skill.BonusPowerByStar, level);
+        return $"<color={BonusColor}>{Mathf.RoundToInt(bonus)}</color>+<color={MagicColor}>{Mathf.RoundToInt(magic)}</color>";
+    }
+
+    /// <summary>
+    /// 범위 문장. 공격 스킬은 전방 가로 x 세로, 지원 스킬은 자신 주변 칸 수
+    /// </summary>
+    private static string GetAreaText(CDataSO_Object_Skill skill, bool evolved)
+    {
+        CHeroSkillRule.GetArea(skill, evolved, out Vector2Int min, out Vector2Int max);
+
+        if (CHeroSkillRule.IsSupport(skill.Effect))
+        {
+            return $"주변 <color={BonusColor}>{max.x}</color>칸 ";
+        }
+
+        string area = $"전방 <color={BonusColor}>{max.x}</color>칸";
+
+        if (max.y > 0)
+        {
+            area += $" x 세로 <color={BonusColor}>{max.y * 2 + 1}</color>칸";
+        }
+
+        return area + " ";
+    }
+
+    /// <summary>
     /// 스킬 효과 종류별 문장
     /// </summary>
-    private static string GetEffectText(CDataSO_Object_Skill skill, string power)
+    private static string GetEffectText(CDataSO_Object_Skill skill, string power, bool evolved)
     {
         switch (skill.Effect)
         {
+            case ESkillEffect.DirectHit:
+                return $"가장 가까운 적 하나에게 {power}의 피해를 줍니다.";
             case ESkillEffect.Stun:
-                return $"<color={BonusColor}>{skill.DurationSeconds:0.#}</color>초 기절을 겁니다.";
+                return $"모든 적에게 {power}의 피해와 "
+                    + $"<color={BonusColor}>{CHeroSkillRule.GetStunSeconds(skill, evolved):0.#}</color>초 기절을 겁니다.";
             case ESkillEffect.Heal:
-                return $"{power}만큼 회복합니다.";
+                return $"가장 다친 아군을 {power}만큼 회복합니다.";
             case ESkillEffect.Shield:
-                return $"{power}의 보호막을 줍니다.";
+                return $"모든 아군에게 <color={BonusColor}>{skill.DurationSeconds:0.#}</color>초간 {power}의 보호막을 줍니다.";
             default:
-                return $"{power}의 피해를 줍니다.";
+                return $"모든 적에게 {power}의 피해를 줍니다.";
         }
     }
 
     /// <summary>
-    /// 스킬 이름을 &lt;이름&gt; 으로 감싼다. (TMP 태그로 읽히지 않게 noparse)
+    /// 스킬 이름을 &lt;이름&gt; 으로 감싼다.
     /// </summary>
     private static string Bracket(string name)
     {
         return $"<noparse><{name}></noparse>";
-    }
-
-    /// <summary>
-    /// 마지막 글자 받침에 맞는 목적격 조사 (을 / 를)
-    /// </summary>
-    private static string GetObjectParticle(string word)
-    {
-        if (string.IsNullOrEmpty(word))
-        {
-            return "을";
-        }
-
-        char last = word[word.Length - 1];
-
-        if (last < 0xAC00 || last > 0xD7A3)
-        {
-            return "을(를)";
-        }
-
-        return (last - 0xAC00) % 28 == 0 ? "를" : "을";
     }
 }

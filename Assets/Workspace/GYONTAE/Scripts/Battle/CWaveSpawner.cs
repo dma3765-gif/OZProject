@@ -5,6 +5,7 @@ using UnityEngine;
 /// <summary>
 /// 웨이브 진행 담당. 스테이지의 웨이브를 순서대로 소환하고, 소환한 몬스터의 생성 / 사망 / 반환까지 관리한다.
 /// 전투 진행과 승패 판정은 CBattleManager 가 맡는다.
+/// ㄴ 악마의 제안 효과가 있으면 전투 시작 때 한 번 읽어서 몬스터 수 / 체력 / 공격력을 올린다.
 /// </summary>
 public class CWaveSpawner : MonoBehaviour
 {
@@ -33,13 +34,23 @@ public class CWaveSpawner : MonoBehaviour
     [SerializeField] private CHeroGrid _monsterArea;
     [SerializeField] private GameObject _defaultMonsterPrefab;
 
+    [Header("악마의 제안")]
+    [SerializeField] private CBattleDemonEffectStatus _demonEffect;   // 비어 있으면 씬에서 찾음 (없으면 효과 없음)
+
     [Header("공용 기능 (Common)")]
     [SerializeField] private bool _usePool = true;
+
+    [Header("효과음 (AudioManager SFX id, 비우면 재생 안 함)")]
+    [SerializeField] private string _spawnSfxId = "Spawn";
+    [SerializeField, Range(0f, 1f)] private float _spawnVolume = 0.6f;
 
     [Header("디버그")]
     [SerializeField] private bool _logWave = true;
 
     private readonly List<CMonster> _monsters = new List<CMonster>();
+
+    // 현재 웨이브의 소환 목록 (스테이지 소환 + 악마의 제안 추가 몬스터)
+    private readonly List<SSpawnInfo> _spawns = new List<SSpawnInfo>();
 
     private CStageData _stage;
     private CBattleField _field;
@@ -47,6 +58,10 @@ public class CWaveSpawner : MonoBehaviour
     private int _waveIndex = -1;
     private int _spawnIndex;
     private float _spawnTimer;
+
+    // 이번 전투의 악마의 제안 효과 → 웨이브별 추가 몬스터 수, 몬스터 스탯 비율
+    private int[] _extraCounts;
+    private SStatData _riskRatio;
 
     /// <summary>
     /// 남은 몬스터를 정리하고 스테이지의 첫 웨이브를 시작한다.
@@ -59,6 +74,7 @@ public class CWaveSpawner : MonoBehaviour
         _field = field;
         _waves = stage.Waves;
 
+        ApplyDemonRisk();
         StartWave(0);
     }
 
@@ -103,6 +119,7 @@ public class CWaveSpawner : MonoBehaviour
         }
 
         _monsters.Clear();
+        _spawns.Clear();
         _waves = null;
         _waveIndex = -1;
     }
@@ -114,6 +131,7 @@ public class CWaveSpawner : MonoBehaviour
     {
         _waveIndex = waveIndex;
         _spawnIndex = 0;
+        BuildSpawnList(_waves[waveIndex], _extraCounts != null && waveIndex < _extraCounts.Length ? _extraCounts[waveIndex] : 0);
         _spawnTimer = waveIndex == 0 ? 0f : _stage.WaveDelay;
 
         OnWaveStarted?.Invoke(_waveIndex);
@@ -138,7 +156,7 @@ public class CWaveSpawner : MonoBehaviour
 
         SWaveInfo wave = _waves[_waveIndex];
 
-        SpawnMonster(wave.Spawns[_spawnIndex]);
+        SpawnMonster(_spawns[_spawnIndex]);
         _spawnIndex++;
         _spawnTimer = Mathf.Max(0.1f, wave.SpawnInterval);
     }
@@ -148,8 +166,61 @@ public class CWaveSpawner : MonoBehaviour
     /// </summary>
     private bool IsWaveSpawnDone()
     {
-        SWaveInfo wave = _waves[_waveIndex];
-        return wave.Spawns == null || _spawnIndex >= wave.Spawns.Length;
+        return _spawnIndex >= _spawns.Count;
+    }
+
+    /// <summary>
+    /// 악마의 제안 효과를 읽어 이번 전투의 추가 몬스터 수 / 스탯 비율을 정한다. 효과가 없으면 모두 0
+    /// </summary>
+    private void ApplyDemonRisk()
+    {
+        _riskRatio = default;
+        _extraCounts = new int[_waves != null ? _waves.Length : 0];
+
+        if (_demonEffect == null)
+        {
+            _demonEffect = FindFirstObjectByType<CBattleDemonEffectStatus>(FindObjectsInactive.Include);
+        }
+
+        if (_demonEffect == null || !_demonEffect.HasActiveEffect || _extraCounts.Length == 0)
+        {
+            return;
+        }
+
+        SRolledRisk risk = _demonEffect.ActiveRisk;
+        SMonsterModifier modifier = SMonsterModifier.FromRisk(risk);
+        _riskRatio = modifier.StatRatio;
+
+        // 추가 몬스터는 웨이브마다 돌아가며 하나씩 나눠 넣는다
+        for (int i = 0; i < modifier.ExtraCount; i++)
+        {
+            _extraCounts[i % _extraCounts.Length]++;
+        }
+
+        if (_logWave)
+        {
+            Debug.Log($"[Wave] 악마의 제안 적용: {risk.Type} +{risk.Value} (남은 {_demonEffect.RemainingTurns}턴)");
+        }
+    }
+
+    /// <summary>
+    /// 웨이브 소환 목록을 만든다. 추가 몬스터는 그 웨이브 몬스터 중 하나를 골라 복제 (칸이 막히면 가까운 빈 칸으로)
+    /// </summary>
+    private void BuildSpawnList(SWaveInfo wave, int extraCount)
+    {
+        _spawns.Clear();
+
+        if (wave.Spawns == null || wave.Spawns.Length == 0)
+        {
+            return;
+        }
+
+        _spawns.AddRange(wave.Spawns);
+
+        for (int i = 0; i < extraCount; i++)
+        {
+            _spawns.Add(wave.Spawns[UnityEngine.Random.Range(0, wave.Spawns.Length)]);
+        }
     }
 
     /// <summary>
@@ -202,7 +273,10 @@ public class CWaveSpawner : MonoBehaviour
             return;
         }
 
-        monster.Init(data, info.Level, _field, battleCell);
+        monster.Init(data, info.Level, _field, battleCell, _riskRatio);
+
+        // 한 번에 여러 마리가 나와도 소리는 겹치지 않게
+        CSfxPlayer.PlayThrottled(_spawnSfxId, _spawnVolume, 0.15f);
         monster.OnDied += HandleMonsterDied;
         _monsters.Add(monster);
     }
