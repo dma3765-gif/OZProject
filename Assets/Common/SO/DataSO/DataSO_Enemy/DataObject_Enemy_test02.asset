@@ -12,21 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06403013e9cc8034fa1f092bf4132dfa, type: 3}
   m_Name: DataObject_Enemy_test02
   m_EditorClassIdentifier: 
-  _id: 
-  _objectType: 0
+  _id: enemy_test02
+  _objectType: 2
   _prefab: {fileID: 0}
-  _multiply: 0
+  _multiply: 1.5
   _skill: {fileID: 0}
   _statData:
-    Hp: 0
-    Attack: 0
-    Magic: 0
-    Defense: 0
-    MagicDefense: 0
-    AttackSpeed: 0
-    MpStart: 0
-    MpMax: 0
-    MpRegen: 0
-    MoveSpeed: 0
-    AttackRange: 0
-  _sprite: {fileID: 0}
+    Hp: 100
+    Attack: 10
+    Magic: 10
+    Defense: 1
+    MagicDefense: 1
+    AttackSpeed: 1
+    MpStart: 40
+    MpMax: 80
+    MpRegen: 10
+    MoveSpeed: 1
+    AttackRange: 3
+  _sprite: {fileID: 21300000, guid: 1a8040a3e2c9b3e4781bdfbc6bb6e6ed, type: 3}
