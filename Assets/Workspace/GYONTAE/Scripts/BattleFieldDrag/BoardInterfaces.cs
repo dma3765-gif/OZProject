@@ -16,6 +16,9 @@ public interface IBoardServices
     // 전투 중 여부 (전투 중엔 필드 잠금)
     bool IsBattle { get; }
 
+    // 보드를 비추는 카메라 → 칸 위 오브젝트의 클릭 판정 영역을 화면에 보이는 칸에 맞출 때
+    Camera ViewCamera { get; }
+
     /// <summary>
     /// 영웅이 필드 칸에 배치되어 있는지 여부
     /// </summary>
