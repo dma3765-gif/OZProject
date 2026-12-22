@@ -67,14 +67,6 @@ public class CHeroSummoner : MonoBehaviour
     }
 
     /// <summary>
-    /// 소환 비용 설정
-    /// </summary>
-    public void SetSummonCost(int cost)
-    {
-        _summonCost = Mathf.Max(0, cost);
-    }
-
-    /// <summary>
     /// 은화가 충분하면 파티에서 랜덤으로 1명 뽑아 대기석에 놓고 비용을 차감한다.
     /// </summary>
     public bool TrySummon()

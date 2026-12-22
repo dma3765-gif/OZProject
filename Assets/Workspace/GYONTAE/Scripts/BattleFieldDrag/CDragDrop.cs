@@ -2,6 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// 전투 씬 단축키 / 상태 창 (영웅 · 아이템 지정 소환, 진영 확장, 전투 시작, 은화 지급 · 표시)
+/// ㄴ 테스트용이라 유니티 에디터에서만 동작한다. (빌드한 게임에서는 스스로 꺼짐)
 /// </summary>
 public class CDragDrop : MonoBehaviour
 {
@@ -35,8 +36,6 @@ public class CDragDrop : MonoBehaviour
     [SerializeField] private KeyCode[] _itemKeys = { KeyCode.Z, KeyCode.X, KeyCode.C, KeyCode.V };
 
     [Header("재화")]
-    // 스테이지 시작 은화 → 배틀씬에 들어올 때마다 이 값으로 맞춘다 (퇴각 후 다른 스테이지에 남은 은화가 넘어가지 않게)
-    [SerializeField] private int _startSilver = 10;
     [SerializeField] private KeyCode _addSilverKey = KeyCode.S;
     [SerializeField] private int _addSilverAmount = 5;
 
@@ -48,10 +47,16 @@ public class CDragDrop : MonoBehaviour
     private bool _isHelpOpen;
 
     /// <summary>
-    /// 참조가 비어 있으면 씬에서 찾고, 재화 매니저가 없으면 새로 만든다.
+    /// 참조가 비어 있으면 씬에서 찾는다. 에디터가 아니면 끈다.
     /// </summary>
     private void Awake()
     {
+        if (!Application.isEditor)
+        {
+            enabled = false;
+            return;
+        }
+
         if (_board == null)
         {
             _board = FindFirstObjectByType<CHeroBoard>();
@@ -76,12 +81,6 @@ public class CDragDrop : MonoBehaviour
         {
             _runner = FindFirstObjectByType<CStageRoundRunner>();
         }
-
-        // 타이틀을 거치지 않고 이 씬만 실행하면 재화 매니저가 없으므로 새로 만든다
-        if (!CurrencyManager.HasInstance)
-        {
-            new GameObject("CurrencyManager (Standalone)").AddComponent<CurrencyManager>();
-        }
     }
 
     /// <summary>
@@ -102,17 +101,6 @@ public class CDragDrop : MonoBehaviour
         if (_summoner != null)
         {
             _summoner.OnSummonFailed += HandleSummonFailed;
-        }
-    }
-
-    /// <summary>
-    /// 스테이지 시작 은화로 맞춘다. (재화 매니저는 씬이 바뀌어도 남으므로 들어올 때마다 초기화)
-    /// </summary>
-    private void Start()
-    {
-        if (CurrencyManager.HasInstance)
-        {
-            CurrencyManager.Instance.InitializeSilver(_startSilver);
         }
     }
 
@@ -146,12 +134,9 @@ public class CDragDrop : MonoBehaviour
             }
         }
 
-        if (Input.GetKeyDown(_startBattleKey) && _battle != null)
+        if (Input.GetKeyDown(_startBattleKey))
         {
-            if (_runner == null || !_runner.TryAdvanceSpecialRound())
-            {
-                _battle.StartBattle();
-            }
+            StartBattle();
         }
 
         // 진영 확장 → 배치 가능 인원 +1
@@ -272,10 +257,24 @@ public class CDragDrop : MonoBehaviour
 
         if (GUILayout.Button($"전투 시작 [{_startBattleKey}]"))
         {
-            if (_runner == null || !_runner.TryAdvanceSpecialRound())
-            {
-                _battle.StartBattle();
-            }
+            StartBattle();
+        }
+    }
+
+    /// <summary>
+    /// 전투를 시작한다. 라운드 진행이 있으면 거기에 맡긴다.
+    /// </summary>
+    private void StartBattle()
+    {
+        if (_runner != null)
+        {
+            _runner.StartBattle();
+            return;
+        }
+
+        if (_battle != null)
+        {
+            _battle.StartBattle();
         }
     }
 

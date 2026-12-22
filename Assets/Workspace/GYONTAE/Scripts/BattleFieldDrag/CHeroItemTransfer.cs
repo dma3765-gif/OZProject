@@ -34,7 +34,24 @@ public class CHeroItemTransfer : IHeroMergeRule
     {
         int overflow = GetItemCount(dragged) + GetItemCount(target) - CHeroItemSlots.MaxSlotCount;
 
-        if (overflow <= 0)
+        // 대기석에서 끌어온 영웅의 칸은 합성 후 비게 된다
+        return HasBenchRoom(overflow, dragged);
+    }
+
+    /// <summary>
+    /// 영웅이 사라질 때(판매) 장착 아이템을 모두 대기석에 둘 수 있는지 확인한다.
+    /// </summary>
+    public bool CanReturnItemsOf(CHero hero)
+    {
+        return HasBenchRoom(GetItemCount(hero), hero);
+    }
+
+    /// <summary>
+    /// 대기석에 아이템을 count 개 둘 수 있는지. 사라질 영웅이 대기석에 있으면 그 칸도 빈칸으로 센다.
+    /// </summary>
+    private bool HasBenchRoom(int count, CHero leavingHero)
+    {
+        if (count <= 0)
         {
             return true;
         }
@@ -48,13 +65,12 @@ public class CHeroItemTransfer : IHeroMergeRule
 
         int emptyCount = bench.GetEmptyCellCount();
 
-        // 대기석에서 끌어온 영웅의 칸은 합성 후 비게 된다
-        if (dragged.CurrentCell.Grid == bench)
+        if (leavingHero.CurrentCell.Grid == bench)
         {
             emptyCount++;
         }
 
-        return overflow <= emptyCount;
+        return count <= emptyCount;
     }
 
     /// <summary>

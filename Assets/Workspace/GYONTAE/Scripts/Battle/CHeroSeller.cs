@@ -8,6 +8,7 @@ public class CHeroSeller : MonoBehaviour
 {
     [Header("참조")]
     [SerializeField] private CHeroBoard _board;
+    [SerializeField] private CItemBoard _itemBoard;   // 장착 아이템을 돌려놓을 자리 확인용 (비어 있으면 씬에서 찾음)
 
     [Header("가격")]
     // 1레벨 영웅 판매 가격 (은화). 레벨이 1 오를 때마다 2배 → 합성에 들어간 영웅 수만큼
@@ -36,6 +37,11 @@ public class CHeroSeller : MonoBehaviour
         {
             _board = FindFirstObjectByType<CHeroBoard>();
         }
+
+        if (_itemBoard == null)
+        {
+            _itemBoard = FindFirstObjectByType<CItemBoard>();
+        }
     }
 
     /// <summary>
@@ -53,16 +59,35 @@ public class CHeroSeller : MonoBehaviour
     }
 
     /// <summary>
-    /// 지금 판매할 수 있는지. 전투 중에는 필드에 나가 있는 영웅을 팔 수 없다.
+    /// 지금 판매할 수 있는지
     /// </summary>
     public bool CanSell(CHero hero)
     {
+        return GetBlockReason(hero) == null;
+    }
+
+    /// <summary>
+    /// 판매할 수 없는 이유. 판매할 수 있으면 null
+    /// ㄴ 전투 중 필드에 나가 있는 영웅, 장착 아이템을 돌려놓을 대기석 칸이 모자란 영웅은 팔 수 없다.
+    /// </summary>
+    public string GetBlockReason(CHero hero)
+    {
         if (_board == null || hero == null || hero.Board != _board || !hero.CurrentCell.IsValid)
         {
-            return false;
+            return "팔 수 없는 영웅";
         }
 
-        return !(_board.IsBattle && _board.IsOnField(hero));
+        if (_board.IsBattle && _board.IsOnField(hero))
+        {
+            return "전투 중인 영웅";
+        }
+
+        if (_itemBoard != null && !_itemBoard.CanReturnItemsOf(hero))
+        {
+            return "아이템 둘 칸 부족";
+        }
+
+        return null;
     }
 
     /// <summary>

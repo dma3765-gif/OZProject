@@ -10,13 +10,15 @@ public class CStageRewardGiver : MonoBehaviour
     [SerializeField] private CStageRoundRunner _runner;
 
     [Header("보상")]
+    // 스테이지 시작 은화 → 배틀씬에 들어올 때마다 이 값으로 맞춘다 (퇴각 후 다른 스테이지에 남은 은화가 넘어가지 않게)
+    [SerializeField] private int _startSilver = 10;
     [SerializeField] private int _loseSilverReward = 5;   // 라운드 패배 위로 은화 (목숨이 남았을 때만)
 
     [Header("디버그")]
     [SerializeField] private bool _logReward = true;
 
     /// <summary>
-    /// 라운드 러너를 찾는다.
+    /// 라운드 러너를 찾고, 재화 매니저가 없으면 새로 만든다.
     /// </summary>
     private void Awake()
     {
@@ -28,6 +30,12 @@ public class CStageRewardGiver : MonoBehaviour
         if (_runner == null)
         {
             _runner = FindFirstObjectByType<CStageRoundRunner>();
+        }
+
+        // 타이틀을 거치지 않고 이 씬만 실행하면 재화 매니저가 없으므로 새로 만든다
+        if (!CurrencyManager.HasInstance)
+        {
+            new GameObject("CurrencyManager (Standalone)").AddComponent<CurrencyManager>();
         }
     }
 
@@ -44,6 +52,17 @@ public class CStageRewardGiver : MonoBehaviour
         _runner.OnRoundWon += HandleRoundWon;
         _runner.OnRoundLost += HandleRoundLost;
         _runner.OnStageCleared += HandleStageCleared;
+    }
+
+    /// <summary>
+    /// 스테이지 시작 은화로 맞춘다. (재화 매니저는 씬이 바뀌어도 남으므로 들어올 때마다 초기화)
+    /// </summary>
+    private void Start()
+    {
+        if (CurrencyManager.HasInstance)
+        {
+            CurrencyManager.Instance.InitializeSilver(_startSilver);
+        }
     }
 
     /// <summary>

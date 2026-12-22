@@ -102,32 +102,9 @@ public class CBattleControlsUI : MonoBehaviour
     }
 
     /// <summary>
-    /// 소환 비용과 표시 문구 설정
-    /// </summary>
-    public void SetSummonCost(int cost)
-    {
-        if (_summoner != null)
-        {
-            _summoner.SetSummonCost(cost);
-        }
-
-        RefreshCostLabels();
-    }
-
-    /// <summary>
-    /// 진영 확장 수치와 비용 설정
-    /// </summary>
-    public void SetExpansionSettings(int amount, int cost)
-    {
-        _expandAmount = Mathf.Max(1, amount);
-        _expandSilverCost = Mathf.Max(0, cost);
-        RefreshCostLabels();
-    }
-
-    /// <summary>
     /// 버튼 비용 숫자를 표시
     /// </summary>
-    public void RefreshCostLabels()
+    private void RefreshCostLabels()
     {
         if (_summonCostText != null)
         {
@@ -186,18 +163,19 @@ public class CBattleControlsUI : MonoBehaviour
     }
 
     /// <summary>
-    /// 전투 시작. 이미 전투 중이면 전투 매니저가 무시한다.
+    /// 전투 시작. 라운드 진행이 있으면 거기에 맡긴다. 이미 전투 중이면 전투 매니저가 무시한다.
     /// </summary>
     private void HandleStartBattleClicked()
     {
-        if (_battle == null)
+        if (_runner != null)
         {
-            Debug.LogWarning("[CBattleControlsUI] 전투 매니저(CBattleManager)가 없습니다.", this);
+            _runner.StartBattle();
             return;
         }
 
-        if (_runner != null && _runner.TryAdvanceSpecialRound())
+        if (_battle == null)
         {
+            Debug.LogWarning("[CBattleControlsUI] 전투 매니저(CBattleManager)가 없습니다.", this);
             return;
         }
 
