@@ -19,7 +19,7 @@ MonoBehaviour:
   - _stageType: 0
     _enableDemonProposal: 0
     _enemys:
-    - _spwanPoint: {x: 12, y: 3}
+    - _spwanPoint: {x: 10, y: 3}
       _id: enemy_test01
       _level: 1
       _items:
