@@ -47,8 +47,6 @@ public class CDragDrop : MonoBehaviour
     private string _lastMessage = "";
     private bool _isHelpOpen;
 
-    // 이 컴포넌트가 재화 매니저를 직접 만들었는지 → 그때만 시작 은화를 지급 (타이틀에서 넘어온 은화는 유지)
-    private bool _ownsCurrency;
 
     /// <summary>
     /// 참조가 비어 있으면 씬에서 찾고, 재화 매니저가 없으면 새로 만든다.
@@ -84,7 +82,6 @@ public class CDragDrop : MonoBehaviour
         if (!CurrencyManager.HasInstance)
         {
             new GameObject("CurrencyManager (Standalone)").AddComponent<CurrencyManager>();
-            _ownsCurrency = true;
         }
     }
 
@@ -114,7 +111,7 @@ public class CDragDrop : MonoBehaviour
     /// </summary>
     private void Start()
     {
-        if (_ownsCurrency && CurrencyManager.HasInstance)
+        if (CurrencyManager.HasInstance)
         {
             CurrencyManager.Instance.InitializeSilver(_startSilver);
         }
