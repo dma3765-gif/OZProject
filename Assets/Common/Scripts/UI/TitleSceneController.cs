@@ -86,8 +86,10 @@ public sealed class TitleSceneController : MonoBehaviour
         PlayButtonClickSound();
         TraceEx.Log("[TitleSceneController] 설정 버튼 클릭", 2);
 
-        // 설정창 프리팹 연결 예정
-        // Instantiate(_settingsWindowPrefab, _settingsWindowParent);
+        if (CSettingManager.HasInstance)
+        {
+            CSettingManager.Instance.OpenSettings();
+        }
     }
 
     /// <summary>
