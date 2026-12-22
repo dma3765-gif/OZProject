@@ -28,7 +28,7 @@ public class CHero : MonoBehaviour
     [SerializeField] private CHeroStarView _starView;    // 머리 위 별 표시 (없으면 별 없이 동작)
 
     [Header("배치")]
-    [SerializeField] private float _footOffset = -1.0f;    // 칸 중앙 기준 발 위치 (음수 = 중앙보다 아래, 영웅 로컬 단위) → 스프라이트 피벗이 여기에 놓인다
+    [SerializeField] private float _footOffset = -0.5f;   // 칸 중앙 기준 발 위치 (음수 = 중앙보다 아래, 영웅 로컬 단위) → 스프라이트 피벗이 여기에 놓인다
     [SerializeField] private float _visualHeight = 2.3f;    // 기본 그림 높이 (영웅 로컬 단위) → 이미지 크기가 달라도 모든 영웅을 같은 키로
 
     private CDataSO_Object_Player _data;

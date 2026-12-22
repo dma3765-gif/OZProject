@@ -45,6 +45,12 @@ public class CUnitHpBar : MonoBehaviour
     // 체력바 정렬 순서 시작값
     public int SortingOrder => BarSortingOrder;
 
+    // 지금 체력바가 보이는지 (전투 중 + 살아 있음)
+    public bool IsVisible => _wasVisible;
+
+    // 유닛 위치에서 체력바 윗변까지 높이 (월드 단위) → 머리 위 다른 표시를 이 위로 올릴 때 쓴다
+    public float TopHeight => _headHeight + _size.y * 0.5f;
+
     private CBattleUnitBase _unit;
     private Transform _root;
     private SpriteRenderer _back;
