@@ -26,7 +26,7 @@ public class CStageSO : ScriptableObject
     [Serializable]
     public struct SStageEnemyInfo
     {
-        [Header("x범위 5 ~ 14, y범위 0 ~ 7")]
+        [Header("x범위 5 ~ 13, y범위 0 ~ 6")]
         public Vector2 _spwanPoint;
         public string _id;
         public int _level;

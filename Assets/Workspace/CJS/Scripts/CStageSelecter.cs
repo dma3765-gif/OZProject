@@ -40,7 +40,7 @@ public class CStageSelecter : MonoBehaviour
             enabled = false;
             return;
         }
-        _index = Mathf.Min(_save.SaveInfo.ClearStage + 1, _stages.Length);
+        _index = Mathf.Min(_save.SaveInfo.ClearStage, _stages.Length - 1);
         Debug.Log(_index);
         ShowStageRefresh();
     }
@@ -122,7 +122,7 @@ public class CStageSelecter : MonoBehaviour
         clear = _save.SaveInfo.ClearStage;
 
         bool prev = _index > 0;
-        bool next = _index < Mathf.Min(_stages.Length - 1, clear + 1);
+        bool next = _index < Mathf.Min(_stages.Length - 1, clear);
 
         _prevButton.gameObject.SetActive(prev);
         _nextButton.gameObject.SetActive(next);
