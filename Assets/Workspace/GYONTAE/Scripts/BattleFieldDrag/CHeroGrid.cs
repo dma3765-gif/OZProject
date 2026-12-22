@@ -114,6 +114,27 @@ public class CHeroGrid : MonoBehaviour
     }
 
     /// <summary>
+    /// 칸 네 꼭짓점의 월드 좌표를 corners 에 담는다. (좌하 → 우하 → 우상 → 좌상)
+    /// </summary>
+    public void GetCellCorners(Vector2Int cell, Vector3[] corners)
+    {
+        if (corners == null || corners.Length < 4)
+        {
+            return;
+        }
+
+        float left = cell.x * _cellSize;
+        float bottom = cell.y * _cellSize;
+        float right = left + _cellSize;
+        float top = bottom + _cellSize;
+
+        corners[0] = transform.TransformPoint(new Vector3(left, bottom, 0f));
+        corners[1] = transform.TransformPoint(new Vector3(right, bottom, 0f));
+        corners[2] = transform.TransformPoint(new Vector3(right, top, 0f));
+        corners[3] = transform.TransformPoint(new Vector3(left, top, 0f));
+    }
+
+    /// <summary>
     /// 광선이 그리드 평면과 만나는 칸을 구한다. 평면과 만나지 않거나 그리드 밖이면 false
     /// ㄴ 그리드가 기울어져 있으면 화면 좌표 → 칸 변환은 이 방법으로 해야 보이는 칸과 맞는다.
     /// </summary>
@@ -159,8 +180,9 @@ public class CHeroGrid : MonoBehaviour
         }
 
         _heroes[cell.x, cell.y] = hero;
-        hero.SetCell(new SCellRef(this, cell));
+        // 위치를 먼저 옮긴다 → SetCell 에서 판정 영역을 이 위치 기준으로 맞춘다
         hero.transform.position = CellToWorld(cell);
+        hero.SetCell(new SCellRef(this, cell));
     }
 
     /// <summary>
@@ -206,8 +228,9 @@ public class CHeroGrid : MonoBehaviour
         }
 
         _items[cell.x, cell.y] = item;
-        item.SetCell(new SCellRef(this, cell));
+        // 위치를 먼저 옮긴다 → SetCell 에서 판정 영역을 이 위치 기준으로 맞춘다
         item.transform.position = CellToWorld(cell);
+        item.SetCell(new SCellRef(this, cell));
     }
 
     /// <summary>

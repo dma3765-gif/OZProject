@@ -20,6 +20,9 @@ public class CItemBoard : MonoBehaviour
     // 아이템 드래그 종료 (합성된 경우 드래그한 아이템은 이미 파괴 / 풀 반납 처리됨)
     public event Action<CItem, EDropResult> OnItemDragEnded;
 
+    // 보드를 비추는 카메라 (영웅 보드와 같은 카메라) → 아이템 클릭 판정 영역을 칸에 맞출 때
+    public Camera ViewCamera => _board != null ? _board.ViewCamera : null;
+
     [Header("아이템")]
     [SerializeField] private CItem _itemPrefab;
     [SerializeField] private int _maxItemLevel = 3;    // 아이템 스프라이트가 동 / 은 / 금 3단계

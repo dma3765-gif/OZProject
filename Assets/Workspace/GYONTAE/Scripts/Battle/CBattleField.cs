@@ -9,11 +9,19 @@ public class CBattleField
     // 몬스터 영역이 시작되는 x (= 아군 필드 가로 칸 수)
     public int MonsterStartX => _monsterStartX;
 
+    // 전체 가로 / 세로 칸 수
+    public int Width => _width;
+    public int Height => _height;
+
+    // 빈 칸으로 이어진 길 찾기 (유닛 이동용)
+    public CBattlePathFinder PathFinder => _pathFinder;
+
     private readonly CHeroGrid _fieldGrid;
     private readonly int _width;
     private readonly int _height;
     private readonly int _monsterStartX;
     private readonly CBattleUnitBase[,] _units;
+    private readonly CBattlePathFinder _pathFinder;
 
     /// <summary>
     /// 아군 필드 좌하단을 원점으로 두 그리드를 이어 붙인다.
@@ -25,6 +33,7 @@ public class CBattleField
         _width = fieldGrid.Width + monsterArea.Width;
         _height = Mathf.Max(fieldGrid.Height, monsterArea.Height);
         _units = new CBattleUnitBase[_width, _height];
+        _pathFinder = new CBattlePathFinder(this);
     }
 
     /// <summary>

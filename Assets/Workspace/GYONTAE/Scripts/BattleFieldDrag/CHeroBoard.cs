@@ -24,6 +24,9 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
     // 풀 사용 여부 (같은 보드에 붙은 시스템이 같은 규칙으로 생성 / 반환하도록)
     public bool UsePool => _usePool;
 
+    // 보드를 비추는 카메라 → 영웅 / 아이템 클릭 판정 영역을 화면에 보이는 칸에 맞출 때 쓴다
+    public Camera ViewCamera => _camera;
+
     // 소환으로 대기석에 영웅이 배치됨
     public event Action<CHero> OnHeroPlaced;
 
@@ -97,6 +100,9 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
     // 처음 쓸 때 만든다 → 플레이 중 스크립트가 다시 컴파일돼 비어도 다시 만들어진다
     private CBoardServices Services => _services ??= new CBoardServices(_camera, _fieldGrid, _benchGrid, _highlight);
     private CHero _draggingHero;
+
+    // 칸이 아닌 드롭 구역 (판매 휴지통 등) → 칸보다 먼저 판정
+    private readonly CHeroDropZones _dropZones = new CHeroDropZones();
     private bool _isBattle;
 
     /// <summary>
@@ -250,6 +256,13 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
         // 화면의 포인터 위치에 그대로 따라오게 (카메라 광선 위의 점)
         hero.transform.position = world;
 
+        // 드롭 구역 위면 칸 하이라이트 대신 구역이 표시한다
+        if (_dropZones.UpdateHover(hero, screenPosition) != null)
+        {
+            HideHighlight();
+            return;
+        }
+
         SCellRef target = FindCell(world);
         ShowHighlight(target, Evaluate(hero, target));
     }
@@ -261,6 +274,21 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
     {
         if (hero == null || hero != _draggingHero)
         {
+            return;
+        }
+
+        IHeroDropZone zone = _dropZones.Find(screenPosition);
+
+        // 드롭 구역에 놓았다 → 영웅을 원래 칸으로 돌려놓은 뒤 구역에 넘긴다 (판매 등)
+        if (zone != null)
+        {
+            FinishDrag(hero, default, EDropResult.Return);
+
+            if (zone.CanAccept(hero))
+            {
+                zone.Accept(hero);
+            }
+
             return;
         }
 
@@ -359,6 +387,22 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
     }
 
     /// <summary>
+    /// 칸이 아닌 드롭 구역(판매 휴지통 등)을 추가한다. (같은 구역은 한 번만)
+    /// </summary>
+    public void RegisterDropZone(IHeroDropZone zone)
+    {
+        _dropZones.Add(zone);
+    }
+
+    /// <summary>
+    /// 드롭 구역을 뺀다.
+    /// </summary>
+    public void UnregisterDropZone(IHeroDropZone zone)
+    {
+        _dropZones.Remove(zone);
+    }
+
+    /// <summary>
     /// 현재 보드 상태로 드롭 결과를 판정한다. (판정 규칙은 CHeroDropRule)
     /// </summary>
     private EDropResult Evaluate(CHero hero, SCellRef target)
@@ -374,6 +418,8 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
         _draggingHero = null;
         ReleaseDragLock(hero);
         HideHighlight();
+        _dropZones.ClearHover();
+
         hero.SetDragging(false);
 
         Execute(hero, target, result);

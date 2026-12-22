@@ -123,6 +123,22 @@ public class CBattleHeroInfoOpener : CHeroInfoOpenerBase<CHero>
         {
             Open(_hero);
         }
+
+        ShowLiveBars(_hero);
+    }
+
+    /// <summary>
+    /// 전투 중인 영웅이면 체력 / 마나 바를 지금 값으로 채운다. (전투 밖에서는 정보창이 최대 체력 / 시작 마나로 채워 둔다)
+    /// </summary>
+    private void ShowLiveBars(CHero hero)
+    {
+        if (!hero.TryGetComponent(out CHeroCombat combat) || !combat.IsInBattle)
+        {
+            return;
+        }
+
+        Panel.SetHp(combat.Hp, combat.MaxHp);
+        Panel.SetMana(combat.Mana, combat.MaxMana);
     }
 
     /// <summary>
