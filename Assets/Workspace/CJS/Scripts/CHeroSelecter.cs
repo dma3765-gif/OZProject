@@ -27,6 +27,7 @@ public class CHeroSelecter : MonoBehaviour
     private Vector3 _prevPos;
     private EDragState _state = EDragState.None;
     private CUniTaskOnes _uni = new();
+    private bool _isSelecting = false;
     #endregion
 
     #region 유니티 이벤트
@@ -48,6 +49,11 @@ public class CHeroSelecter : MonoBehaviour
 
     private void Update()
     {
+        if (_isSelecting)
+        {
+            return;
+        }
+
         switch (_state)
         {
             case EDragState.None:
@@ -112,8 +118,15 @@ public class CHeroSelecter : MonoBehaviour
             }
         }
 
+        _isSelecting = true;
         _stageUI.gameObject.SetActive(true);
         _uni.Cancel();
+    }
+
+    public void StageExit()
+    {
+        _isSelecting = false;
+        _stageUI.gameObject.SetActive(false);
     }
 
     // 선택 슬롯에 있는 영웅의 슬롯강화 적용

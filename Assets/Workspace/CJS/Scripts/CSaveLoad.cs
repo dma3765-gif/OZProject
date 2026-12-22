@@ -22,7 +22,7 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
         public void Clear()
         {
             Gold = 0;
-            ClearStage = -1;
+            ClearStage = 0;
             SelectHeros = new string[4];
             VolumeBG = 1;
             VolumeFX = 1;

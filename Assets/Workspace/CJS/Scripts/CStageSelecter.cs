@@ -40,8 +40,8 @@ public class CStageSelecter : MonoBehaviour
             enabled = false;
             return;
         }
-        _index = Mathf.Min(_save.SaveInfo.ClearStage, _stages.Length - 1);
-        Debug.Log(_index);
+        int clear = Mathf.Max(_save.SaveInfo.ClearStage, 0);
+        _index = Mathf.Min(clear, _stages.Length - 1);
         ShowStageRefresh();
     }
     #endregion
