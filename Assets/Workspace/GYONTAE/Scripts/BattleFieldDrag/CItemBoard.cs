@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 /// <summary>
@@ -8,18 +7,6 @@ using UnityEngine;
 /// </summary>
 public class CItemBoard : MonoBehaviour
 {
-    // 대기석에 아이템이 생성됨
-    public event Action<CItem> OnItemPlaced;
-
-    // 아이템 합성 (레벨이 오른 아이템)
-    public event Action<CItem> OnItemMerged;
-
-    // 아이템 장착 (아이템, 장착한 영웅)
-    public event Action<CItem, CHero> OnItemEquipped;
-
-    // 아이템 드래그 종료 (합성된 경우 드래그한 아이템은 이미 파괴 / 풀 반납 처리됨)
-    public event Action<CItem, EDropResult> OnItemDragEnded;
-
     // 보드를 비추는 카메라 (영웅 보드와 같은 카메라) → 아이템 클릭 판정 영역을 칸에 맞출 때
     public Camera ViewCamera => _board != null ? _board.ViewCamera : null;
 
@@ -137,8 +124,15 @@ public class CItemBoard : MonoBehaviour
         CItem item = CPoolSpawner.Spawn(_itemPrefab, bench.CellToWorld(cell), transform, _board.UsePool);
         item.Init(data, Mathf.Clamp(level, 1, _maxItemLevel), this);
         bench.SetItem(cell, item);
-        OnItemPlaced?.Invoke(item);
         return true;
+    }
+
+    /// <summary>
+    /// 영웅이 사라질 때(판매) 장착 아이템을 모두 대기석으로 돌려보낼 자리가 있는지
+    /// </summary>
+    public bool CanReturnItemsOf(CHero hero)
+    {
+        return _transfer == null || _transfer.CanReturnItemsOf(hero);
     }
 
     /// <summary>
@@ -336,8 +330,6 @@ public class CItemBoard : MonoBehaviour
         {
             Debug.Log($"[CItemBoard] 아이템 {item.Data.Id} Lv{item.Level} → {result}");
         }
-
-        OnItemDragEnded?.Invoke(item, result);
     }
 
     /// <summary>
@@ -369,14 +361,12 @@ public class CItemBoard : MonoBehaviour
                 CItem merged = hero != null ? MergeIntoHero(item, hero) : MergeIntoItem(item, other);
 
                 CSfxPlayer.PlayByStep(_mergeSfxIds, merged != null ? merged.Level - 1 : 0);
-                OnItemMerged?.Invoke(merged);
                 break;
 
             case EDropResult.Equip:
                 DetachItem(item);
                 hero.GetComponent<CHeroItemSlots>().TryEquip(item);
                 CSfxPlayer.PlayByStep(_equipSfxIds, item.Level - 1);
-                OnItemEquipped?.Invoke(item, hero);
                 break;
 
             default:

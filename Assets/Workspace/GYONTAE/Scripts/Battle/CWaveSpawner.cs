@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -23,12 +22,6 @@ public class CWaveSpawner : MonoBehaviour
 
     // 마지막 웨이브까지 소환을 끝내고 몬스터를 모두 처치했는지
     public bool IsCleared => _waves != null && _waveIndex == _waves.Length - 1 && IsWaveSpawnDone() && _monsters.Count == 0;
-
-    // 웨이브가 시작될 때 (웨이브 번호)
-    public event Action<int> OnWaveStarted;
-
-    // 몬스터를 처치했을 때 → 보상 지급 등은 구독하는 쪽에서
-    public event Action<CDataSO_Object_Enemy> OnMonsterKilled;
 
     [Header("참조")]
     [SerializeField] private CHeroGrid _monsterArea;
@@ -134,8 +127,6 @@ public class CWaveSpawner : MonoBehaviour
         BuildSpawnList(_waves[waveIndex], _extraCounts != null && waveIndex < _extraCounts.Length ? _extraCounts[waveIndex] : 0);
         _spawnTimer = waveIndex == 0 ? 0f : _stage.WaveDelay;
 
-        OnWaveStarted?.Invoke(_waveIndex);
-
         if (_logWave)
         {
             Debug.Log($"[Wave] 웨이브 {_waveIndex + 1} / {_waves.Length} 시작");
@@ -219,7 +210,7 @@ public class CWaveSpawner : MonoBehaviour
 
         for (int i = 0; i < extraCount; i++)
         {
-            _spawns.Add(wave.Spawns[UnityEngine.Random.Range(0, wave.Spawns.Length)]);
+            _spawns.Add(wave.Spawns[Random.Range(0, wave.Spawns.Length)]);
         }
     }
 
@@ -291,7 +282,6 @@ public class CWaveSpawner : MonoBehaviour
         monster.OnDied -= HandleMonsterDied;
         _monsters.Remove(monster);
 
-        OnMonsterKilled?.Invoke(monster.Data);
         CPoolSpawner.Despawn(monster.gameObject);
     }
 

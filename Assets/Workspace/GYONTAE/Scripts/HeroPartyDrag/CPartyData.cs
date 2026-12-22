@@ -110,7 +110,7 @@ public class CPartyData : ScriptableObject
     }
 
     /// <summary>
-    /// 저장된 영웅 ID 로 파티를 다시 채운다. 데이터베이스에 없는 ID 는 건너뛴다.
+    /// 파티를 비우고 저장된 영웅 ID 로 다시 채운다. 데이터베이스에 없는 ID 는 건너뛴다.
     /// </summary>
     public bool TryLoadFromIds(string[] ids, CDataBaseSO_Players database)
     {
@@ -119,6 +119,7 @@ public class CPartyData : ScriptableObject
             return false;
         }
 
+        ResetParty();
         bool loaded = false;
 
         for (int i = 0; i < ids.Length && i < _slots.Length; i++)

@@ -136,7 +136,8 @@ public class CHeroSellZone : MonoBehaviour, IHeroDropZone
             return;
         }
 
-        SetView(_blockedColor, "판매 불가\n<size=70%>전투 중인 영웅</size>");
+        string reason = _seller != null ? _seller.GetBlockReason(hero) : "판매기 없음";
+        SetView(_blockedColor, $"판매 불가\n<size=70%>{reason}</size>");
     }
 
     /// <summary>

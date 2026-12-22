@@ -25,11 +25,11 @@ public class CRangeRectRenderer
         _root = new GameObject(name).transform;
         _root.SetParent(owner, false);
 
-        _fill = CreateRenderer("Fill", sortingOrder);
+        _fill = CSquareSprite.CreateRenderer(_root, "Fill", Color.white, sortingOrder);
 
         for (int i = 0; i < _borders.Length; i++)
         {
-            _borders[i] = CreateRenderer($"Border_{i}", sortingOrder);
+            _borders[i] = CSquareSprite.CreateRenderer(_root, $"Border_{i}", Color.white, sortingOrder);
         }
 
         SetVisible(false);
@@ -72,20 +72,6 @@ public class CRangeRectRenderer
         SetRect(_borders[3], new Vector2(halfW - line * 0.5f, 0f), new Vector2(line, height), border, sortingLayerId);    // 오른쪽
 
         SetVisible(true);
-    }
-
-    /// <summary>
-    /// 흰색 사각형 스프라이트 렌더러를 하나 만든다.
-    /// </summary>
-    private SpriteRenderer CreateRenderer(string objectName, int sortingOrder)
-    {
-        GameObject go = new GameObject(objectName);
-        go.transform.SetParent(_root, false);
-
-        SpriteRenderer spriteRenderer = go.AddComponent<SpriteRenderer>();
-        spriteRenderer.sprite = CSquareSprite.Sprite;
-        spriteRenderer.sortingOrder = sortingOrder;
-        return spriteRenderer;
     }
 
     /// <summary>

@@ -30,23 +30,11 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
     // 소환으로 대기석에 영웅이 배치됨
     public event Action<CHero> OnHeroPlaced;
 
-    // 드래그 시작
-    public event Action<CHero> OnDragStarted;
-
     // 드래그 종료 (합성된 경우 영웅은 이미 파괴 / 풀 반납 처리됨)
     public event Action<CHero, EDropResult> OnDragEnded;
 
-    // 이동 (영웅, 이전 칸, 새 칸)
-    public event Action<CHero, SCellRef, SCellRef> OnHeroMoved;
-
-    // 교체 (드래그한 영웅, 밀려난 영웅)
-    public event Action<CHero, CHero> OnHeroSwapped;
-
     // 합성 (새로 생성된 영웅)
     public event Action<CHero> OnHeroMerged;
-
-    // 필드 최대 배치 수 변경 (진영 확장)
-    public event Action<int> OnMaxFieldCountChanged;
 
     // 전투 상태가 바뀜 (전투 중 여부)
     public event Action<bool> OnBattleChanged;
@@ -208,7 +196,6 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
 
         _maxFieldCount = Mathf.Min(_maxFieldCount + amount, maxCells);
         CSfxPlayer.Play(_expandSfxId);
-        OnMaxFieldCountChanged?.Invoke(_maxFieldCount);
         return true;
     }
 
@@ -236,7 +223,6 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
         _draggingHero = hero;
         hero.SetDragging(true);
         CSfxPlayer.Play(_dragStartSfxId);
-        OnDragStarted?.Invoke(hero);
         return true;
     }
 
@@ -453,7 +439,6 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
                 from.Grid.ClearCell(from.Cell);
                 target.Grid.SetHero(target.Cell, hero);
                 CSfxPlayer.Play(IsEnteringField(from, target) ? _enterFieldSfxId : _moveSfxId);
-                OnHeroMoved?.Invoke(hero, from, target);
                 break;
 
             case EDropResult.Swap:
@@ -491,8 +476,6 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
         }
 
         CSfxPlayer.Play(_swapSfxId);
-        // 아이템과 교체한 경우 other 는 null
-        OnHeroSwapped?.Invoke(hero, other);
     }
 
     /// <summary>

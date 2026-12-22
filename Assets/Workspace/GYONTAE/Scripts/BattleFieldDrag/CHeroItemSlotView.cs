@@ -29,7 +29,7 @@ public class CHeroItemSlotView : MonoBehaviour
     [SerializeField] private bool _hideEmptyInBattle = true;   // 전투 중 빈 슬롯 숨김 (체력 / 마나 바와 겹침 방지)
 
     private CHeroItemSlots _slots;
-    private CBattleUnitBase _unit;   // 전투 중인지 확인용 (없으면 항상 보임)
+    private CHeroCombat _combat;   // 전투 중 / 쓰러짐 확인용 (없으면 항상 보임)
     private SpriteRenderer[] _backgrounds;
     private SpriteRenderer[] _borders;
 
@@ -39,7 +39,7 @@ public class CHeroItemSlotView : MonoBehaviour
     private void Awake()
     {
         _slots = GetComponent<CHeroItemSlots>();
-        _unit = GetComponent<CBattleUnitBase>();
+        _combat = GetComponent<CHeroCombat>();
         CreateRenderers();
     }
 
@@ -58,7 +58,8 @@ public class CHeroItemSlotView : MonoBehaviour
         // 테두리 = 영웅 + SortingOffset, 배경 +1 (아이콘은 +2 로 CHeroItemSlots 가 맞춘다)
         int order = heroRenderer.sortingOrder + CHeroItemSlots.SortingOffset;
         int layerId = heroRenderer.sortingLayerID;
-        bool hideEmpty = _hideEmptyInBattle && _unit != null && _unit.IsInBattle;
+        bool hideEmpty = _hideEmptyInBattle && _combat != null && _combat.IsInBattle;
+        bool isFallen = _combat != null && _combat.IsFallen;   // 쓰러진 영웅은 통째로 숨겨져 있다 → 여기서 다시 켜지 않는다
 
         for (int i = 0; i < CHeroItemSlots.MaxSlotCount; i++)
         {
@@ -68,7 +69,7 @@ public class CHeroItemSlotView : MonoBehaviour
             UpdateSlotRenderer(_borders[i], position, layerId, order, GetBorderColor(item));
             UpdateSlotRenderer(_backgrounds[i], position, layerId, order + 1, item != null ? _filledColor : _emptyColor);
 
-            bool visible = item != null || !hideEmpty;
+            bool visible = !isFallen && (item != null || !hideEmpty);
             _borders[i].enabled = visible;
             _backgrounds[i].enabled = visible;
         }

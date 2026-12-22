@@ -16688,8 +16688,8 @@ MonoBehaviour:
   _retreatPopup: {fileID: 1153518393}
   _retreatConfirmButton: {fileID: 2116734569}
   _retreatCancelButton: {fileID: 1178476641}
-  _gameOverPopup: {fileID: 0}
-  _gameOverConfirmButton: {fileID: 0}
+  _gameOverPopup: {fileID: 871766332}
+  _gameOverConfirmButton: {fileID: 1272872140}
   _stageClearPopup: {fileID: 1055787770}
   _clearRecordText: {fileID: 313069173}
   _clearDifficultyText: {fileID: 1085414482}

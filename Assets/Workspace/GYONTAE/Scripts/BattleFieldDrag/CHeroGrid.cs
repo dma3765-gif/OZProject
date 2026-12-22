@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// XY 평면(2D) 그리드. transform.position 이 좌하단 꼭짓점이다. (회전은 고려하지 않음)
+/// XY 평면(2D) 그리드. transform.position 이 좌하단 꼭짓점이다. (그리드가 기울어져도 칸 계산은 그리드 기준 좌표로 한다)
 /// </summary>
 public class CHeroGrid : MonoBehaviour
 {
