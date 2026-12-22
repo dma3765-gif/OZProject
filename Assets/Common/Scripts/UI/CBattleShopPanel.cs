@@ -268,11 +268,11 @@ public sealed class CBattleShopPanel : MonoBehaviour
     {
         if (row.TryGetComponent(out Image rowImage))
         {
-            rowImage.color = new Color(0.24f, 0.19f, 0.14f, 1f);
+            rowImage.color = Color.white;
         }
         if (_offerButtons[index] != null)
         {
-            _offerButtons[index].colors = MakeButtonColors(new Color(0.24f, 0.19f, 0.14f), new Color(0.31f, 0.25f, 0.18f), new Color(0.39f, 0.3f, 0.19f));
+            _offerButtons[index].colors = MakeButtonColors(Color.white, new Color(1f, 0.94f, 0.8f), new Color(0.86f, 0.69f, 0.43f));
         }
 
         if (_offerTitleTexts != null && index < _offerTitleTexts.Length && _offerTitleTexts[index] != null)
@@ -321,8 +321,8 @@ public sealed class CBattleShopPanel : MonoBehaviour
             RectTransform rect = _finishButton.GetComponent<RectTransform>();
             if (rect != null)
             {
-                rect.anchorMin = new Vector2(0.5f, 0.11f);
-                rect.anchorMax = new Vector2(0.5f, 0.11f);
+                rect.anchorMin = new Vector2(0.5f, 0.082f);
+                rect.anchorMax = new Vector2(0.5f, 0.082f);
                 rect.pivot = new Vector2(0.5f, 0.5f);
                 rect.anchoredPosition = Vector2.zero;
                 rect.sizeDelta = new Vector2(460f, 72f);
@@ -441,7 +441,7 @@ public sealed class CBattleShopPanel : MonoBehaviour
             }
             if (_offerBackgrounds != null && i < _offerBackgrounds.Length && _offerBackgrounds[i] != null)
             {
-                _offerBackgrounds[i].color = i == index ? new Color(0.3f, 0.22f, 0.13f, 1f) : new Color(0.18f, 0.155f, 0.13f, 1f);
+                _offerBackgrounds[i].color = i == index ? new Color(1f, 0.8f, 0.48f, 1f) : Color.white;
             }
         }
 
@@ -531,7 +531,7 @@ public sealed class CBattleShopPanel : MonoBehaviour
         }
         if (_offerBackgrounds != null && index < _offerBackgrounds.Length && _offerBackgrounds[index] != null)
         {
-            _offerBackgrounds[index].color = purchased ? new Color(0.12f, 0.12f, 0.11f, 1f) : new Color(0.22f, 0.18f, 0.14f, 1f);
+            _offerBackgrounds[index].color = purchased ? new Color(0.52f, 0.52f, 0.49f, 1f) : Color.white;
         }
         if (_offerButtons[index] != null && _offerButtons[index].TryGetComponent(out Outline outline))
         {
