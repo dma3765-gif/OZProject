@@ -34,8 +34,8 @@ public class CDragDrop : MonoBehaviour
     // 아이템 지정 소환 키 (아이템 목록 순서: 검 / 활 / 지팡이 / 갑옷)
     [SerializeField] private KeyCode[] _itemKeys = { KeyCode.Z, KeyCode.X, KeyCode.C, KeyCode.V };
 
-    [Header("재화 (단독 실행)")]
-    // 시작 은화 → 타이틀을 거치지 않고 이 씬만 실행했을 때만 지급
+    [Header("재화")]
+    // 스테이지 시작 은화 → 배틀씬에 들어올 때마다 이 값으로 맞춘다 (퇴각 후 다른 스테이지에 남은 은화가 넘어가지 않게)
     [SerializeField] private int _startSilver = 10;
     [SerializeField] private KeyCode _addSilverKey = KeyCode.S;
     [SerializeField] private int _addSilverAmount = 5;
@@ -46,9 +46,6 @@ public class CDragDrop : MonoBehaviour
     private EDropResult _lastResult = EDropResult.None;
     private string _lastMessage = "";
     private bool _isHelpOpen;
-
-    // 이 컴포넌트가 재화 매니저를 직접 만들었는지 → 그때만 시작 은화를 지급 (타이틀에서 넘어온 은화는 유지)
-    private bool _ownsCurrency;
 
     /// <summary>
     /// 참조가 비어 있으면 씬에서 찾고, 재화 매니저가 없으면 새로 만든다.
@@ -84,7 +81,6 @@ public class CDragDrop : MonoBehaviour
         if (!CurrencyManager.HasInstance)
         {
             new GameObject("CurrencyManager (Standalone)").AddComponent<CurrencyManager>();
-            _ownsCurrency = true;
         }
     }
 
@@ -110,11 +106,11 @@ public class CDragDrop : MonoBehaviour
     }
 
     /// <summary>
-    /// 재화 매니저를 직접 만들었으면 시작 은화를 지급한다.
+    /// 스테이지 시작 은화로 맞춘다. (재화 매니저는 씬이 바뀌어도 남으므로 들어올 때마다 초기화)
     /// </summary>
     private void Start()
     {
-        if (_ownsCurrency && CurrencyManager.HasInstance)
+        if (CurrencyManager.HasInstance)
         {
             CurrencyManager.Instance.InitializeSilver(_startSilver);
         }

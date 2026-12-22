@@ -22,6 +22,7 @@ public class CHeroStarView : MonoBehaviour
 
     private SpriteRenderer _badge;
     private CHero _hero;
+    private CHeroHeadLayout _headLayout;   // 머리 위 표시 시작 높이 (없으면 그림 윗변)
 
     /// <summary>
     /// 영웅 렌더러를 찾고 배지 렌더러를 미리 만들어 둔다.
@@ -34,6 +35,7 @@ public class CHeroStarView : MonoBehaviour
         }
 
         _hero = GetComponent<CHero>();
+        _headLayout = GetComponent<CHeroHeadLayout>();
         _starSize = Mathf.Max(0.01f, _starSize);
         CreateBadge();
     }
@@ -50,6 +52,7 @@ public class CHeroStarView : MonoBehaviour
 
         _badge.sortingLayerID = _heroRenderer.sortingLayerID;
         _badge.sortingOrder = _heroRenderer.sortingOrder + SortingOffset;
+        _badge.transform.localPosition = new Vector3(0f, GetBadgeY(), 0f);
     }
 
     /// <summary>
@@ -110,10 +113,16 @@ public class CHeroStarView : MonoBehaviour
     {
         float scale = _starSize / sprite.bounds.size.y;
 
-        // 영웅 기본 그림 윗변 → 영웅 종류 / 애니메이션과 상관없이 같은 높이
-        float y = _hero.VisualTop + _topMargin + _starSize * 0.5f;
-
         _badge.transform.localScale = Vector3.one * scale;
-        _badge.transform.localPosition = new Vector3(0f, y, 0f);
+        _badge.transform.localPosition = new Vector3(0f, GetBadgeY(), 0f);
+    }
+
+    /// <summary>
+    /// 배지 중앙 높이 (영웅 로컬). 머리 위 표시 시작 높이 기준 (_topMargin 이 아이템 칸 줄을 건너뛴다)
+    /// </summary>
+    private float GetBadgeY()
+    {
+        float baseY = _headLayout != null ? _headLayout.HeadBase : _hero.VisualTop;
+        return baseY + _topMargin + _starSize * 0.5f;
     }
 }

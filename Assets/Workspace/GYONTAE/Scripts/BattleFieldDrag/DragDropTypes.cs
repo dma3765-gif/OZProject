@@ -82,3 +82,29 @@ public interface IHeroMergeRule
     /// </summary>
     bool CanMerge(CHero dragged, CHero target);
 }
+
+/// <summary>
+/// 칸이 아닌 곳(판매 휴지통 등)에 영웅을 놓을 수 있게 하는 드롭 구역. 영웅 보드에 등록하면 칸보다 먼저 판정한다.
+/// </summary>
+public interface IHeroDropZone
+{
+    /// <summary>
+    /// 화면 좌표가 이 구역 위인지
+    /// </summary>
+    bool ContainsScreenPoint(Vector2 screenPosition);
+
+    /// <summary>
+    /// 이 영웅을 받을 수 있는지
+    /// </summary>
+    bool CanAccept(CHero hero);
+
+    /// <summary>
+    /// 영웅을 놓았을 때 처리. 영웅은 원래 칸으로 돌아간 상태로 넘어온다.
+    /// </summary>
+    void Accept(CHero hero);
+
+    /// <summary>
+    /// 드래그 중인 영웅이 구역 위에 올라왔는지 표시한다. (hero 가 null 이면 표시 끄기)
+    /// </summary>
+    void SetHover(CHero hero, bool isOver);
+}

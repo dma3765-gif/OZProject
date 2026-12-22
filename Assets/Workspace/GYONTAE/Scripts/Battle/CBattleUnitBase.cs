@@ -8,15 +8,6 @@ using UnityEngine;
 /// </summary>
 public abstract class CBattleUnitBase : MonoBehaviour
 {
-    // 상하좌우 4방향 이동
-    private static readonly Vector2Int[] Directions =
-    {
-        Vector2Int.right,
-        Vector2Int.left,
-        Vector2Int.up,
-        Vector2Int.down
-    };
-
     // 사망 여부
     public bool IsDead => _hp <= 0;
 
@@ -62,6 +53,12 @@ public abstract class CBattleUnitBase : MonoBehaviour
     // 이동 속도 (초당 칸 수)
     public float MoveSpeed => Stat.MoveSpeed;
 
+    // 유닛 아이디 (데이터 _id, 투사체 모양 고르기 등). 없으면 null
+    public virtual string UnitId => null;
+
+    // 몸 가운데 월드 위치 (투사체 출발 / 도착점). 기본은 발 위치에서 조금 위
+    public virtual Vector3 BodyCenter => transform.position + Vector3.up * 0.5f;
+
     // 앞쪽 방향 (x 부호, 영웅 +1). 0 이면 방향 구분 없이 사방을 공격 (몬스터)
     protected virtual int ForwardX => 0;
 
@@ -82,6 +79,10 @@ public abstract class CBattleUnitBase : MonoBehaviour
     private int _hp;
     private float _attackTimer;
 
+    // 원거리 기본 공격용 투사체 발사기 (없으면 바로 피해)
+    private CUnitProjectile _projectileLauncher;
+    private bool _projectileChecked;
+
     // 기절 / 보호막
     private readonly CUnitStatusEffects _status = new CUnitStatusEffects();
 
@@ -89,6 +90,9 @@ public abstract class CBattleUnitBase : MonoBehaviour
     private Vector3 _moveFrom;
     private Vector3 _moveTo;
     private float _moveProgress;
+
+    // 길 찾기 목적지(적 칸) 목록 → 매 프레임 새로 만들지 않게
+    private readonly List<Vector2Int> _goalCells = new List<Vector2Int>();
 
     /// <summary>
     /// 전투 그리드에 올리고 체력 / 쿨타임 / 이동 상태를 초기화한다. (풀 재사용 대비)
@@ -161,7 +165,7 @@ public abstract class CBattleUnitBase : MonoBehaviour
             return;
         }
 
-        TryStepToward(target.Cell);
+        TryStepToward(target, enemies);
     }
 
     /// <summary>
@@ -315,8 +319,34 @@ public abstract class CBattleUnitBase : MonoBehaviour
 
         // 대상이 죽기 전에 알린다 → 대상 위치로 방향을 잡을 수 있게
         OnAttacked?.Invoke(target);
-        target.TakeDamage(Attack);
+
+        // 원거리(사거리 2칸 이상)는 투사체가 닿을 때 피해, 근거리는 바로 피해
+        CUnitProjectile launcher = GetProjectileLauncher();
+
+        if (launcher != null && AttackRange > 1f)
+        {
+            launcher.Launch(target, Attack);
+        }
+        else
+        {
+            target.TakeDamage(Attack);
+        }
+
         OnBasicAttack();
+    }
+
+    /// <summary>
+    /// 투사체 발사기 (처음 한 번만 찾는다). 프리팹에 없으면 null → 원거리도 바로 피해
+    /// </summary>
+    private CUnitProjectile GetProjectileLauncher()
+    {
+        if (!_projectileChecked)
+        {
+            _projectileLauncher = GetComponent<CUnitProjectile>();
+            _projectileChecked = true;
+        }
+
+        return _projectileLauncher;
     }
 
     /// <summary>
@@ -328,50 +358,61 @@ public abstract class CBattleUnitBase : MonoBehaviour
     }
 
     /// <summary>
-    /// 상하좌우 빈 칸 중 목표에 가장 가까워지는 칸으로 한 칸 이동을 시작한다. 가까워지는 칸이 없으면 대기
+    /// 목표를 사거리에 넣을 수 있는 칸까지 빈 칸으로 이어진 가장 짧은 길을 찾아 한 칸 움직인다.
+    /// ㄴ 앞을 아군이 막고 있으면 옆으로 돌아간다. (예전: 거리가 줄어드는 칸만 골라서 막히면 그 자리에서 대기)
+    /// ㄴ 목표까지 가는 길이 아예 없으면(둘러싸임) 갈 수 있는 다른 적에게 간다. 그것도 없으면 대기
     /// </summary>
-    private void TryStepToward(Vector2Int targetCell)
+    private void TryStepToward<T>(T target, IReadOnlyList<T> enemies) where T : CBattleUnitBase
     {
         if (MoveSpeed <= 0f)
         {
             return;
         }
 
-        int bestSqr = (targetCell - _cell).sqrMagnitude;
-        Vector2Int bestCell = _cell;
+        int range = Mathf.Max(1, Mathf.FloorToInt(AttackRange));
 
-        for (int i = 0; i < Directions.Length; i++)
+        _goalCells.Clear();
+        _goalCells.Add(target.Cell);
+
+        if (_field.PathFinder.TryFindFirstStep(_cell, _goalCells, range, out Vector2Int step))
         {
-            Vector2Int next = _cell + Directions[i];
-
-            if (!_field.IsEmpty(next))
-            {
-                continue;
-            }
-
-            int sqr = (targetCell - next).sqrMagnitude;
-
-            if (sqr >= bestSqr)
-            {
-                continue;
-            }
-
-            bestSqr = sqr;
-            bestCell = next;
-        }
-
-        if (bestCell == _cell)
-        {
+            StepTo(step);
             return;
         }
 
+        // 목표가 막혀 있다 → 다른 적 중 닿을 수 있는 가장 가까운 적에게
+        _goalCells.Clear();
+
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            T enemy = enemies[i];
+
+            if (enemy == null || enemy.IsDead || enemy == target)
+            {
+                continue;
+            }
+
+            _goalCells.Add(enemy.Cell);
+        }
+
+        if (_field.PathFinder.TryFindFirstStep(_cell, _goalCells, range, out step))
+        {
+            StepTo(step);
+        }
+    }
+
+    /// <summary>
+    /// 옆 칸으로 한 칸 이동을 시작한다.
+    /// </summary>
+    private void StepTo(Vector2Int next)
+    {
         // 도착할 칸을 먼저 차지해 둔다 → 두 유닛이 같은 칸으로 들어가지 않게
         _field.ClearCell(_cell, this);
-        _field.SetUnit(bestCell, this);
+        _field.SetUnit(next, this);
 
         _moveFrom = transform.position;
-        _moveTo = _field.CellToWorld(bestCell);
-        _cell = bestCell;
+        _moveTo = _field.CellToWorld(next);
+        _cell = next;
         _moveProgress = 0f;
         _isMoving = true;
     }

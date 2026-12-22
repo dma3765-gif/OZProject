@@ -40,7 +40,7 @@ public class CStageSelecter : MonoBehaviour
             enabled = false;
             return;
         }
-        _index = Mathf.Min(_save.SaveInfo.ClearStage + 1, _stages.Length);
+        _index = Mathf.Min(_save.SaveInfo.ClearStage, _stages.Length - 1);
         Debug.Log(_index);
         ShowStageRefresh();
     }
@@ -101,7 +101,20 @@ public class CStageSelecter : MonoBehaviour
     {
         // 텍스트 설정
         _showStageName.SetText(_stages[_index].Name);
-        _showDifficult.SetText($"{_stages[_index].Difficult} Mode");
+        string diffi = null;
+        switch (_stages[_index].Difficult)
+        {
+            case CStageSO.EDifficult.Easy:
+                diffi = "<color=green>쉬움</color>";
+                break;
+            case CStageSO.EDifficult.Normal:
+                diffi = "<color=blue>보통</color>";
+                break;
+            case CStageSO.EDifficult.Hard:
+                diffi = "<color=red>어려움</color>";
+                break;
+        }
+        _showDifficult.SetText($"난이도 : {diffi} ");
         _showReward.SetText($"보상 : {_stages[_index].ClearGold} 금화");
 
         // 전 / 다음 스테이지 버튼 표시
@@ -109,7 +122,7 @@ public class CStageSelecter : MonoBehaviour
         clear = _save.SaveInfo.ClearStage;
 
         bool prev = _index > 0;
-        bool next = _index < Mathf.Min(_stages.Length - 1, clear + 1);
+        bool next = _index < Mathf.Min(_stages.Length - 1, clear);
 
         _prevButton.gameObject.SetActive(prev);
         _nextButton.gameObject.SetActive(next);

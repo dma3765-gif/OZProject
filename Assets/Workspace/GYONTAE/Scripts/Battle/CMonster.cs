@@ -14,6 +14,12 @@ public class CMonster : CBattleUnitBase
     // 레벨이 적용된 현재 스탯
     public override SStatData Stat => _stat;
 
+    // 몬스터 아이디 (투사체 모양 고르기)
+    public override string UnitId => _data != null ? _data.Id : null;
+
+    // 몬스터 그림 가운데 (투사체 출발 / 도착점)
+    public override Vector3 BodyCenter => _renderer != null && _renderer.sprite != null ? _renderer.bounds.center : base.BodyCenter;
+
     [Header("참조")]
     [SerializeField] private SpriteRenderer _renderer;
 

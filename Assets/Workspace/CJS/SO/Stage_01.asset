@@ -19,23 +19,29 @@ MonoBehaviour:
   - _stageType: 0
     _enableDemonProposal: 0
     _enemys:
-    - _spwanPoint: {x: 14, y: 3}
+    - _spwanPoint: {x: 12, y: 3}
       _id: enemy_test01
       _level: 1
-      _items: []
+      _items:
+      - 
+    - _spwanPoint: {x: 12, y: 5}
+      _id: enemy_test02
+      _level: 1
+      _items:
+      - 
     _roundReward: 6
   - _stageType: 2
     _enableDemonProposal: 1
     _enemys:
-    - _spwanPoint: {x: 12, y: 5}
+    - _spwanPoint: {x: 10, y: 5}
       _id: enemy_test01
       _level: 1
       _items: []
-    - _spwanPoint: {x: 14, y: 3}
-      _id: enemy_test01
+    - _spwanPoint: {x: 13, y: 3}
+      _id: enemy_test02
       _level: 1
       _items: []
-    - _spwanPoint: {x: 12, y: 1}
+    - _spwanPoint: {x: 10, y: 1}
       _id: enemy_test01
       _level: 1
       _items: []
@@ -43,48 +49,78 @@ MonoBehaviour:
   - _stageType: 1
     _enableDemonProposal: 0
     _enemys:
-    - _spwanPoint: {x: 12, y: 5}
+    - _spwanPoint: {x: 9, y: 6}
       _id: enemy_test01
       _level: 1
       _items: []
-    - _spwanPoint: {x: 14, y: 3}
+    - _spwanPoint: {x: 9, y: 3}
       _id: enemy_test01
       _level: 1
       _items: []
-    - _spwanPoint: {x: 12, y: 1}
+    - _spwanPoint: {x: 9, y: 0}
       _id: enemy_test01
       _level: 1
       _items: []
+    - _spwanPoint: {x: 12, y: 2}
+      _id: enemy_test02
+      _level: 1
+      _items:
+      - item_bow
+    - _spwanPoint: {x: 12, y: 4}
+      _id: enemy_test02
+      _level: 1
+      _items:
+      - item_bow
     _roundReward: 6
   - _stageType: 2
     _enableDemonProposal: 0
     _enemys:
-    - _spwanPoint: {x: 12, y: 5}
+    - _spwanPoint: {x: 9, y: 6}
       _id: enemy_test01
-      _level: 1
+      _level: 2
       _items: []
-    - _spwanPoint: {x: 14, y: 3}
+    - _spwanPoint: {x: 9, y: 3}
       _id: enemy_test01
-      _level: 1
+      _level: 2
       _items: []
-    - _spwanPoint: {x: 12, y: 1}
+    - _spwanPoint: {x: 9, y: 0}
       _id: enemy_test01
-      _level: 1
+      _level: 2
+      _items: []
+    - _spwanPoint: {x: 12, y: 2}
+      _id: enemy_test02
+      _level: 2
+      _items: []
+    - _spwanPoint: {x: 12, y: 4}
+      _id: enemy_test02
+      _level: 2
       _items: []
     _roundReward: 6
   - _stageType: 0
     _enableDemonProposal: 0
     _enemys:
-    - _spwanPoint: {x: 12, y: 5}
+    - _spwanPoint: {x: 9, y: 6}
       _id: enemy_test01
-      _level: 1
+      _level: 2
       _items: []
-    - _spwanPoint: {x: 14, y: 3}
+    - _spwanPoint: {x: 9, y: 3}
       _id: enemy_test01
-      _level: 1
+      _level: 2
       _items: []
-    - _spwanPoint: {x: 12, y: 1}
+    - _spwanPoint: {x: 9, y: 0}
       _id: enemy_test01
-      _level: 1
+      _level: 2
+      _items: []
+    - _spwanPoint: {x: 12, y: 2}
+      _id: enemy_test02
+      _level: 2
+      _items: []
+    - _spwanPoint: {x: 12, y: 4}
+      _id: enemy_test02
+      _level: 2
+      _items: []
+    - _spwanPoint: {x: 12, y: 3}
+      _id: enemy_test02
+      _level: 3
       _items: []
     _roundReward: 6

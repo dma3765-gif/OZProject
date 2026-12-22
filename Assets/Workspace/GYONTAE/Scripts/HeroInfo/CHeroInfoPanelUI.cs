@@ -25,7 +25,10 @@ public class CHeroInfoPanelUI : MonoBehaviour
     [SerializeField] private TMP_Text _attackText;
     [SerializeField] private TMP_Text _magicText;
     [SerializeField] private TMP_Text _attackSpeedText;
-    [SerializeField] private TMP_Text _hpText;
+    [SerializeField] private TMP_Text _hpText;             // 현재 체력 / 최대 체력
+    [SerializeField] private Image _hpFill;                // 체력 비율만큼 가로로 채운다 (전투 밖에서는 가득)
+    [SerializeField] private TMP_Text _manaText;           // 현재 마나 / 최대 마나 (마나를 안 쓰는 영웅은 "-")
+    [SerializeField] private Image _manaFill;              // 마나 비율만큼 가로로 채운다 (전투 밖에서는 시작 마나 기준)
 
     [Header("스킬")]
     [SerializeField] private Image _skillIcon;
@@ -150,6 +153,28 @@ public class CHeroInfoPanelUI : MonoBehaviour
     }
 
     /// <summary>
+    /// 체력 바를 current / max 비율만큼 채우고 글자를 넣는다.
+    /// ㄴ 전투 중에는 정보창을 연 쪽이 매 프레임 현재 체력으로 부른다.
+    /// </summary>
+    public void SetHp(float current, float max)
+    {
+        SetFill(_hpFill, max > 0f ? current / max : 0f);
+        SetText(_hpText, $"{Mathf.RoundToInt(current)} / {Mathf.RoundToInt(max)}");
+    }
+
+    /// <summary>
+    /// 마나 바를 current / max 비율만큼 채우고 글자를 넣는다. 최대 마나가 없으면(시간마다 스킬) 비우고 "-"
+    /// ㄴ 전투 중에는 정보창을 연 쪽이 매 프레임 현재 마나로 부른다.
+    /// </summary>
+    public void SetMana(float current, float max)
+    {
+        bool usesMana = max > 0f;
+
+        SetFill(_manaFill, usesMana ? current / max : 0f);
+        SetText(_manaText, usesMana ? $"{Mathf.RoundToInt(current)} / {Mathf.RoundToInt(max)}" : "-");
+    }
+
+    /// <summary>
     /// 이름 / 레벨 / 스탯 / 초상화 / 스킬을 채운다.
     /// </summary>
     private void ShowBase(CDataSO_Object_Player data, int level, SStatData stat)
@@ -159,7 +184,8 @@ public class CHeroInfoPanelUI : MonoBehaviour
         SetText(_attackText, Mathf.RoundToInt(stat.Attack).ToString());
         SetText(_magicText, Mathf.RoundToInt(stat.Magic).ToString());
         SetText(_attackSpeedText, stat.AttackSpeed.ToString("0.00"));
-        SetText(_hpText, Mathf.RoundToInt(stat.Hp).ToString());
+        SetHp(stat.Hp, stat.Hp);
+        SetMana(stat.MpStart, stat.MpMax);
 
         if (_portrait != null)
         {
@@ -287,6 +313,23 @@ public class CHeroInfoPanelUI : MonoBehaviour
         {
             OnUnequipClicked?.Invoke(index);
         }
+    }
+
+    /// <summary>
+    /// 채움 이미지의 오른쪽 앵커를 비율 위치로 옮긴다 → 왼쪽부터 비율만큼 채워진다. 0 이면 숨김
+    /// </summary>
+    private static void SetFill(Image fill, float ratio)
+    {
+        if (fill == null)
+        {
+            return;
+        }
+
+        ratio = Mathf.Clamp01(ratio);
+
+        RectTransform fillRect = fill.rectTransform;
+        fillRect.anchorMax = new Vector2(ratio, fillRect.anchorMax.y);
+        fill.enabled = ratio > 0f;
     }
 
     /// <summary>

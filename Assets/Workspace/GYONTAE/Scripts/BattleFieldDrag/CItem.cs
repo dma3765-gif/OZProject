@@ -198,20 +198,18 @@ public class CItem : MonoBehaviour
     }
 
     /// <summary>
-    /// 대기석에서는 칸 전체를 클릭 판정으로 쓴다. (아이템 그림은 칸보다 작게 그려지므로)
+    /// 대기석에서는 화면에 보이는 칸 전체를 클릭 판정으로 쓴다. (아이템 그림은 칸보다 작게 그려지므로)
+    /// ㄴ 아이템 크기 / 그리드 기울기는 그리드가 계산해서 맞춘다.
     /// </summary>
     private void FitColliderToCell()
     {
-        float scale = transform.localScale.x;
-
-        if (_collider == null || scale <= 0f)
+        if (_collider == null || !_currentCell.IsValid)
         {
             return;
         }
 
-        // 아이템 자체 배율을 상쇄 → 부모(보드) 기준으로 칸 크기
-        _collider.size = _cellSize / scale;
-        _collider.offset = Vector2.zero;
+        Camera viewCamera = _board != null ? _board.ViewCamera : null;
+        CCellColliderFitter.FitToCell(_collider, _currentCell.Grid, _currentCell.Cell, viewCamera);
     }
 
     /// <summary>

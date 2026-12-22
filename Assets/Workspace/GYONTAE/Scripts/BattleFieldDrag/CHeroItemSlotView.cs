@@ -3,6 +3,7 @@ using UnityEngine;
 /// <summary>
 /// 영웅 머리 위 아이템 슬롯의 배경 / 테두리를 그린다. (빈 슬롯 회색, 아이템 레벨별 동 / 은 / 금 테두리)
 /// ㄴ 장착 데이터와 아이콘 위치는 CHeroItemSlots 가 맡고, 여기서는 보이는 것만 맡는다.
+/// ㄴ 전투 중에는 빈 슬롯을 숨긴다 → 머리 위 체력 / 마나 바와 겹치지 않게
 /// </summary>
 [RequireComponent(typeof(CHeroItemSlots))]
 public class CHeroItemSlotView : MonoBehaviour
@@ -24,7 +25,11 @@ public class CHeroItemSlotView : MonoBehaviour
         new Color(1f, 0.82f, 0.2f)
     };
 
+    [Header("전투")]
+    [SerializeField] private bool _hideEmptyInBattle = true;   // 전투 중 빈 슬롯 숨김 (체력 / 마나 바와 겹침 방지)
+
     private CHeroItemSlots _slots;
+    private CBattleUnitBase _unit;   // 전투 중인지 확인용 (없으면 항상 보임)
     private SpriteRenderer[] _backgrounds;
     private SpriteRenderer[] _borders;
 
@@ -34,6 +39,7 @@ public class CHeroItemSlotView : MonoBehaviour
     private void Awake()
     {
         _slots = GetComponent<CHeroItemSlots>();
+        _unit = GetComponent<CBattleUnitBase>();
         CreateRenderers();
     }
 
@@ -52,6 +58,7 @@ public class CHeroItemSlotView : MonoBehaviour
         // 테두리 = 영웅 + SortingOffset, 배경 +1 (아이콘은 +2 로 CHeroItemSlots 가 맞춘다)
         int order = heroRenderer.sortingOrder + CHeroItemSlots.SortingOffset;
         int layerId = heroRenderer.sortingLayerID;
+        bool hideEmpty = _hideEmptyInBattle && _unit != null && _unit.IsInBattle;
 
         for (int i = 0; i < CHeroItemSlots.MaxSlotCount; i++)
         {
@@ -60,6 +67,10 @@ public class CHeroItemSlotView : MonoBehaviour
 
             UpdateSlotRenderer(_borders[i], position, layerId, order, GetBorderColor(item));
             UpdateSlotRenderer(_backgrounds[i], position, layerId, order + 1, item != null ? _filledColor : _emptyColor);
+
+            bool visible = item != null || !hideEmpty;
+            _borders[i].enabled = visible;
+            _backgrounds[i].enabled = visible;
         }
     }
 

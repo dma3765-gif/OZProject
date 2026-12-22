@@ -28,7 +28,7 @@ public class CHero : MonoBehaviour
     [SerializeField] private CHeroStarView _starView;    // 머리 위 별 표시 (없으면 별 없이 동작)
 
     [Header("배치")]
-    [SerializeField] private float _footOffset = -0.15f;    // 칸 중앙 기준 발 위치 (음수 = 중앙보다 아래, 영웅 로컬 단위) → 스프라이트 피벗이 여기에 놓인다
+    [SerializeField] private float _footOffset = -0.5f;   // 칸 중앙 기준 발 위치 (음수 = 중앙보다 아래, 영웅 로컬 단위) → 스프라이트 피벗이 여기에 놓인다
     [SerializeField] private float _visualHeight = 2.3f;    // 기본 그림 높이 (영웅 로컬 단위) → 이미지 크기가 달라도 모든 영웅을 같은 키로
 
     private CDataSO_Object_Player _data;
@@ -49,6 +49,9 @@ public class CHero : MonoBehaviour
 
     // 클릭 / 드래그 판정 영역 → 스프라이트 크기에 맞춘다
     private BoxCollider2D _collider;
+
+    // 클릭 판정 영역을 맞춘 시점의 크기 → 크기가 바뀌면(배치 후 크기 고정, 드래그 확대 해제) 다시 맞춘다
+    private Vector3 _fittedScale;
 
     /// <summary>
     /// 스프라이트 렌더러가 비어 있으면 자식에서 찾고, 기본 스프라이트를 기억합니다.
@@ -71,6 +74,19 @@ public class CHero : MonoBehaviour
         }
 
         _collider = GetComponent<BoxCollider2D>();
+    }
+
+    /// <summary>
+    /// 칸에 놓인 뒤 영웅 크기가 바뀌었으면 클릭 판정 영역을 다시 칸에 맞춘다.
+    /// </summary>
+    private void LateUpdate()
+    {
+        if (_isDragging || transform.lossyScale == _fittedScale)
+        {
+            return;
+        }
+
+        FitColliderToCell();
     }
 
     /// <summary>
@@ -197,7 +213,7 @@ public class CHero : MonoBehaviour
     }
 
     /// <summary>
-    /// 클릭 판정 영역을 놓인 칸 크기에 맞춘다.
+    /// 클릭 판정 영역을 화면에 보이는 칸 크기에 맞춘다. (계산은 그리드가 한다)
     /// ㄴ 그림 크기(투명 여백 포함)로 잡으면 옆 / 위 칸과 겹쳐서 엉뚱한 영웅이 잡히거나 칸 아래쪽이 안 잡힌다.
     /// </summary>
     private void FitColliderToCell()
@@ -207,8 +223,9 @@ public class CHero : MonoBehaviour
             return;
         }
 
-        _collider.size = _currentCell.Grid.CellWorldSize;
-        _collider.offset = Vector2.zero;
+        Camera viewCamera = _board != null ? _board.ViewCamera : null;
+        CCellColliderFitter.FitToCell(_collider, _currentCell.Grid, _currentCell.Cell, viewCamera);
+        _fittedScale = transform.lossyScale;
     }
 
     /// <summary>

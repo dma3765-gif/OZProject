@@ -9,11 +9,21 @@ public class CBattleField
     // 몬스터 영역이 시작되는 x (= 아군 필드 가로 칸 수)
     public int MonsterStartX => _monsterStartX;
 
+    // 전체 가로 / 세로 칸 수
+    public int Width => _width;
+    public int Height => _height;
+
+    // 빈 칸으로 이어진 길 찾기 (유닛 이동용)
+    public CBattlePathFinder PathFinder => _pathFinder;
+
     private readonly CHeroGrid _fieldGrid;
     private readonly int _width;
     private readonly int _height;
     private readonly int _monsterStartX;
+    private readonly int _fieldHeight;     // 아군 필드 세로 칸 수
+    private readonly int _monsterHeight;   // 몬스터 영역 세로 칸 수
     private readonly CBattleUnitBase[,] _units;
+    private readonly CBattlePathFinder _pathFinder;
 
     /// <summary>
     /// 아군 필드 좌하단을 원점으로 두 그리드를 이어 붙인다.
@@ -24,15 +34,25 @@ public class CBattleField
         _monsterStartX = fieldGrid.Width;
         _width = fieldGrid.Width + monsterArea.Width;
         _height = Mathf.Max(fieldGrid.Height, monsterArea.Height);
+        _fieldHeight = fieldGrid.Height;
+        _monsterHeight = monsterArea.Height;
         _units = new CBattleUnitBase[_width, _height];
+        _pathFinder = new CBattlePathFinder(this);
     }
 
     /// <summary>
     /// 칸 좌표가 전투 그리드 안인지 확인
+    /// ㄴ 두 그리드 세로 칸 수가 다르면 낮은 쪽 위 칸은 없는 칸 → 바깥으로 본다 (그쪽으로 걷지 않게)
     /// </summary>
     public bool IsInside(Vector2Int cell)
     {
-        return cell.x >= 0 && cell.x < _width && cell.y >= 0 && cell.y < _height;
+        if (cell.x < 0 || cell.x >= _width || cell.y < 0)
+        {
+            return false;
+        }
+
+        int columnHeight = cell.x < _monsterStartX ? _fieldHeight : _monsterHeight;
+        return cell.y < columnHeight;
     }
 
     /// <summary>
@@ -98,12 +118,13 @@ public class CBattleField
         {
             for (int x = Mathf.Max(0, minX); x < _width; x++)
             {
-                if (_units[x, y] != null)
+                Vector2Int cell = new Vector2Int(x, y);
+
+                if (!IsEmpty(cell))
                 {
                     continue;
                 }
 
-                Vector2Int cell = new Vector2Int(x, y);
                 int sqr = (cell - from).sqrMagnitude;
 
                 if (sqr >= bestSqr)
