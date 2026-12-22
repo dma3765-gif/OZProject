@@ -16258,7 +16258,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _gridType: 0
   _width: 9
-  _height: 7
+  _height: 6
   _cellSize: 1
   _gizmoColor: {r: 1, g: 0.3, b: 0.3, a: 1}
 --- !u!4 &1204385148028518898
@@ -16795,7 +16795,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _gridType: 1
   _width: 5
-  _height: 7
+  _height: 6
   _cellSize: 1
   _gizmoColor: {r: 0, g: 1, b: 1, a: 1}
 --- !u!1 &4438499182652084903

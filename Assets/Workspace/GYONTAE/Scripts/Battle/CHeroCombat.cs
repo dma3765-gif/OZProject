@@ -20,6 +20,19 @@ public class CHeroCombat : CBattleUnitBase
     public float Mana => _skillCaster.Mana;
     public float MaxMana => _skillCaster.MaxMana;
 
+    // 영웅 아이디 (투사체 모양 고르기)
+    public override string UnitId => _hero != null && _hero.Data != null ? _hero.Data.Id : null;
+
+    // 영웅 그림 가운데 (투사체 출발 / 도착점)
+    public override Vector3 BodyCenter
+    {
+        get
+        {
+            SpriteRenderer body = _itemSlots != null ? _itemSlots.HeroRenderer : null;
+            return body != null && body.sprite != null ? body.bounds.center : base.BodyCenter;
+        }
+    }
+
     // 쓰러져서 라운드 종료까지 숨겨진 상태인지
     public bool IsFallen => _isFallen;
 

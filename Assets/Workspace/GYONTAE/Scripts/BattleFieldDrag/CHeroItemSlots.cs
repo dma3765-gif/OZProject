@@ -25,7 +25,6 @@ public class CHeroItemSlots : MonoBehaviour
 
     // 정렬 기준이 되는 영웅 렌더러
     public SpriteRenderer HeroRenderer => _heroRenderer;
-
     [Header("참조")]
     [SerializeField] private SpriteRenderer _heroRenderer;
 
@@ -37,6 +36,7 @@ public class CHeroItemSlots : MonoBehaviour
 
     private readonly CItem[] _items = new CItem[MaxSlotCount];
     private CHero _hero;
+    private CHeroHeadLayout _headLayout;   // 머리 위 표시 시작 높이 (없으면 그림 윗변)
     private int _count;
 
     /// <summary>
@@ -45,6 +45,7 @@ public class CHeroItemSlots : MonoBehaviour
     private void Awake()
     {
         _hero = GetComponent<CHero>();
+        _headLayout = GetComponent<CHeroHeadLayout>();
 
         if (_heroRenderer == null)
         {
@@ -262,8 +263,9 @@ public class CHeroItemSlots : MonoBehaviour
     /// </summary>
     public Vector3 GetSlotPosition(int index)
     {
-        // 영웅 기본 그림 윗변 → 영웅 종류 / 애니메이션과 상관없이 같은 높이
-        float y = _hero.VisualTop + _topMargin + _slotSize * 0.5f;
+        // 머리 위 표시 시작 높이 (전투 밖: 기본 그림 윗변 / 전투 중: 체력·마나 바 위)
+        float baseY = _headLayout != null ? _headLayout.HeadBase : _hero.VisualTop;
+        float y = baseY + _topMargin + _slotSize * 0.5f;
 
         float totalWidth = _slotSize * MaxSlotCount + _slotSpacing * (MaxSlotCount - 1);
         float x = -totalWidth * 0.5f + _slotSize * 0.5f + (_slotSize + _slotSpacing) * index;

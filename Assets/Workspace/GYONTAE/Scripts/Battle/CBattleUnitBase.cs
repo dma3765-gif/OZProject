@@ -53,6 +53,12 @@ public abstract class CBattleUnitBase : MonoBehaviour
     // 이동 속도 (초당 칸 수)
     public float MoveSpeed => Stat.MoveSpeed;
 
+    // 유닛 아이디 (데이터 _id, 투사체 모양 고르기 등). 없으면 null
+    public virtual string UnitId => null;
+
+    // 몸 가운데 월드 위치 (투사체 출발 / 도착점). 기본은 발 위치에서 조금 위
+    public virtual Vector3 BodyCenter => transform.position + Vector3.up * 0.5f;
+
     // 앞쪽 방향 (x 부호, 영웅 +1). 0 이면 방향 구분 없이 사방을 공격 (몬스터)
     protected virtual int ForwardX => 0;
 
@@ -72,6 +78,10 @@ public abstract class CBattleUnitBase : MonoBehaviour
     private Vector2Int _cell;
     private int _hp;
     private float _attackTimer;
+
+    // 원거리 기본 공격용 투사체 발사기 (없으면 바로 피해)
+    private CUnitProjectile _projectileLauncher;
+    private bool _projectileChecked;
 
     // 기절 / 보호막
     private readonly CUnitStatusEffects _status = new CUnitStatusEffects();
@@ -309,8 +319,34 @@ public abstract class CBattleUnitBase : MonoBehaviour
 
         // 대상이 죽기 전에 알린다 → 대상 위치로 방향을 잡을 수 있게
         OnAttacked?.Invoke(target);
-        target.TakeDamage(Attack);
+
+        // 원거리(사거리 2칸 이상)는 투사체가 닿을 때 피해, 근거리는 바로 피해
+        CUnitProjectile launcher = GetProjectileLauncher();
+
+        if (launcher != null && AttackRange > 1f)
+        {
+            launcher.Launch(target, Attack);
+        }
+        else
+        {
+            target.TakeDamage(Attack);
+        }
+
         OnBasicAttack();
+    }
+
+    /// <summary>
+    /// 투사체 발사기 (처음 한 번만 찾는다). 프리팹에 없으면 null → 원거리도 바로 피해
+    /// </summary>
+    private CUnitProjectile GetProjectileLauncher()
+    {
+        if (!_projectileChecked)
+        {
+            _projectileLauncher = GetComponent<CUnitProjectile>();
+            _projectileChecked = true;
+        }
+
+        return _projectileLauncher;
     }
 
     /// <summary>
