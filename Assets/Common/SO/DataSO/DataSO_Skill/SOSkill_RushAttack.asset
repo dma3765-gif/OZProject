@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbadce9954024ed796775cbff2ecf6d1, type: 3}
   m_Name: SOSkill_RushAttack
   m_EditorClassIdentifier: 
-  _displayName: "\uCCA0\uBCBD \uBC29\uD328"
+  _displayName: "\uCC38\uACA9"
   _effect: 4
   _intervalSeconds: 7
+  _vfxPrefab: {fileID: 791960578698453648, guid: a03da0dd92809394da8df312d9787a0a, type: 3}
   _forwardRange: 1
   _areaRadius: 0
   _durationSeconds: 3
