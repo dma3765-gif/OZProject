@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cbadce9954024ed796775cbff2ecf6d1, type: 3}
-  m_Name: SOSkill_Shield
+  m_Name: SOSkill_RushAttack
   m_EditorClassIdentifier: 
   _displayName: "\uCCA0\uBCBD \uBC29\uD328"
   _effect: 4
