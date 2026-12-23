@@ -21,6 +21,9 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
     // 대기석 그리드 (아이템 보드 등 다른 시스템이 빈 칸을 찾을 때 사용)
     public CHeroGrid BenchGrid => _benchGrid;
 
+    // 대기석에 있는 영웅 수
+    public int BenchHeroCount => _benchGrid != null ? _benchGrid.HeroCount : 0;
+
     // 풀 사용 여부 (같은 보드에 붙은 시스템이 같은 규칙으로 생성 / 반환하도록)
     public bool UsePool => _usePool;
 
@@ -197,6 +200,43 @@ public class CHeroBoard : MonoBehaviour, IBoardServices, IHeroBoardEvents
         _maxFieldCount = Mathf.Min(_maxFieldCount + amount, maxCells);
         CSfxPlayer.Play(_expandSfxId);
         return true;
+    }
+
+    /// <summary>
+    /// 자동 출정 기능 구현
+    /// </summary>
+    public int AutoDeployBenchHeroes()
+    {
+        if (_fieldGrid == null || _benchGrid == null || _isBattle || FieldCount >= _maxFieldCount)
+        {
+            return 0;
+        }
+
+        int deployed = 0;
+        for (int y = 0; y < _benchGrid.Height && FieldCount < _maxFieldCount; y++)
+        {
+            for (int x = 0; x < _benchGrid.Width && FieldCount < _maxFieldCount; x++)
+            {
+                Vector2Int benchCell = new Vector2Int(x, y);
+                CHero hero = _benchGrid.GetHero(benchCell);
+                if (hero == null)
+                {
+                    continue;
+                }
+
+                if (!_fieldGrid.TryFindEmptyCell(out Vector2Int fieldCell))
+                {
+                    return deployed;
+                }
+
+                _benchGrid.ClearCell(benchCell);
+                _fieldGrid.SetHero(fieldCell, hero);
+                CSfxPlayer.Play(_enterFieldSfxId);
+                deployed++;
+            }
+        }
+
+        return deployed;
     }
 
     /// <summary>
