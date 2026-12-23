@@ -25,6 +25,7 @@ public sealed class CDataSO_Object_Skill : ScriptableObject
     [SerializeField] private string _displayName;
     [SerializeField] private ESkillEffect _effect;
     [SerializeField, Min(0.05f)] private float _intervalSeconds = 4f;
+    [SerializeField] private GameObject _vfxPrefab;
 
     [Header("일반 스킬")]
     [SerializeField, Min(1)] private int _forwardRange = 3;
@@ -51,6 +52,7 @@ public sealed class CDataSO_Object_Skill : ScriptableObject
     public string DisplayName => _displayName;
     public ESkillEffect Effect => _effect;
     public float IntervalSeconds => _intervalSeconds;
+    public GameObject VfxPrefab => _vfxPrefab;
     public int ForwardRange => _forwardRange;
     public int AreaRadius => _areaRadius;
     public float DurationSeconds => _durationSeconds;
