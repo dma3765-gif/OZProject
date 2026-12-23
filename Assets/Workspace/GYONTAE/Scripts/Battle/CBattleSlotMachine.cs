@@ -16,6 +16,9 @@ public sealed class CBattleSlotMachine : MonoBehaviour
     private const float BonusSpinTime = 3f;
     private const float IconStep = 136f;
     private const float SpinSpeed = 720f; 
+    private static readonly Color SelectedFrameColor = new Color(1f, 0.04f, 0.03f, 1f);
+    private static readonly Vector2 SelectedOutlineDistance = new Vector2(9f, 9f);
+    private static readonly Vector2 DefaultOutlineDistance = new Vector2(4f, 4f);
     #endregion
 
     #region 인스펙터
@@ -375,14 +378,14 @@ public sealed class CBattleSlotMachine : MonoBehaviour
         {
             selected = UnityEngine.Random.Range(0, ReelCount);
             SetFrames(false);
-            SetFrameColor(selected, new Color(1f, 0.76f, 0.18f, 1f));
+            SetFrameColor(selected, SelectedFrameColor, true);
             elapsed += 0.16f;
             yield return new WaitForSecondsRealtime(0.16f);
         }
 
         StopSpinSound();
         SetFrames(false);
-        SetFrameColor(Array.IndexOf(_resultItems, itemIndex), new Color(1f, 0.76f, 0.18f, 1f));
+        SetFrameColor(Array.IndexOf(_resultItems, itemIndex), SelectedFrameColor, true);
         _resultText.text = "브론즈 보상 확정";
     }
 
@@ -425,17 +428,27 @@ public sealed class CBattleSlotMachine : MonoBehaviour
     {
         for (int i = 0; i < _reelFrames.Length; i++)
         {
-            SetFrameColor(i, highlighted ? new Color(1f, 0.76f, 0.18f, 1f) : new Color(0.76f, 0.53f, 0.24f, 1f));
+            SetFrameColor(i, highlighted ? SelectedFrameColor : new Color(0.76f, 0.53f, 0.24f, 1f), highlighted);
         }
     }
 
-    private void SetFrameColor(int index, Color color)
+    private void SetFrameColor(int index, Color color, bool selected = false)
     {
+        if (_reelFrames == null || index < 0 || index >= _reelFrames.Length || _reelFrames[index] == null)
+        {
+            return;
+        }
+
         _reelFrames[index].color = new Color(0.35f, 0.23f, 0.12f, 1f);
         Outline outline = _reelFrames[index].GetComponent<Outline>();
-        if (outline != null)
+        if (outline == null)
         {
-            outline.effectColor = color;
+            outline = _reelFrames[index].gameObject.AddComponent<Outline>();
         }
+
+        outline.enabled = true;
+        outline.effectColor = color;
+        outline.effectDistance = selected ? SelectedOutlineDistance : DefaultOutlineDistance;
+        outline.useGraphicAlpha = false;
     }
 }
