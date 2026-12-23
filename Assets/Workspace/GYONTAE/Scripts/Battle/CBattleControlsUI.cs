@@ -14,6 +14,7 @@ public class CBattleControlsUI : MonoBehaviour
     [SerializeField] private Button _startBattleButton;
     [SerializeField] private TMP_Text _summonCostText;
     [SerializeField] private TMP_Text _expandCostText;
+    [SerializeField] private CBattleNoticeUI _noticeUI;
 
     [Header("기능 (비워 두면 씬에서 찾음)")]
     [SerializeField] private CHeroSummoner _summoner;
@@ -167,6 +168,44 @@ public class CBattleControlsUI : MonoBehaviour
     /// </summary>
     private void HandleStartBattleClicked()
     {
+        if (_battle != null && _battle.State == EBattleState.Playing)
+        {
+            return;
+        }
+
+        bool canAutoDeploy = CSettingManager.HasInstance && CSettingManager.Instance.AutoDeploy &&
+            _board != null && _board.BenchHeroCount > 0 && _board.MaxFieldCount > 0;
+        if (_board != null && _board.FieldCount == 0 && !canAutoDeploy)
+        {
+            if (_noticeUI != null)
+            {
+                _noticeUI.ShowMessage("영웅을 배치하세요");
+            }
+            else
+            {
+                Log("영웅을 배치하세요");
+            }
+
+            return;
+        }
+
+        if (_noticeUI != null)
+        {
+            int round = _runner != null ? _runner.NextRoundNumber : 1;
+            _noticeUI.ShowRoundStart(round, StartBattle);
+            return;
+        }
+
+        StartBattle();
+    }
+
+    private void StartBattle()
+    {
+        if (CSettingManager.HasInstance && CSettingManager.Instance.AutoDeploy && _board != null)
+        {
+            _board.AutoDeployBenchHeroes();
+        }
+
         if (_runner != null)
         {
             _runner.StartBattle();
