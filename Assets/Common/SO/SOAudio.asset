@@ -94,3 +94,6 @@ MonoBehaviour:
   - _id: BattleRouletteSpin
     _type: 1
     _clip: {fileID: 8300000, guid: cfd23116f16e43a47863eb4578e74b9d, type: 3}
+  - _id: UIBuyButton
+    _type: 1
+    _clip: {fileID: 8300000, guid: c4a1a0e47cde307449d3975f1c2b9254, type: 3}

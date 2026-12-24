@@ -12,6 +12,11 @@ public class CHeroSelecter : MonoBehaviour
     }
     #endregion
 
+    #region 상수
+    private const string DragStartSound = "BattleDragStartHero";
+    private const string DragEndSound = "BattleDropHero";
+    #endregion
+
     #region 인스펙터
     [SerializeField] private CHeroSlot[] _selectSlots;
     [SerializeField] private CHeroSlot[] _waitSlots;
@@ -76,6 +81,17 @@ public class CHeroSelecter : MonoBehaviour
     #endregion
 
     #region public 메소드
+
+    public void SoundPlayButton(string id)
+    {
+        if (string.IsNullOrWhiteSpace(id) || AudioManager.Instance == null)
+        {
+            return;
+        }
+
+        AudioManager.Instance.Play(id);
+    }
+
     // 영웅 4명 선택했는지 검사하고 경고 or 스테이지 표시
     public void StagePopUp()
     {
@@ -192,6 +208,7 @@ public class CHeroSelecter : MonoBehaviour
         _state = EDragState.Get;
         _prevPos = slot.Sprite.transform.position;
         _currentSlot = slot;
+        SoundPlayButton(DragStartSound);
     }
 
     // 마우스 팔로우
@@ -216,6 +233,7 @@ public class CHeroSelecter : MonoBehaviour
         // 들고있던 스프라이트 원래자리로 되돌림
         _currentSlot.Sprite.transform.position = _prevPos;
         _state = EDragState.None;
+        SoundPlayButton(DragEndSound);
 
         // 레이 검색
         Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
