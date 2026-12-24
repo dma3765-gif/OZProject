@@ -13,6 +13,8 @@ public class CStageRoundRunner : MonoBehaviour
     // 현재 라운드 번호 (0부터)
     public int RoundIndex => _roundIndex;
 
+    public int NextRoundNumber => _canAdvanceRound ? _roundIndex + 2 : _roundIndex + 1;
+
     // 전체 라운드 수
     public int RoundCount => _stage != null && _stage.StageInfos != null ? _stage.StageInfos.Length : 0;
 
@@ -48,6 +50,7 @@ public class CStageRoundRunner : MonoBehaviour
     [SerializeField] private CBattleShopPanel _shopPanel;
     [SerializeField] private CBattleSlotMachine _slotMachinePanel;
     [SerializeField] private CBattleDemonProposalPanel _demonProposalPanel;
+    [SerializeField] private CBattleNoticeUI _noticeUI;
 
     [Header("스테이지")]
     // 스테이지 선택 화면(CSaveLoad)을 거치지 않고 실행할 때 쓸 스테이지 (비워 두면 전투 매니저의 테스트 스테이지 사용)
@@ -275,15 +278,26 @@ public class CStageRoundRunner : MonoBehaviour
         }
 
         _canAdvanceRound = true;
-        if (!_roundEventConsumed)
+        Action continueRound = () =>
         {
-            _roundEventConsumed = true;
-            ShowPostRoundEvent();
-            return;
-        }
+            if (!_roundEventConsumed)
+            {
+                _roundEventConsumed = true;
+                ShowPostRoundEvent();
+                return;
+            }
 
-        // 졌을 때 이벤트를 이미 봤다 → 이벤트 없이 바로 클리어 확인
-        CompleteStageIfLastRound();
+            CompleteStageIfLastRound();
+        };
+
+        if (_noticeUI != null)
+        {
+            _noticeUI.ShowResult(true, continueRound);
+        }
+        else
+        {
+            continueRound();
+        }
     }
 
     /// <summary>
@@ -301,15 +315,31 @@ public class CStageRoundRunner : MonoBehaviour
 
         if (_lives == 0)
         {
+            if (_noticeUI != null)
+            {
+                _noticeUI.ShowResult(false);
+            }
             return;
         }
 
         // 바로 재시작하지 않는다 → 배치 / 소환을 다시 정비한 뒤 전투 시작 버튼으로 같은 라운드 재도전
         OnRoundLost?.Invoke(_roundIndex, _lives);
-        if (!_roundEventConsumed)
+        Action continueRound = () =>
         {
-            _roundEventConsumed = true;
-            ShowPostRoundEvent();
+            if (!_roundEventConsumed)
+            {
+                _roundEventConsumed = true;
+                ShowPostRoundEvent();
+            }
+        };
+
+        if (_noticeUI != null)
+        {
+            _noticeUI.ShowResult(false, continueRound);
+        }
+        else
+        {
+            continueRound();
         }
     }
 
