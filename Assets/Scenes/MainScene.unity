@@ -132,6 +132,7 @@ GameObject:
   m_Component:
   - component: {fileID: 31118597}
   - component: {fileID: 31118598}
+  - component: {fileID: 31118599}
   m_Layer: 3
   m_Name: HeroSprite0
   m_TagString: Untagged
@@ -206,6 +207,20 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &31118599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 31118596}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22feb0bebb48c664eb1c8329512963f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tr: {fileID: 31118597}
+  _idleSpeed: 0.1
 --- !u!1 &47811527
 GameObject:
   m_ObjectHideFlags: 0
@@ -1062,6 +1077,7 @@ GameObject:
   m_Component:
   - component: {fileID: 255531233}
   - component: {fileID: 255531234}
+  - component: {fileID: 255531235}
   m_Layer: 3
   m_Name: HeroSprite1
   m_TagString: Untagged
@@ -1136,6 +1152,20 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &255531235
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 255531232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22feb0bebb48c664eb1c8329512963f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tr: {fileID: 255531233}
+  _idleSpeed: 0.1
 --- !u!1 &276814825
 GameObject:
   m_ObjectHideFlags: 0
@@ -1949,6 +1979,7 @@ GameObject:
   m_Component:
   - component: {fileID: 454179450}
   - component: {fileID: 454179451}
+  - component: {fileID: 454179452}
   m_Layer: 3
   m_Name: HeroSprite1
   m_TagString: Untagged
@@ -2023,6 +2054,20 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &454179452
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 454179449}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22feb0bebb48c664eb1c8329512963f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tr: {fileID: 454179450}
+  _idleSpeed: 0.1
 --- !u!1 &461545703
 GameObject:
   m_ObjectHideFlags: 0
@@ -2538,6 +2583,7 @@ GameObject:
   m_Component:
   - component: {fileID: 593962674}
   - component: {fileID: 593962675}
+  - component: {fileID: 593962676}
   m_Layer: 3
   m_Name: HeroSprite0
   m_TagString: Untagged
@@ -2612,6 +2658,20 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &593962676
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 593962673}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22feb0bebb48c664eb1c8329512963f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tr: {fileID: 593962674}
+  _idleSpeed: 0.1
 --- !u!1 &601239168
 GameObject:
   m_ObjectHideFlags: 0
@@ -6034,6 +6094,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1278859015}
   - component: {fileID: 1278859016}
+  - component: {fileID: 1278859017}
   m_Layer: 3
   m_Name: HeroSprite2
   m_TagString: Untagged
@@ -6108,6 +6169,20 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1278859017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1278859014}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22feb0bebb48c664eb1c8329512963f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tr: {fileID: 1278859015}
+  _idleSpeed: 0.1
 --- !u!1 &1308495596
 GameObject:
   m_ObjectHideFlags: 0
@@ -6431,6 +6506,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1316829863}
   - component: {fileID: 1316829864}
+  - component: {fileID: 1316829865}
   m_Layer: 3
   m_Name: HeroSprite2
   m_TagString: Untagged
@@ -6505,6 +6581,20 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1316829865
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1316829862}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22feb0bebb48c664eb1c8329512963f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tr: {fileID: 1316829863}
+  _idleSpeed: 0.1
 --- !u!1 &1317589838
 GameObject:
   m_ObjectHideFlags: 0
@@ -6661,6 +6751,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1361183911}
   - component: {fileID: 1361183910}
+  - component: {fileID: 1361183912}
   m_Layer: 3
   m_Name: HeroSprite5
   m_TagString: Untagged
@@ -6735,6 +6826,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1174981095}
   m_LocalEulerAnglesHint: {x: -29.907, y: 0, z: 0}
+--- !u!114 &1361183912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1361183909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22feb0bebb48c664eb1c8329512963f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tr: {fileID: 1361183911}
+  _idleSpeed: 0.1
 --- !u!1 &1362853809
 GameObject:
   m_ObjectHideFlags: 0
@@ -7129,6 +7234,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1451479891}
   - component: {fileID: 1451479892}
+  - component: {fileID: 1451479893}
   m_Layer: 3
   m_Name: HeroSprite3
   m_TagString: Untagged
@@ -7203,6 +7309,20 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1451479893
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1451479890}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22feb0bebb48c664eb1c8329512963f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tr: {fileID: 1451479891}
+  _idleSpeed: 0.1
 --- !u!1 &1460267978
 GameObject:
   m_ObjectHideFlags: 0
@@ -8628,6 +8748,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1798727886}
   - component: {fileID: 1798727885}
+  - component: {fileID: 1798727887}
   m_Layer: 3
   m_Name: HeroSprite3
   m_TagString: Untagged
@@ -8702,6 +8823,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 646401168}
   m_LocalEulerAnglesHint: {x: -28.143, y: 0, z: 0}
+--- !u!114 &1798727887
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1798727884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22feb0bebb48c664eb1c8329512963f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tr: {fileID: 1798727886}
+  _idleSpeed: 0.1
 --- !u!114 &1833228826
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9309,6 +9444,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1959462778}
   - component: {fileID: 1959462779}
+  - component: {fileID: 1959462780}
   m_Layer: 3
   m_Name: HeroSprite4
   m_TagString: Untagged
@@ -9383,6 +9519,20 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1959462780
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1959462777}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22feb0bebb48c664eb1c8329512963f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tr: {fileID: 1959462778}
+  _idleSpeed: 0.1
 --- !u!1 &1974819253
 GameObject:
   m_ObjectHideFlags: 0
