@@ -13,6 +13,10 @@ public class CBattleField
     public int Width => _width;
     public int Height => _height;
 
+    // 칸의 기울기 / 월드 크기 (칸을 바닥에 그릴 때)
+    public Quaternion CellRotation => _fieldGrid.transform.rotation;
+    public Vector2 CellWorldSize => _fieldGrid.CellWorldSize;
+
     // 빈 칸으로 이어진 길 찾기 (유닛 이동용)
     public CBattlePathFinder PathFinder => _pathFinder;
 

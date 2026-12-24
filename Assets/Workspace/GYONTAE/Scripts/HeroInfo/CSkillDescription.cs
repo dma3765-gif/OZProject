@@ -16,8 +16,9 @@ public static class CSkillDescription
     public static string Build(CDataSO_Object_Skill skill, SStatData stat, int level)
     {
         float magic = stat.Magic;
+        bool aimed = CHeroSkillRule.IsAimedAtTarget(skill, stat.AttackRange);
         string text = $"{GetTriggerText(skill, stat)} "
-            + $"{GetAreaText(skill, false)}{GetEffectText(skill, GetPowerText(skill, magic, level), false)}";
+            + $"{GetAreaText(skill, false, aimed)}{GetEffectText(skill, GetPowerText(skill, magic, level), false, aimed)}";
 
         if (!CHeroSkillRule.IsEvolvedTurn(skill, skill.CastsToEvolve) || string.IsNullOrEmpty(skill.EvolvedDisplayName))
         {
@@ -29,7 +30,7 @@ public static class CSkillDescription
             + $"(x{multiplier:0.#})";
 
         text += $"\n{Bracket(skill.DisplayName)} <color={BonusColor}>{skill.CastsToEvolve}</color>회 사용 후 "
-            + $"{Bracket(skill.EvolvedDisplayName)}: {GetAreaText(skill, true)}{GetEffectText(skill, evolvedPower, true)}";
+            + $"{Bracket(skill.EvolvedDisplayName)}: {GetAreaText(skill, true, aimed)}{GetEffectText(skill, evolvedPower, true, aimed)}";
 
         return text;
     }
@@ -57,15 +58,23 @@ public static class CSkillDescription
     }
 
     /// <summary>
-    /// 범위 문장. 공격 스킬은 전방 가로 x 세로, 지원 스킬은 자신 주변 칸 수
+    /// 범위 문장. 공격 스킬은 전방 가로 x 세로 (원거리는 공격 중인 적 중심), 지원 스킬은 자신 주변 칸 수
     /// </summary>
-    private static string GetAreaText(CDataSO_Object_Skill skill, bool evolved)
+    private static string GetAreaText(CDataSO_Object_Skill skill, bool evolved, bool aimed)
     {
-        CHeroSkillRule.GetArea(skill, evolved, out Vector2Int min, out Vector2Int max);
+        CHeroSkillRule.GetArea(skill, evolved, aimed, out Vector2Int min, out Vector2Int max);
 
         if (CHeroSkillRule.IsSupport(skill.Effect))
         {
             return $"주변 <color={BonusColor}>{max.x}</color>칸 ";
+        }
+
+        if (aimed)
+        {
+            // 단일 대상은 효과 문장에서 대상을 알려 준다
+            return skill.Effect == ESkillEffect.DirectHit
+                ? string.Empty
+                : $"공격 중인 적 중심 가로 <color={BonusColor}>{max.x - min.x + 1}</color>칸 x 세로 <color={BonusColor}>{max.y - min.y + 1}</color>칸 ";
         }
 
         string area = $"전방 <color={BonusColor}>{max.x}</color>칸";
@@ -81,12 +90,12 @@ public static class CSkillDescription
     /// <summary>
     /// 스킬 효과 종류별 문장
     /// </summary>
-    private static string GetEffectText(CDataSO_Object_Skill skill, string power, bool evolved)
+    private static string GetEffectText(CDataSO_Object_Skill skill, string power, bool evolved, bool aimed)
     {
         switch (skill.Effect)
         {
             case ESkillEffect.DirectHit:
-                return $"가장 가까운 적 하나에게 {power}의 피해를 줍니다.";
+                return $"{(aimed ? "공격 중인" : "가장 가까운")} 적 하나에게 {power}의 피해를 줍니다.";
             case ESkillEffect.Stun:
                 return $"모든 적에게 {power}의 피해와 "
                     + $"<color={BonusColor}>{CHeroSkillRule.GetStunSeconds(skill, evolved):0.#}</color>초 기절을 겁니다.";

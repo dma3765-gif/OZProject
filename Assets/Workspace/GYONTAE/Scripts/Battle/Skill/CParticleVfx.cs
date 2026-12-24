@@ -1,0 +1,169 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+/// <summary>
+/// 이펙트 프리팹(파티클 / 스프라이트 애니메이션)을 한 번 재생하고, 끝나면 프리팹별 풀로 돌려보내 다시 쓴다.
+/// ㄴ 스킬 이펙트 프리팹(CSkillVFX)은 생성될 때 내장된 그림을 푸느라 무겁다 → 매번 만들고 파괴하지 않고 재사용한다.
+/// ㄴ 그래서 재생 후 스스로 파괴하는 CSkillVFX.PlayAfter 는 부르지 않고 파티클만 직접 재생한다.
+/// ㄴ 이펙트는 맞은 대상 수만큼 뜨므로 프리팹에 붙은 소리(CSoundEnablePlay)는 끈다 → 스킬 소리는 CHeroSkillSfx 가 한 번만 낸다.
+/// </summary>
+public class CParticleVfx : MonoBehaviour
+{
+    // 스프라이트 이펙트 그리기 순서 → 유닛(100) 위, 투사체(800) 아래
+    private const int SpriteSortingOrder = 700;
+
+    // 프리팹마다 따로 모아 둔 풀
+    private static readonly Dictionary<GameObject, CCodePool<CParticleVfx>> _pools = new Dictionary<GameObject, CCodePool<CParticleVfx>>();
+
+    private CCodePool<CParticleVfx> _pool;
+    private ParticleSystem[] _particles;
+    private float[] _baseSpeeds;    // 프리팹에 저장된 재생 속도 → 시간 배율을 적용할 기준
+    private Animator[] _animators;
+    private float _lifeTime;
+    private float _remain;
+
+    /// <summary>
+    /// 이 프리팹의 이펙트를 해당 위치에서 재생한다. (크기 / 재생 시간 배율, 1 = 원본)
+    /// </summary>
+    public static void Play(GameObject prefab, Vector3 position, float scale = 1f, float durationScale = 1f)
+    {
+        if (!_pools.TryGetValue(prefab, out CCodePool<CParticleVfx> pool))
+        {
+            pool = new CCodePool<CParticleVfx>($"Vfx_{prefab.name}", root => Create(prefab, root));
+            _pools.Add(prefab, pool);
+        }
+
+        CParticleVfx vfx = pool.Get();
+        vfx._pool = pool;
+        vfx.Restart(position, scale, durationScale);
+    }
+
+    /// <summary>
+    /// 프리팹을 새로 만들고 파티클 / 애니메이션과 재생 시간을 기억한다. (풀이 비었을 때만)
+    /// ㄴ 꺼진 부모 아래에서 만들어 소리를 먼저 끈다 → 켜지는 순간 소리가 나지 않게
+    /// </summary>
+    private static CParticleVfx Create(GameObject prefab, Transform root)
+    {
+        GameObject holder = new GameObject("VfxHolder");
+        holder.SetActive(false);
+
+        CParticleVfx vfx = Instantiate(prefab, holder.transform).AddComponent<CParticleVfx>();
+        vfx.MuteSounds();
+        vfx.SetupAnimators();
+        vfx.SetupParticles();
+
+        // 켜는 것은 재생할 때(Restart) 한다
+        vfx.gameObject.SetActive(false);
+        vfx.transform.SetParent(root, false);
+        Destroy(holder);
+
+        return vfx;
+    }
+
+    /// <summary>
+    /// 프리팹에 붙은 자동 재생 소리를 끈다.
+    /// </summary>
+    private void MuteSounds()
+    {
+        CSoundEnablePlay[] sounds = GetComponentsInChildren<CSoundEnablePlay>(true);
+
+        for (int i = 0; i < sounds.Length; i++)
+        {
+            sounds[i].enabled = false;
+        }
+    }
+
+    /// <summary>
+    /// 스프라이트 애니메이션의 길이를 재고, 유닛에 가려지지 않게 앞에 그린다.
+    /// </summary>
+    private void SetupAnimators()
+    {
+        _animators = GetComponentsInChildren<Animator>(true);
+
+        for (int i = 0; i < _animators.Length; i++)
+        {
+            RuntimeAnimatorController controller = _animators[i].runtimeAnimatorController;
+
+            if (controller == null)
+            {
+                continue;
+            }
+
+            AnimationClip[] clips = controller.animationClips;
+
+            for (int c = 0; c < clips.Length; c++)
+            {
+                _lifeTime = Mathf.Max(_lifeTime, clips[c].length);
+            }
+        }
+
+        SpriteRenderer[] sprites = GetComponentsInChildren<SpriteRenderer>(true);
+
+        for (int i = 0; i < sprites.Length; i++)
+        {
+            sprites[i].sortingOrder = Mathf.Max(sprites[i].sortingOrder, SpriteSortingOrder);
+        }
+    }
+
+    /// <summary>
+    /// 파티클의 기본 속도와 재생 시간을 기억한다.
+    /// </summary>
+    private void SetupParticles()
+    {
+        _particles = GetComponentsInChildren<ParticleSystem>(true);
+        _baseSpeeds = new float[_particles.Length];
+
+        for (int i = 0; i < _particles.Length; i++)
+        {
+            ParticleSystem.MainModule main = _particles[i].main;
+            float life = main.startDelay.constantMax + main.duration + main.startLifetime.constantMax;
+            _baseSpeeds[i] = main.simulationSpeed;
+
+            // 부모 크기를 따라가게 한다 → 루트 크기만 바꾸면 전체가 커진다
+            main.scalingMode = ParticleSystemScalingMode.Hierarchy;
+            _lifeTime = Mathf.Max(_lifeTime, life);
+        }
+    }
+
+    /// <summary>
+    /// 남은 시간이 다 되면 풀로 돌려보낸다.
+    /// </summary>
+    private void Update()
+    {
+        _remain -= Time.deltaTime;
+
+        if (_remain <= 0f)
+        {
+            _pool.Release(this);
+        }
+    }
+
+    /// <summary>
+    /// 위치와 크기 / 시간 배율을 맞추고 처음부터 재생한다. (애니메이션은 켜지면 처음부터 시작한다)
+    /// </summary>
+    private void Restart(Vector3 position, float scale, float durationScale)
+    {
+        transform.position = position;
+        transform.localScale = Vector3.one * scale;
+        gameObject.SetActive(true);
+        _remain = _lifeTime * durationScale + 0.1f;
+
+        for (int i = 0; i < _animators.Length; i++)
+        {
+            _animators[i].speed = 1f / durationScale;
+        }
+
+        for (int i = 0; i < _particles.Length; i++)
+        {
+            _particles[i].Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
+            ParticleSystem.MainModule main = _particles[i].main;
+            main.simulationSpeed = _baseSpeeds[i] / durationScale;
+        }
+
+        for (int i = 0; i < _particles.Length; i++)
+        {
+            _particles[i].Play(true);
+        }
+    }
+}

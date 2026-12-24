@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6620193847562018374}
   - component: {fileID: 3158204967381520694}
   - component: {fileID: 8846102937465102583}
+  - component: {fileID: 1609015168727144264}
   m_Layer: 0
   m_Name: Item2D
   m_TagString: Untagged
@@ -145,7 +146,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _renderer: {fileID: 4105938271650384927}
-  _benchSize: 0.7
+  _benchSize: 0.9
 --- !u!114 &8846102937465102583
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -158,3 +159,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a71b3143be144088c69290966984438, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1609015168727144264
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2847561930475628104}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b64522688cf4f99bbda4933a01f6f32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _color: {r: 0, g: 0, b: 0, a: 0.55}
+  _size: {x: 0.84, y: 0.3}
+  _offsetY: 0.05

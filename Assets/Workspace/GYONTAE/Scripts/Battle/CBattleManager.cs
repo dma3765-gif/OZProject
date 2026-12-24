@@ -81,6 +81,17 @@ public class CBattleManager : MonoBehaviour
     }
 
     /// <summary>
+    /// 스테이지를 인스펙터에서 직접 넣고 실행했으면 몬스터를 미리 배치한다. (라운드 진행이 있으면 그쪽에서 배치)
+    /// </summary>
+    private void Start()
+    {
+        if (_stage != null && _spawner != null && !_spawner.IsPlaced)
+        {
+            PlaceMonsters();
+        }
+    }
+
+    /// <summary>
     /// 전투 중이면 소환 → 유닛 갱신 → 승패 판정 순서로 진행합니다. (시작 입력은 UI / 테스터가 StartBattle 호출)
     /// </summary>
     private void Update()
@@ -153,31 +164,34 @@ public class CBattleManager : MonoBehaviour
     }
 
     /// <summary>
-    /// 필드 영웅을 모아 첫 웨이브부터 전투를 시작한다. (버튼 OnClick 연결용)
+    /// 전투 시작 전에 첫 웨이브 몬스터를 미리 배치한다. 전투를 시작할 때까지 움직이지 않는다.
+    /// </summary>
+    public void PlaceMonsters()
+    {
+        if (_state == EBattleState.Playing || !IsReadyToBattle())
+        {
+            return;
+        }
+
+        // 아군 필드 + 몬스터 영역을 하나로 이은 전투 그리드를 새로 만든다 → 전투를 시작하면 영웅도 여기에 올라온다
+        _field = new CBattleField(_fieldGrid, _spawner.MonsterArea);
+        _spawner.PlaceFirstWave(_stage, _field);
+    }
+
+    /// <summary>
+    /// 필드 영웅을 모아 미리 배치된 몬스터와 전투를 시작한다. (버튼 OnClick 연결용)
     /// </summary>
     public void StartBattle()
     {
-        if (_state == EBattleState.Playing)
+        if (_state == EBattleState.Playing || !IsReadyToBattle())
         {
             return;
         }
 
-        if (_fieldGrid == null || _spawner == null || _spawner.MonsterArea == null)
+        if (!_spawner.IsPlaced)
         {
-            Debug.LogWarning("[Battle] 필드 그리드 / 웨이브 스포너 / 몬스터 영역 설정이 비어 있습니다.");
-            return;
+            PlaceMonsters();
         }
-
-        if (_stage == null || _stage.Waves == null || _stage.Waves.Length == 0)
-        {
-            Debug.LogWarning("[Battle] 스테이지 설정이 비어 있습니다.");
-            return;
-        }
-
-        _spawner.Clear();
-
-        // 아군 필드 + 몬스터 영역을 하나로 이은 전투 그리드를 새로 만든다
-        _field = new CBattleField(_fieldGrid, _spawner.MonsterArea);
 
         CollectHeroes();
 
@@ -192,8 +206,27 @@ public class CBattleManager : MonoBehaviour
             _board.SetBattle(true);
         }
 
-        _spawner.Begin(_stage, _field);
         SetState(EBattleState.Playing);
+    }
+
+    /// <summary>
+    /// 전투에 필요한 그리드 / 스포너 / 스테이지 설정이 모두 있는지
+    /// </summary>
+    private bool IsReadyToBattle()
+    {
+        if (_fieldGrid == null || _spawner == null || _spawner.MonsterArea == null)
+        {
+            Debug.LogWarning("[Battle] 필드 그리드 / 웨이브 스포너 / 몬스터 영역 설정이 비어 있습니다.");
+            return false;
+        }
+
+        if (_stage == null || _stage.Waves == null || _stage.Waves.Length == 0)
+        {
+            Debug.LogWarning("[Battle] 스테이지 설정이 비어 있습니다.");
+            return false;
+        }
+
+        return true;
     }
 
     /// <summary>
@@ -283,7 +316,7 @@ public class CBattleManager : MonoBehaviour
     }
 
     /// <summary>
-    /// 전투를 끝내고 쓰러진 영웅을 부활시킨 뒤, 모든 영웅을 원래 칸으로 돌려보내고 보드 잠금을 푼다. 패배면 남은 몬스터도 치운다.
+    /// 전투를 끝내고 쓰러진 영웅을 부활시킨 뒤, 모든 영웅을 원래 칸으로 돌려보내고 보드 잠금을 푼다. 남은 몬스터도 치운다.
     /// </summary>
     private void EndBattle(EBattleState result)
     {
@@ -306,11 +339,8 @@ public class CBattleManager : MonoBehaviour
 
         UnbindHeroes();
 
-        // 패배 시 살아남은 몬스터가 정비 시간 동안 필드에 남지 않게 치운다 (다음 전투 시작 때 새로 소환)
-        if (result == EBattleState.Lose && _spawner != null)
-        {
-            _spawner.Clear();
-        }
+        // 살아남은 몬스터를 치우고 웨이브 진행을 비운다 → 다음 전투 몬스터를 새로 배치할 수 있게
+        _spawner.Clear();
 
         SetState(result);
     }

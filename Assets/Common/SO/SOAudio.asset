@@ -103,3 +103,9 @@ MonoBehaviour:
   - _id: WizardHit
     _type: 1
     _clip: {fileID: 8300000, guid: 7f67bbae5c53c20498a7be8ee1bc1a0c, type: 3}
+  - _id: SkillGunnerHit
+    _type: 1
+    _clip: {fileID: 8300000, guid: 0c4d445b32702d84f938d7f24fa983c3, type: 3}
+  - _id: SkillKnightHit
+    _type: 1
+    _clip: {fileID: 8300000, guid: 513858b17f536ea4a9c763e498dd951b, type: 3}

@@ -148,8 +148,8 @@ public class CHeroAnimator : MonoBehaviour
             Face(target.Position.x - transform.position.x);
         }
 
-        // 공격 간격 안에 끝나도록 필요하면 재생 속도를 올린다
-        float maxDuration = _unit.AttackInterval * MaxAttackRatio;
+        // 다음 기본 공격 전에 끝나도록 필요하면 재생 속도를 올린다
+        float maxDuration = _unit.AttackCooldown * MaxAttackRatio;
         float minFps = maxDuration > 0f ? _anim.AttackFrames.Length / maxDuration : _anim.AttackFps;
         _attackFps = Mathf.Max(_anim.AttackFps, minFps);
 
