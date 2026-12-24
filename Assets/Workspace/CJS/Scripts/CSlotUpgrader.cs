@@ -20,6 +20,7 @@ public class CSlotUpgrader : MonoBehaviour
     private const float AttAmount = 1f;
     private const float MagicAmount = 2f;
     private const float AttSpeedAmount = 0.2f;
+    private const string BuySoundId = "UIBuyButton";
     #endregion
 
 
@@ -93,6 +94,7 @@ public class CSlotUpgrader : MonoBehaviour
             _slots[_index].HpPoint++;
             RefreshUI(_slots[_index]);
             _save.SetSlotPoint(_slots);
+            SoundPlay(BuySoundId);
         }
     }
 
@@ -104,6 +106,7 @@ public class CSlotUpgrader : MonoBehaviour
             _slots[_index].AttPoint++;
             RefreshUI(_slots[_index]);
             _save.SetSlotPoint(_slots);
+            SoundPlay(BuySoundId);
         }
     }
 
@@ -115,6 +118,7 @@ public class CSlotUpgrader : MonoBehaviour
             _slots[_index].MagicPoint++;
             RefreshUI(_slots[_index]);
             _save.SetSlotPoint(_slots);
+            SoundPlay(BuySoundId);
         }
     }
 
@@ -126,6 +130,7 @@ public class CSlotUpgrader : MonoBehaviour
             _slots[_index].AttSpeedPoint++;
             RefreshUI(_slots[_index]);
             _save.SetSlotPoint(_slots);
+            SoundPlay(BuySoundId);
         }
     }
     #endregion
@@ -188,6 +193,16 @@ public class CSlotUpgrader : MonoBehaviour
         stat.AttackSpeed = point.AttSpeedPoint * AttSpeedAmount;
 
         return stat;
+    }
+
+    private void SoundPlay(string id)
+    {
+        if (AudioManager.Instance == null || string.IsNullOrWhiteSpace(id))
+        {
+            return;
+        }
+
+        AudioManager.Instance.Play(id);
     }
     #endregion
 }
