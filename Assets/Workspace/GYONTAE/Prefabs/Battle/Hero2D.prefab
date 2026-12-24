@@ -21,8 +21,16 @@ GameObject:
   - component: {fileID: 477536101681075688}
   - component: {fileID: 3302823309764658566}
   - component: {fileID: 6582243311921135701}
+  - component: {fileID: 3445570429442194453}
   - component: {fileID: 8459477265139077592}
   - component: {fileID: 3930903359101867684}
+  - component: {fileID: 3759312516609933868}
+  - component: {fileID: 5133109080857829058}
+  - component: {fileID: 2674560834997933354}
+  - component: {fileID: 1239259205570443704}
+  - component: {fileID: 2780917647565712558}
+  - component: {fileID: 1435648693764126424}
+  - component: {fileID: 4596998301073590115}
   m_Layer: 0
   m_Name: Hero2D
   m_TagString: Untagged
@@ -281,6 +289,30 @@ MonoBehaviour:
   _attackSfxId: Battle_Hit_01
   _hitSfxId: Battle_BeHit_01
   _volume: 0.5
+--- !u!114 &3445570429442194453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1794203846309464731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c368dd7364b464fb3f9f272e9abacee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _sfxList:
+  - UnitId: Archer
+    SfxId: ArcherHit
+  - UnitId: Mage
+    SfxId: WizardHit
+  - UnitId: Gunner
+    SfxId: SkillGunnerHit
+  - UnitId: Knight
+    SfxId: SkillKnightHit
+  _volume: 0.8
+  _defaultSfxId: Battle_Hit_01
+  _defaultVolume: 0.5
 --- !u!1 &5517820394461827113
 GameObject:
   m_ObjectHideFlags: 0
@@ -377,6 +409,44 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6e4fcf0158d4357976eb38f29c5b104, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _defaultStyle:
+    UnitId: 
+    Sprite: {fileID: 0}
+    Color: {r: 1, g: 0.35, b: 0.3, a: 1}
+    Size: {x: 0.16, y: 0.16}
+    Speed: 8
+    ArcHeight: 0
+    RotateToDirection: 0
+  _styles:
+  - UnitId: Archer
+    Sprite: {fileID: 21300000, guid: da05a9954a65b1c47868b63b40ba3af4, type: 3}
+    Color: {r: 1, g: 1, b: 1, a: 1}
+    Size: {x: 0.7, y: 0.22}
+    Speed: 10
+    ArcHeight: 0.35
+    RotateToDirection: 1
+  - UnitId: Gunner
+    Sprite: {fileID: 0}
+    Color: {r: 1, g: 0.85, b: 0.3, a: 1}
+    Size: {x: 0.2, y: 0.07}
+    Speed: 18
+    ArcHeight: 0
+    RotateToDirection: 1
+  - UnitId: Mage
+    Sprite: {fileID: 21300000, guid: 99576c95e716db94598d9dfe2b45eacd, type: 3}
+    Color: {r: 1, g: 1, b: 1, a: 1}
+    Size: {x: 0.7, y: 0.32}
+    Speed: 7
+    ArcHeight: 0
+    RotateToDirection: 1
+  - UnitId: Healer
+    Sprite: {fileID: 0}
+    Color: {r: 0.6, g: 1, b: 0.55, a: 1}
+    Size: {x: 0.17, y: 0.17}
+    Speed: 7
+    ArcHeight: 0
+    RotateToDirection: 0
+  _sortingOrder: 800
 --- !u!114 &3930903359101867684
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -389,3 +459,125 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29c8feb6d3a8406eac303b2d76c48e2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &3759312516609933868
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1794203846309464731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4c3074aec244d19a75b054478a0ee38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _style:
+    Material: {fileID: 2100000, guid: 79459efec17a4d00a321bdcc27bbc385, type: 2}
+    Color: {r: 1, g: 0.35, b: 0.3, a: 1}
+    FontSize: 4
+    RiseHeight: 0.5
+    Duration: 0.8
+    SortingOrder: 950
+  _gap: 0.15
+  _randomX: 0.2
+--- !u!114 &4596998301073590115
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1794203846309464731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b64522688cf4f99bbda4933a01f6f32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _color: {r: 0, g: 0, b: 0, a: 0.55}
+  _size: {x: 1.2, y: 0.42}
+  _offsetY: 0
+--- !u!114 &2674560834997933354
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1794203846309464731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0911aa4f7a034315b15017ec8aa946f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _peakScale: 1.25
+  _duration: 0.4
+--- !u!114 &1239259205570443704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1794203846309464731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b455b8a1e1034b2a87509593d8e8f68f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _attackColor: {r: 1, g: 0.1, b: 0.1, a: 0.55}
+  _supportColor: {r: 0.15, g: 0.9, b: 0.25, a: 0.55}
+  _duration: 0.7
+--- !u!114 &2780917647565712558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1794203846309464731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56c3f3efeebb4947946606d15820186c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _particleStyles:
+  - Prefab: {fileID: 2927979438182940465, guid: 199e371bb0ba1fc4b92c88bec0cdb9a7, type: 3}
+    Scale: 1.4
+    DurationScale: 2
+  - Prefab: {fileID: 5670500434025683314, guid: 67489416b65e3cd4e9d4afe79c5ac69e, type: 3}
+    Scale: 1.4
+    DurationScale: 2
+  - Prefab: {fileID: 791960578698453648, guid: a03da0dd92809394da8df312d9787a0a, type: 3}
+    Scale: 2
+    DurationScale: 2
+  - Prefab: {fileID: 8422034677291717706, guid: d40a8f07575aea443ae3e5de75259eaf, type: 3}
+    Scale: 2
+    DurationScale: 2
+--- !u!114 &1435648693764126424
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1794203846309464731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc5c5b2eae044ac1b9bfd8cb7d29cac7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _stretch: 0.03
+  _period: 2
+--- !u!114 &5133109080857829058
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1794203846309464731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6731adf996df4ff090d47db3e9c5cbb3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _bodyRenderer: {fileID: 8139519772925120524}
+  _flashColor: {r: 1, g: 0.55, b: 0.15, a: 1}
+  _flashDuration: 0.15
+  _sparkColor: {r: 1, g: 0.55, b: 0.15, a: 1}
+  _sparkSize: 0.9
+  _sparkDuration: 0.2

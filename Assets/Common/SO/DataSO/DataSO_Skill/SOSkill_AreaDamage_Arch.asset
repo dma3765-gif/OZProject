@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbadce9954024ed796775cbff2ecf6d1, type: 3}
+  m_Name: SOSkill_AreaDamage_Arch
+  m_EditorClassIdentifier: 
+  _displayName: "\uC5D0\uB108\uC9C0 \uD30C\uB3D9"
+  _effect: 1
+  _intervalSeconds: 5
+  _vfxPrefab: {fileID: 2927979438182940465, guid: 199e371bb0ba1fc4b92c88bec0cdb9a7, type: 3}
+  _forwardRange: 3
+  _areaRadius: 1
+  _durationSeconds: 0
+  _bonusPowerByStar:
+  - 10
+  - 15
+  - 23
+  - 34
+  - 51
+  - 76
+  _castsToEvolve: 3
+  _evolvedDisplayName: "\uC5D0\uB108\uC9C0 \uD30C\uB3D9"
+  _evolvedMultiplierByStar:
+  - 1.5
+  - 1.5
+  - 1.75
+  - 1.75
+  - 2
+  - 2
+  _evolvedForwardRange: 4
+  _evolvedAreaRadius: 2

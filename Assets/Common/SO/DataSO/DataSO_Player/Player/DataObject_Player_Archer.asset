@@ -16,7 +16,7 @@ MonoBehaviour:
   _objectType: 1
   _prefab: {fileID: 1794203846309464731, guid: f5fe235386909ee41a993633d663bf7a, type: 3}
   _multiply: 1.5
-  _skill: {fileID: 11400000, guid: 52d6c6e63433427b8574302110ffcc10, type: 2}
+  _skill: {fileID: 11400000, guid: 718697fb1b1547c4c9052b5b55b7baf4, type: 2}
   _statData:
     Hp: 80
     Attack: 12
