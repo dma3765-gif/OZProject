@@ -186,6 +186,11 @@ public sealed class CBattleSlotMachine : MonoBehaviour
             return;
         }
 
+        if (AudioManager.HasInstance)
+        {
+            AudioManager.Instance.Play(AudioKey.UIButton01);
+        }
+
         _isWaitingConfirm = false;
         _isOpen = false;
         _confirmButton.gameObject.SetActive(false);

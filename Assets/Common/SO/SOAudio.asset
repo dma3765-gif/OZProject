@@ -97,6 +97,9 @@ MonoBehaviour:
   - _id: UIBuyButton
     _type: 1
     _clip: {fileID: 8300000, guid: c4a1a0e47cde307449d3975f1c2b9254, type: 3}
+  - _id: ShopTradeComplete
+    _type: 1
+    _clip: {fileID: 8300000, guid: ef1fa9ddddd6ab8459262411514abfd3, type: 3}
   - _id: ArcherHit
     _type: 1
     _clip: {fileID: 8300000, guid: b11bab391eb3b4f4ebc1e89b52a36eb8, type: 3}

@@ -16,6 +16,16 @@ public static class AudioKey
     public const string UIButton01 = "UIButton01";
 
     /// <summary>
+    /// SFX_UI_ClickReward
+    /// </summary>
+    public const string UIBuyButton = "UIBuyButton";
+
+    /// <summary>
+    /// SFX_UI_CompleteOrOpen
+    /// </summary>
+    public const string ShopTradeComplete = "ShopTradeComplete";
+
+    /// <summary>
     /// SFX_BattleShopOpen
     /// </summary>
     public const string BattleShopOpen = "BattleShopOpen";
