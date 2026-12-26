@@ -184,6 +184,11 @@ public sealed class CBattleShopPanel : MonoBehaviour
             return;
         }
 
+        if (AudioManager.HasInstance)
+        {
+            AudioManager.Instance.Play(AudioKey.ShopTradeComplete);
+        }
+
         _isShopOpen = false;
         OnShopClosed?.Invoke();
     }
@@ -261,6 +266,23 @@ public sealed class CBattleShopPanel : MonoBehaviour
                 label.raycastTarget = false;
                 _purchaseButtons[i] = button;
             }
+        }
+
+        for (int i = 0; i < _offerButtons.Length; i++)
+        {
+            EnsureHoverSound(_offerButtons[i]);
+            if (_purchaseButtons != null && i < _purchaseButtons.Length)
+            {
+                EnsureHoverSound(_purchaseButtons[i]);
+            }
+        }
+    }
+
+    private static void EnsureHoverSound(Button button)
+    {
+        if (button != null && !button.TryGetComponent(out CUIHoverSound hoverSound))
+        {
+            button.gameObject.AddComponent<CUIHoverSound>();
         }
     }
 
@@ -451,6 +473,11 @@ public sealed class CBattleShopPanel : MonoBehaviour
 
     private void PurchaseOffer(int index)
     {
+        if (AudioManager.HasInstance)
+        {
+            AudioManager.Instance.Play(AudioKey.UIBuyButton);
+        }
+
         if (_items == null || index < 0 || index >= _items.Length || _items[index] == null || _purchased[index])
         {
             ShowResult("구입할 수 있는 상품이 없습니다");
