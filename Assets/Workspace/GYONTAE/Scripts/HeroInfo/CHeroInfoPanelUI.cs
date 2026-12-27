@@ -4,8 +4,9 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// 영웅 정보창. 영웅 데이터를 받아 이름 / 스탯 / 체력 / 스킬을 표시한다.
+/// 영웅 / 몬스터 정보창. 데이터를 받아 이름 / 스탯 / 체력 / 스킬을 표시한다.
 /// ㄴ 전투 씬에서는 보드 위 영웅을 받아 레벨 / 장착 아이템 / 판매 버튼까지 표시한다.
+/// ㄴ 몬스터는 같은 창을 쓰되 아이템 / 판매를 숨긴다.
 /// ㄴ 데이터에 없는 항목(표시 이름)은 Id 로 대신한다.
 /// </summary>
 public class CHeroInfoPanelUI : MonoBehaviour
@@ -50,6 +51,9 @@ public class CHeroInfoPanelUI : MonoBehaviour
 
     [Header("닫기")]
     [SerializeField] private Button _closeButton;
+
+    [Header("위치 (전투 씬)")]
+    [SerializeField] private float _sideGap = 10f;      // 클릭한 캐릭터와 창 사이 간격 (캔버스 단위)
 
     [Header("표시 값")]
     [SerializeField] private int _level = 1;            // 메인 화면처럼 레벨 정보가 없을 때 표시할 레벨
@@ -114,7 +118,7 @@ public class CHeroInfoPanelUI : MonoBehaviour
         }
 
         Open();
-        ShowBase(data, _level, data.StatData);
+        ShowBase(data.Id, data.Sprite, data.Skill, _level, data.StatData);
         ShowItems(null, false);
         SetSell(false, false, 0);
     }
@@ -130,9 +134,47 @@ public class CHeroInfoPanelUI : MonoBehaviour
         }
 
         Open();
-        ShowBase(hero.Data, hero.Level, stat);
+        ShowBase(hero.Data.Id, hero.Data.Sprite, hero.Data.Skill, hero.Level, stat);
         ShowItems(hero.GetComponent<CHeroItemSlots>(), canUnequip);
         SetSell(true, canSell, sellPrice);
+    }
+
+    /// <summary>
+    /// 몬스터로 창을 연다. (전투 씬 — 레벨 / 악마의 제안이 적용된 스탯, 아이템 / 판매 없음)
+    /// </summary>
+    public void ShowMonster(CMonster monster)
+    {
+        if (monster == null || monster.Data == null)
+        {
+            return;
+        }
+
+        Open();
+        ShowBase(monster.Data.Id, monster.Data.Sprite, monster.Data.Skill, monster.Level, monster.Stat);
+        SetHp(monster.Hp, monster.MaxHp);
+
+        // 몬스터는 마나를 쓰지 않는다
+        SetMana(0f, 0f);
+        ShowItems(null, false);
+        SetSell(false, false, 0);
+    }
+
+    /// <summary>
+    /// 창을 화면 영역(클릭한 캐릭터)의 왼쪽에 붙인다. 아이템 목록이 켜져 있으면 그 너비까지 비켜 준다.
+    /// </summary>
+    public void PlaceBeside(Rect screenRect)
+    {
+        RectTransform panel = (RectTransform)transform;
+        float width = panel.rect.width;
+
+        if (_itemRoot != null && _itemRoot.activeSelf)
+        {
+            // 아이템 목록은 창 오른쪽 바깥에 붙어 있다
+            RectTransform items = (RectTransform)_itemRoot.transform;
+            width = Mathf.Max(width, items.localPosition.x + items.rect.xMax - panel.rect.xMin);
+        }
+
+        CPanelPlacement.PlaceBeside(panel, width, screenRect, _sideGap);
     }
 
     /// <summary>
@@ -177,10 +219,10 @@ public class CHeroInfoPanelUI : MonoBehaviour
     /// <summary>
     /// 이름 / 레벨 / 스탯 / 초상화 / 스킬을 채운다.
     /// </summary>
-    private void ShowBase(CDataSO_Object_Player data, int level, SStatData stat)
+    private void ShowBase(string displayName, Sprite sprite, CDataSO_Object_Skill skill, int level, SStatData stat)
     {
         SetText(_levelText, level.ToString());
-        SetText(_nameText, data.Id);
+        SetText(_nameText, displayName);
         SetText(_attackText, Mathf.RoundToInt(stat.Attack).ToString());
         SetText(_magicText, Mathf.RoundToInt(stat.Magic).ToString());
         SetText(_attackSpeedText, stat.AttackSpeed.ToString("0.00"));
@@ -189,25 +231,23 @@ public class CHeroInfoPanelUI : MonoBehaviour
 
         if (_portrait != null)
         {
-            _portrait.sprite = data.Sprite;
-            _portrait.enabled = data.Sprite != null;
+            _portrait.sprite = sprite;
+            _portrait.enabled = sprite != null;
         }
 
-        ShowSkill(data, level, stat);
+        ShowSkill(skill, sprite, level, stat);
     }
 
     /// <summary>
     /// 스킬 이름 / 티어 / 설명을 채운다. 스킬이 없으면 없음 표시
     /// </summary>
-    private void ShowSkill(CDataSO_Object_Player data, int level, SStatData stat)
+    private void ShowSkill(CDataSO_Object_Skill skill, Sprite sprite, int level, SStatData stat)
     {
-        CDataSO_Object_Skill skill = data.Skill;
-
-        // 스킬 아이콘 데이터가 없어 영웅 그림으로 대신한다
+        // 스킬 아이콘 데이터가 없어 캐릭터 그림으로 대신한다
         if (_skillIcon != null)
         {
-            _skillIcon.sprite = data.Sprite;
-            _skillIcon.enabled = skill != null && data.Sprite != null;
+            _skillIcon.sprite = sprite;
+            _skillIcon.enabled = skill != null && sprite != null;
         }
 
         if (skill == null)
