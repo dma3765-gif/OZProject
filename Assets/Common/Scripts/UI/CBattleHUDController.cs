@@ -186,6 +186,7 @@ public sealed class CBattleHUDController : MonoBehaviour
     /// </summary>
     public void OnRetreatConfirmed()
     {
+        PlayReturnSound();
         SetPopupActive(_retreatPopup, false);
         LoadMainScene();
     }
@@ -195,6 +196,7 @@ public sealed class CBattleHUDController : MonoBehaviour
     /// </summary>
     public void OnGameOverConfirmed()
     {
+        PlayReturnSound();
         SetPopupActive(_gameOverPopup, false);
         LoadMainScene();
     }
@@ -204,6 +206,7 @@ public sealed class CBattleHUDController : MonoBehaviour
     /// </summary>
     public void OnStageClearConfirmed()
     {
+        PlayReturnSound();
         SetPopupActive(_stageClearPopup, false);
         LoadMainScene();
     }
@@ -380,6 +383,14 @@ public sealed class CBattleHUDController : MonoBehaviour
         }
 
         Debug.LogWarning("[CBattleHUDController] SceneTransitionManager 인스턴스 없음", this);
+    }
+
+    private static void PlayReturnSound()
+    {
+        if (AudioManager.HasInstance)
+        {
+            AudioManager.Instance.Play(AudioKey.UIButton01);
+        }
     }
 
     #endregion

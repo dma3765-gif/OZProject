@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -32,6 +33,9 @@ public sealed class CBattleDemonProposalPanel : MonoBehaviour
     private SRolledRisk _currentRisk;
     private SRolledReward _currentReward;
     private bool _isProposalOpen;
+    private bool _isChoiceLocked;
+
+    private const float ChoiceCloseDelay = 0.2f;
 
     public event System.Action OnProposalClosed;
 
@@ -110,9 +114,12 @@ public sealed class CBattleDemonProposalPanel : MonoBehaviour
             _resultText.text = string.Empty;
         }
 
+        ApplyRewardTextLayout();
+
         SetChoiceButtons(true);
         transform.SetAsLastSibling();
         _isProposalOpen = true;
+        _isChoiceLocked = false;
         gameObject.SetActive(true);
         return true;
     }
@@ -122,6 +129,12 @@ public sealed class CBattleDemonProposalPanel : MonoBehaviour
     /// </summary>
     public void OnAcceptClicked()
     {
+        if (!_isProposalOpen || _isChoiceLocked)
+        {
+            return;
+        }
+
+        PlayButtonSound();
         if (!TryApplyReward())
         {
             return;
@@ -136,7 +149,7 @@ public sealed class CBattleDemonProposalPanel : MonoBehaviour
             _effectStatus.ApplyEffect(_currentRisk, _effectDurationTurns);
         }
 
-        CloseProposal();
+        BeginChoiceClose();
     }
 
     /// <summary>
@@ -144,7 +157,25 @@ public sealed class CBattleDemonProposalPanel : MonoBehaviour
     /// </summary>
     public void OnRejectClicked()
     {
-        CloseProposal();
+        if (!_isProposalOpen || _isChoiceLocked)
+        {
+            return;
+        }
+
+        PlayButtonSound();
+        BeginChoiceClose();
+    }
+
+
+    public void ApplyRewardTextLayout()
+    {
+        if (_rewardText == null)
+        {
+            return;
+        }
+
+        _rewardText.alignment = TextAlignmentOptions.MidlineLeft;
+        _rewardText.margin = new Vector4(8f, 0f, 8f, 0f);
     }
 
     #endregion
@@ -254,10 +285,12 @@ public sealed class CBattleDemonProposalPanel : MonoBehaviour
         if (_acceptButton != null)
         {
             _acceptButton.gameObject.SetActive(isActive);
+            _acceptButton.interactable = isActive;
         }
         if (_rejectButton != null)
         {
             _rejectButton.gameObject.SetActive(isActive);
+            _rejectButton.interactable = isActive;
         }
     }
 
@@ -271,6 +304,35 @@ public sealed class CBattleDemonProposalPanel : MonoBehaviour
 
         _isProposalOpen = false;
         OnProposalClosed?.Invoke();
+    }
+
+    private void BeginChoiceClose()
+    {
+        _isChoiceLocked = true;
+        if (_acceptButton != null)
+        {
+            _acceptButton.interactable = false;
+        }
+        if (_rejectButton != null)
+        {
+            _rejectButton.interactable = false;
+        }
+
+        StartCoroutine(CloseProposalAfterDelay());
+    }
+
+    private IEnumerator CloseProposalAfterDelay()
+    {
+        yield return new WaitForSecondsRealtime(ChoiceCloseDelay);
+        CloseProposal();
+    }
+
+    private static void PlayButtonSound()
+    {
+        if (AudioManager.HasInstance)
+        {
+            AudioManager.Instance.Play(AudioKey.UIButton01);
+        }
     }
 
     #endregion

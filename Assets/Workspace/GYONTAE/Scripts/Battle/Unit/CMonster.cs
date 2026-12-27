@@ -17,8 +17,8 @@ public class CMonster : CBattleUnitBase
     // 몬스터 아이디 (투사체 모양 고르기)
     public override string UnitId => _data != null ? _data.Id : null;
 
-    // 몬스터 그림 가운데 (투사체 출발 / 도착점)
-    public override Vector3 BodyCenter => _renderer != null && _renderer.sprite != null ? _renderer.bounds.center : base.BodyCenter;
+    // 몬스터 그림이 차지하는 월드 범위
+    public override Bounds BodyBounds => _renderer != null && _renderer.sprite != null ? _renderer.bounds : base.BodyBounds;
 
     [Header("참조")]
     [SerializeField] private SpriteRenderer _renderer;    // 자식(Visual)에 있어야 발 위치를 옮길 수 있다
