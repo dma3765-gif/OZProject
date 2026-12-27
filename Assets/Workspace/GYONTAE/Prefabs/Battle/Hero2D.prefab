@@ -426,9 +426,9 @@ MonoBehaviour:
     ArcHeight: 0.35
     RotateToDirection: 1
   - UnitId: Gunner
-    Sprite: {fileID: 0}
-    Color: {r: 1, g: 0.85, b: 0.3, a: 1}
-    Size: {x: 0.2, y: 0.07}
+    Sprite: {fileID: 21300000, guid: 7345a87f02c95b846b32795f577bb2da, type: 3}
+    Color: {r: 1, g: 1, b: 1, a: 1}
+    Size: {x: 0.32, y: 0.17}
     Speed: 18
     ArcHeight: 0
     RotateToDirection: 1

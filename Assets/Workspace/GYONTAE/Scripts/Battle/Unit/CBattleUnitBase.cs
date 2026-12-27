@@ -65,8 +65,11 @@ public abstract class CBattleUnitBase : MonoBehaviour
     // 유닛 아이디 (데이터 _id, 투사체 모양 고르기 등). 없으면 null
     public virtual string UnitId => null;
 
-    // 몸 가운데 월드 위치 (투사체 출발 / 도착점). 기본은 발 위치에서 조금 위
-    public virtual Vector3 BodyCenter => transform.position + Vector3.up * 0.5f;
+    // 몸 그림이 차지하는 월드 범위 (클릭 판정 / 정보창 위치). 기본은 발 위치에서 조금 위의 한 칸 크기
+    public virtual Bounds BodyBounds => new Bounds(transform.position + Vector3.up * 0.5f, Vector3.one);
+
+    // 몸 가운데 월드 위치 (투사체 출발 / 도착점)
+    public Vector3 BodyCenter => BodyBounds.center;
 
     // 앞쪽 방향 (x 부호, 영웅 +1). 0 이면 방향 구분 없이 사방을 공격 (몬스터)
     protected virtual int ForwardX => 0;

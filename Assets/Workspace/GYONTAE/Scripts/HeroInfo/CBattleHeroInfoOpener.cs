@@ -1,19 +1,20 @@
 using UnityEngine;
 
 /// <summary>
-/// 전투 씬에서 보드 위 영웅을 클릭하면 영웅 정보창(레벨 / 아이템 적용 스탯, 장착 아이템 빼기, 판매)을 연다.
+/// 전투 씬에서 캐릭터를 클릭하면 그 왼쪽에 정보창을 연다.
+/// ㄴ 무엇을 채우고 언제 닫을지는 대상 종류별 클래스(CHeroInfoTarget / CMonsterInfoTarget)가 정한다.
 /// ㄴ 드래그는 CDraggableHero 가 처리하므로, 움직임이 거의 없는 클릭만 정보창으로 본다.
-/// ㄴ 창이 열려 있는 동안 레벨 / 장착 아이템 / 판매 가능 여부가 바뀌면 다시 채운다.
 /// </summary>
-public class CBattleHeroInfoOpener : CHeroInfoOpenerBase<CHero>
+public class CBattleHeroInfoOpener : CHeroInfoOpenerBase<CBattleUnitBase>
 {
     [Header("대상")]
     [SerializeField] private LayerMask _heroLayer = ~0;   // 영웅 클릭 판정 레이어
     [SerializeField] private CHeroSeller _seller;         // 비어 있으면 씬에서 찾음
     [SerializeField] private CItemBoard _itemBoard;       // 아이템 빼기 담당 (비어 있으면 씬에서 찾음)
+    [SerializeField] private CWaveSpawner _spawner;       // 클릭할 몬스터 목록 (비어 있으면 씬에서 찾음)
 
-    private CHero _hero;               // 지금 정보창에 띄운 영웅
-    private int _shownSignature;       // 마지막으로 채운 상태 → 바뀌었을 때만 다시 채운다
+    private IBattleInfoTarget _target;    // 지금 정보창에 띄운 대상 (없으면 null)
+    private Rect _targetRect;             // 클릭했을 때 캐릭터의 화면 영역 → 창을 다시 채워도 같은 자리 옆에
 
     /// <summary>
     /// 판매 / 아이템 빼기 버튼을 구독한다.
@@ -28,7 +29,7 @@ public class CBattleHeroInfoOpener : CHeroInfoOpenerBase<CHero>
     }
 
     /// <summary>
-    /// 판매 / 아이템 담당이 비어 있으면 씬에서 찾는다.
+    /// 판매 / 아이템 / 몬스터 담당이 비어 있으면 씬에서 찾는다.
     /// </summary>
     private void Start()
     {
@@ -40,6 +41,11 @@ public class CBattleHeroInfoOpener : CHeroInfoOpenerBase<CHero>
         if (_itemBoard == null)
         {
             _itemBoard = FindFirstObjectByType<CItemBoard>();
+        }
+
+        if (_spawner == null)
+        {
+            _spawner = FindFirstObjectByType<CWaveSpawner>();
         }
     }
 
@@ -56,9 +62,24 @@ public class CBattleHeroInfoOpener : CHeroInfoOpenerBase<CHero>
     }
 
     /// <summary>
+    /// 화면 위치 아래의 영웅을 찾고, 없으면 몬스터를 찾는다.
+    /// </summary>
+    protected override CBattleUnitBase FindTarget(Vector2 screenPosition)
+    {
+        CHeroCombat hero = FindHero(screenPosition);
+
+        if (hero != null)
+        {
+            return hero;
+        }
+
+        return FindMonster(screenPosition);
+    }
+
+    /// <summary>
     /// 화면 위치 아래의 살아 있는 영웅을 찾는다. (머리 위 아이템 아이콘처럼 영웅이 아닌 판정은 건너뜀)
     /// </summary>
-    protected override CHero FindTarget(Vector2 screenPosition)
+    private CHeroCombat FindHero(Vector2 screenPosition)
     {
         RaycastHit2D[] hits = RaycastAll(screenPosition, _heroLayer);
 
@@ -69,11 +90,11 @@ public class CBattleHeroInfoOpener : CHeroInfoOpenerBase<CHero>
                 continue;
             }
 
-            CHero hero = hits[i].collider.GetComponent<CHero>();
+            CHeroCombat combat = hits[i].collider.GetComponent<CHeroCombat>();
 
-            if (IsAlive(hero))
+            if (CHeroInfoTarget.IsAlive(combat))
             {
-                return hero;
+                return combat;
             }
         }
 
@@ -81,15 +102,63 @@ public class CBattleHeroInfoOpener : CHeroInfoOpenerBase<CHero>
     }
 
     /// <summary>
-    /// 클릭한 영웅으로 정보창을 연다.
+    /// 화면 위치가 그림 안에 들어오는 몬스터를 찾는다. 겹쳐 있으면 그림 가운데가 가장 가까운 몬스터
+    /// ㄴ 몬스터에는 콜라이더가 없다 → 영웅 드래그 판정에 끼어들지 않게 그림 영역으로 찾는다
     /// </summary>
-    protected override void OnTargetClicked(CHero hero)
+    private CMonster FindMonster(Vector2 screenPosition)
     {
-        Open(hero);
+        Camera camera = Camera.main;
+
+        if (camera == null || _spawner == null)
+        {
+            return null;
+        }
+
+        CMonster nearest = null;
+        float bestSqr = float.MaxValue;
+
+        for (int i = 0; i < _spawner.Monsters.Count; i++)
+        {
+            CMonster monster = _spawner.Monsters[i];
+
+            if (monster == null || !monster.CanBeTargeted)
+            {
+                continue;
+            }
+
+            Rect rect = CPanelPlacement.GetScreenRect(camera, monster.BodyBounds);
+            float sqr = (rect.center - screenPosition).sqrMagnitude;
+
+            if (rect.Contains(screenPosition) && sqr < bestSqr)
+            {
+                bestSqr = sqr;
+                nearest = monster;
+            }
+        }
+
+        return nearest;
     }
 
     /// <summary>
-    /// 빈 곳 클릭 → 창을 닫고 영웅 연결을 끊는다.
+    /// 클릭한 캐릭터의 화면 영역을 기억하고, 종류에 맞는 정보창을 연다.
+    /// </summary>
+    protected override void OnTargetClicked(CBattleUnitBase unit)
+    {
+        Camera camera = Camera.main;
+
+        if (camera == null)
+        {
+            return;
+        }
+
+        _targetRect = CPanelPlacement.GetScreenRect(camera, unit.BodyBounds);
+
+        _target = CreateTarget(unit);
+        Fill();
+    }
+
+    /// <summary>
+    /// 빈 곳 클릭 → 창을 닫는다.
     /// </summary>
     protected override void OnEmptyClicked()
     {
@@ -97,11 +166,11 @@ public class CBattleHeroInfoOpener : CHeroInfoOpenerBase<CHero>
     }
 
     /// <summary>
-    /// 띄운 영웅이 사라졌으면(합성 / 판매 / 쓰러짐) 닫고, 상태가 바뀌었으면 다시 채운다.
+    /// 띄운 대상이 사라졌으면 닫고, 내용이 바뀌었으면 다시 채운 뒤 체력 / 마나 바를 맞춘다.
     /// </summary>
     protected override void OnTick()
     {
-        if (_hero == null)
+        if (_target == null)
         {
             return;
         }
@@ -109,66 +178,61 @@ public class CBattleHeroInfoOpener : CHeroInfoOpenerBase<CHero>
         // 닫기 버튼으로 닫혔으면 연결만 끊는다
         if (!Panel.gameObject.activeSelf)
         {
-            _hero = null;
+            _target = null;
             return;
         }
 
-        if (!IsAlive(_hero))
+        if (!_target.IsValid)
         {
             Close();
             return;
         }
 
-        if (GetSignature(_hero) != _shownSignature)
+        if (_target.NeedsRefill)
         {
-            Open(_hero);
+            Fill();
         }
 
-        ShowLiveBars(_hero);
+        _target.RefreshBars(Panel);
     }
 
     /// <summary>
-    /// 전투 중인 영웅이면 체력 / 마나 바를 지금 값으로 채운다. (전투 밖에서는 정보창이 최대 체력 / 시작 마나로 채워 둔다)
+    /// 유닛 종류에 맞는 정보창 대상을 만든다.
     /// </summary>
-    private void ShowLiveBars(CHero hero)
+    private IBattleInfoTarget CreateTarget(CBattleUnitBase unit)
     {
-        if (!hero.TryGetComponent(out CHeroCombat combat) || !combat.IsInBattle)
+        if (unit is CMonster monster)
         {
-            return;
+            return new CMonsterInfoTarget(monster);
         }
 
-        Panel.SetHp(combat.Hp, combat.MaxHp);
-        Panel.SetMana(combat.Mana, combat.MaxMana);
+        return new CHeroInfoTarget((CHeroCombat)unit, _seller, _itemBoard);
     }
 
     /// <summary>
-    /// 영웅 정보창을 열고 지금 상태를 기억한다.
+    /// 정보창을 채우고 클릭한 캐릭터 옆에 놓는다. (아이템 목록이 켜지고 꺼지면 너비가 달라져서 채울 때마다)
     /// </summary>
-    private void Open(CHero hero)
+    private void Fill()
     {
-        bool canSell = _seller != null && _seller.CanSell(hero);
-        int price = _seller != null ? _seller.GetSellPrice(hero) : 0;
-
-        _hero = hero;
-        _shownSignature = GetSignature(hero);
-        Panel.ShowHero(hero, GetStat(hero), canSell, price, CanUnequip(hero));
+        _target.Fill(Panel);
+        Panel.PlaceBeside(_targetRect);
     }
 
     /// <summary>
-    /// 정보창을 닫고 영웅 연결을 끊는다.
+    /// 정보창을 닫고 대상 연결을 끊는다.
     /// </summary>
     private void Close()
     {
-        _hero = null;
+        _target = null;
         Panel.Hide();
     }
 
     /// <summary>
-    /// 판매 버튼 → 판매에 성공하면 창을 닫는다.
+    /// 판매 버튼 → 판매에 성공하면 창을 닫는다. (버튼은 영웅일 때만 보인다)
     /// </summary>
     private void HandleSellClicked()
     {
-        if (_hero != null && _seller != null && _seller.TrySell(_hero))
+        if (_target is CHeroInfoTarget hero && hero.TrySell())
         {
             Close();
         }
@@ -179,80 +243,9 @@ public class CBattleHeroInfoOpener : CHeroInfoOpenerBase<CHero>
     /// </summary>
     private void HandleUnequipClicked(int slotIndex)
     {
-        if (_hero == null || _itemBoard == null || !_hero.TryGetComponent(out CHeroItemSlots slots))
+        if (_target is CHeroInfoTarget hero)
         {
-            return;
+            hero.Unequip(slotIndex);
         }
-
-        _itemBoard.TryUnequipToBench(slots.GetItem(slotIndex));
-    }
-
-    /// <summary>
-    /// 지금 이 영웅의 아이템을 대기석으로 뺄 수 있는지 (전투 중 필드 영웅 / 대기석 가득이면 false)
-    /// </summary>
-    private bool CanUnequip(CHero hero)
-    {
-        if (_itemBoard == null || !hero.TryGetComponent(out CHeroItemSlots slots))
-        {
-            return false;
-        }
-
-        for (int i = 0; i < CHeroItemSlots.MaxSlotCount; i++)
-        {
-            CItem item = slots.GetItem(i);
-
-            if (item != null)
-            {
-                return _itemBoard.CanUnequipToBench(item);
-            }
-        }
-
-        return false;
-    }
-
-    /// <summary>
-    /// 정보창 내용이 달라지는 값(데이터 / 레벨 / 장착 아이템 / 판매·빼기 가능)을 하나로 묶은 값
-    /// </summary>
-    private int GetSignature(CHero hero)
-    {
-        int hash = hero.Data != null ? hero.Data.GetInstanceID() : 0;
-        hash = hash * 31 + hero.Level;
-        hash = hash * 31 + (_seller != null && _seller.CanSell(hero) ? 1 : 0);
-        hash = hash * 31 + (CanUnequip(hero) ? 1 : 0);
-
-        if (!hero.TryGetComponent(out CHeroItemSlots slots))
-        {
-            return hash;
-        }
-
-        for (int i = 0; i < CHeroItemSlots.MaxSlotCount; i++)
-        {
-            CItem item = slots.GetItem(i);
-            hash = hash * 31 + (item != null && item.Data != null ? item.Data.GetInstanceID() : 0);
-            hash = hash * 31 + (item != null ? item.Level : 0);
-        }
-
-        return hash;
-    }
-
-    /// <summary>
-    /// 정보창에 보여 줄 스탯. 전투 담당이 있으면 레벨 + 아이템 적용, 없으면 데이터 기본값
-    /// </summary>
-    private static SStatData GetStat(CHero hero)
-    {
-        return hero.TryGetComponent(out CHeroCombat combat) ? combat.GetPreviewStat() : hero.Data.StatData;
-    }
-
-    /// <summary>
-    /// 영웅이 아직 보드 위에 살아 있는지 (풀로 돌아갔거나 쓰러졌으면 false)
-    /// </summary>
-    private static bool IsAlive(CHero hero)
-    {
-        if (hero == null || !hero.gameObject.activeInHierarchy || hero.Data == null)
-        {
-            return false;
-        }
-
-        return !(hero.TryGetComponent(out CHeroCombat combat) && combat.IsFallen);
     }
 }
