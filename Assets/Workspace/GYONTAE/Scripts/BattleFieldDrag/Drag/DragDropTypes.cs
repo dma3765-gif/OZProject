@@ -52,7 +52,7 @@ public struct SCellRef
 public static class CBoardSorting
 {
     // 줄 하나당 정렬 차이 → 아래 줄일수록 앞에 보인다
-    public const int SortingPerRow = 10;
+    private const int SortingPerRow = 10;
 
     // 드래그 중 영웅 정렬 순서 (항상 맨 위)
     public const int HeroDragOrder = 1000;

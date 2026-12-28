@@ -71,6 +71,9 @@ public abstract class CBattleUnitBase : MonoBehaviour
     // 몸 가운데 월드 위치 (투사체 출발 / 도착점)
     public Vector3 BodyCenter => BodyBounds.center;
 
+    // 발 월드 위치 (바닥에 까는 이펙트 자리). 기본은 칸 가운데
+    public virtual Vector3 FootPosition => transform.position;
+
     // 앞쪽 방향 (x 부호, 영웅 +1). 0 이면 방향 구분 없이 사방을 공격 (몬스터)
     protected virtual int ForwardX => 0;
 

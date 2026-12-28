@@ -288,7 +288,7 @@ public class CWaveSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// 몬스터 사망 → 목록에서 빼고 처치 통지 후 반환
+    /// 몬스터 사망 → 목록에서 빼고 풀에 반환
     /// </summary>
     private void HandleMonsterDied(CBattleUnitBase unit)
     {
@@ -299,5 +299,4 @@ public class CWaveSpawner : MonoBehaviour
 
         CPoolSpawner.Despawn(monster.gameObject);
     }
-
 }

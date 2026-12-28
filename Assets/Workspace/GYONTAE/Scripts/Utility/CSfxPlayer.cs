@@ -8,7 +8,7 @@ using UnityEngine;
 public static class CSfxPlayer
 {
     // 같은 효과음을 다시 낼 수 있는 최소 간격 (초)
-    public const float DefaultMinInterval = 0.06f;
+    private const float DefaultMinInterval = 0.06f;
 
     // 효과음 ID 별 마지막 재생 시각 (unscaledTime)
     private static readonly Dictionary<string, float> _lastPlayTimes = new Dictionary<string, float>();

@@ -23,6 +23,7 @@ public class CHeroManaBar : MonoBehaviour
     private Transform _root;
     private SpriteRenderer _back;
     private SpriteRenderer _fill;
+    private float _shownRatio = -1f;    // 마지막으로 그린 비율 → 바뀌었을 때만 막대를 다시 맞춘다
 
     /// <summary>
     /// 전투 / 체력바 컴포넌트를 캐싱한다.
@@ -64,19 +65,40 @@ public class CHeroManaBar : MonoBehaviour
             return;
         }
 
+        SyncSortingLayer();
+
         float ratio = Mathf.Clamp01(_combat.Mana / _combat.MaxMana);
+
+        if (ratio == _shownRatio)
+        {
+            return;
+        }
+
+        _shownRatio = ratio;
+
         float border = _hpBar.Border;
         float innerWidth = _hpBar.Width - border * 2f;
         float innerHeight = Mathf.Max(0.001f, _height - border * 2f);
 
-        _back.transform.localScale = new Vector3(_hpBar.Width, _height, 1f);
         _fill.transform.localPosition = new Vector3(-innerWidth * 0.5f + innerWidth * ratio * 0.5f, 0f, 0f);
         _fill.transform.localScale = new Vector3(innerWidth * ratio, innerHeight, 1f);
         _fill.color = ratio >= 1f ? _fullColor : _fillColor;
+    }
 
-        // 정렬 레이어는 체력바(= 유닛 그림)와 같게
-        _back.sortingLayerID = _hpBar.SortingLayerId;
-        _fill.sortingLayerID = _hpBar.SortingLayerId;
+    /// <summary>
+    /// 정렬 레이어를 체력바(= 유닛 그림)와 같게 맞춘다.
+    /// </summary>
+    private void SyncSortingLayer()
+    {
+        int layerId = _hpBar.SortingLayerId;
+
+        if (_back.sortingLayerID == layerId)
+        {
+            return;
+        }
+
+        _back.sortingLayerID = layerId;
+        _fill.sortingLayerID = layerId;
     }
 
     /// <summary>
@@ -96,5 +118,8 @@ public class CHeroManaBar : MonoBehaviour
 
         _back = CSquareSprite.CreateRenderer(_root, "Back", _backColor, _hpBar.SortingOrder);
         _fill = CSquareSprite.CreateRenderer(_root, "Fill", _fillColor, _hpBar.SortingOrder + 2);
+
+        // 배경은 크기가 바뀌지 않는다
+        _back.transform.localScale = new Vector3(_hpBar.Width, _height, 1f);
     }
 }

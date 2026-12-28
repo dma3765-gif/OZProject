@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: SOSkill_AreaDamage_Mage
   m_EditorClassIdentifier: 
   _displayName: "\uC5D0\uB108\uC9C0 \uD30C\uB3D9"
+  _icon: {fileID: 21300000, guid: b94f201c63ee4c0d9d766bc5c05a8091, type: 3}
   _effect: 1
   _intervalSeconds: 5
   _vfxPrefab: {fileID: 5670500434025683314, guid: 67489416b65e3cd4e9d4afe79c5ac69e, type: 3}

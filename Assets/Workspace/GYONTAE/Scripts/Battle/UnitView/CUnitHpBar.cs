@@ -62,6 +62,10 @@ public class CUnitHpBar : MonoBehaviour
     private float _headHeight = 1f;
     private bool _wasVisible;
 
+    // 마지막으로 그린 비율 → 바뀌었을 때만 막대를 다시 맞춘다
+    private float _shownRatio = -1f;
+    private float _shownDamageRatio = -1f;
+
     /// <summary>
     /// 유닛 / 그림을 찾고 체력바 오브젝트를 만든다.
     /// </summary>
@@ -175,16 +179,23 @@ public class CUnitHpBar : MonoBehaviour
     }
 
     /// <summary>
-    /// 배경 / 깎인 부분 / 남은 체력 막대 크기를 비율에 맞춘다. (왼쪽 정렬)
+    /// 깎인 부분 / 남은 체력 막대 크기를 비율에 맞춘다. (왼쪽 정렬, 비율이 그대로면 건너뜀)
     /// </summary>
     private void UpdateBars()
     {
+        if (_ratio == _shownRatio && _damageRatio == _shownDamageRatio)
+        {
+            return;
+        }
+
+        _shownRatio = _ratio;
+        _shownDamageRatio = _damageRatio;
+
         float innerWidth = _size.x - _border * 2f;
         float innerHeight = _size.y - _border * 2f;
 
         float left = -innerWidth * 0.5f;
 
-        SetBar(_back, 0f, _size.x, _size.y);
         SetBar(_damage, left + innerWidth * _damageRatio * 0.5f, innerWidth * _damageRatio, innerHeight);
         SetBar(_fill, left + innerWidth * _ratio * 0.5f, innerWidth * _ratio, innerHeight);
     }
@@ -230,6 +241,9 @@ public class CUnitHpBar : MonoBehaviour
         _back = CSquareSprite.CreateRenderer(_root, "Back", _backColor, BarSortingOrder);
         _damage = CSquareSprite.CreateRenderer(_root, "Damage", _damageColor, BarSortingOrder + 1);
         _fill = CSquareSprite.CreateRenderer(_root, "Fill", _fillColor, BarSortingOrder + 2);
+
+        // 배경은 크기가 바뀌지 않는다
+        SetBar(_back, 0f, _size.x, _size.y);
     }
 
     /// <summary>

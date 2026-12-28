@@ -91,7 +91,7 @@ public class CHeroGrid : MonoBehaviour
     /// <summary>
     /// 월드 좌표를 칸 좌표로 바꾼다. 그리드 밖이면 false (그리드 평면 위의 점이어야 한다 → TryRayToCell 참고)
     /// </summary>
-    public bool TryWorldToCell(Vector3 world, out Vector2Int cell)
+    private bool TryWorldToCell(Vector3 world, out Vector2Int cell)
     {
         // 그리드가 기울어져 있거나 배율이 있어도 그리드 기준 좌표로 계산
         Vector3 local = transform.InverseTransformPoint(world);

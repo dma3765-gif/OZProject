@@ -6,7 +6,7 @@ using UnityEngine;
 /// 영웅 한 명의 스킬 발동 담당. 마나가 가득 차면 범위 안 대상에게 효과를 주고, 일반 스킬을 정해진 횟수 쓰면 강화 스킬을 한 번 쓴다.
 /// ㄴ 마나는 시작 마나에서 출발해 초당 회복 + 기본 공격마다 차고, 스킬을 쓰면 0 이 된다.
 /// ㄴ 최대 마나가 0 인 영웅은 스킬 SO 의 주기(초)로 쓴다.
-/// ㄴ 마나 / 쿨타임은 CSkillGauge, 공격하던 칸 기억은 CSkillAim, 스킬이 닿는 칸 찾기는 CSkillPositioner, 대상 고르기는 CSkillTargetFinder, 피해가 들어가는 시점은 CSkillHitQueue 에 맡긴다.
+/// ㄴ 마나 / 쿨타임은 CSkillGauge, 공격하던 칸 기억은 CSkillAim, 스킬이 닿는 칸 찾기는 CSkillPositioner, 대상 고르기는 CSkillTargetFinder 에 맡긴다.
 /// ㄴ 대상이 없으면 쓰지 않고 가득 찬 채로 기다린다. (이동 / 기절 중에도 대기)
 /// </summary>
 public class CHeroSkillCaster
@@ -19,10 +19,6 @@ public class CHeroSkillCaster
     private readonly CSkillGauge _gauge = new CSkillGauge();
     private readonly CSkillAim _aim = new CSkillAim();
     private readonly CSkillPositioner _positioner = new CSkillPositioner();
-    private readonly CSkillHitQueue _hitQueue = new CSkillHitQueue();
-
-    // 효과가 닿기까지 걸리는 시간 (없으면 바로 닿는다)
-    private readonly ISkillHitTiming _hitTiming;
 
     private CBattleUnitBase _lastTarget;
 
@@ -44,30 +40,20 @@ public class CHeroSkillCaster
     public CBattleUnitBase LastTarget => _lastTarget;
 
     /// <summary>
-    /// 시전할 유닛과 효과가 닿는 시간을 정한다. (영웅 전용 기능은 쓰지 않아 전투 유닛이면 된다)
+    /// 시전할 유닛을 정한다. (영웅 전용 기능은 쓰지 않아 전투 유닛이면 된다)
     /// </summary>
-    public CHeroSkillCaster(CBattleUnitBase owner, ISkillHitTiming hitTiming)
+    public CHeroSkillCaster(CBattleUnitBase owner)
     {
         _owner = owner;
-        _hitTiming = hitTiming;
     }
 
     /// <summary>
-    /// 전투 시작 시 마나 / 쿨타임 / 강화 횟수와 기억한 적, 아직 닿지 않은 효과를 초기화한다.
+    /// 전투 시작 시 마나 / 쿨타임 / 강화 횟수와 기억한 적을 초기화한다.
     /// </summary>
     public void Reset(CDataSO_Object_Skill skill, SStatData stat)
     {
         _gauge.Reset(skill, stat);
         _aim.Clear();
-        _hitQueue.Clear();
-    }
-
-    /// <summary>
-    /// 이미 쓴 스킬의 효과가 대상에게 닿을 때까지 시간을 진행한다. (시전자가 기절하거나 쓰러져도 계속)
-    /// </summary>
-    public void TickHits(float deltaTime)
-    {
-        _hitQueue.Tick(deltaTime);
     }
 
     /// <summary>
@@ -171,11 +157,11 @@ public class CHeroSkillCaster
         switch (skill.Effect)
         {
             case ESkillEffect.DirectHit:
-                return CastDirectHit(skill, enemies, min, max, power);
+                return CastDirectHit(enemies, min, max, power);
             case ESkillEffect.AreaDamage:
-                return CastEnemyArea(skill, enemies, min, max, power, 0f);
+                return CastEnemyArea(enemies, min, max, power, 0f);
             case ESkillEffect.Stun:
-                return CastEnemyArea(skill, enemies, min, max, power, CHeroSkillRule.GetStunSeconds(skill, evolved));
+                return CastEnemyArea(enemies, min, max, power, CHeroSkillRule.GetStunSeconds(skill, evolved));
             case ESkillEffect.Heal:
                 return CastHeal(allies, min, max, power);
             case ESkillEffect.Shield:
@@ -188,7 +174,7 @@ public class CHeroSkillCaster
     /// <summary>
     /// 범위 안 가장 가까운 적 하나에게 피해
     /// </summary>
-    private bool CastDirectHit(CDataSO_Object_Skill skill, IReadOnlyList<CBattleUnitBase> enemies, Vector2Int min, Vector2Int max, int power)
+    private bool CastDirectHit(IReadOnlyList<CBattleUnitBase> enemies, Vector2Int min, Vector2Int max, int power)
     {
         CBattleUnitBase nearest = CSkillTargetFinder.FindNearest(enemies, _owner.Cell, min, max);
 
@@ -200,7 +186,7 @@ public class CHeroSkillCaster
         _lastTarget = nearest;
         OnCellsUsed?.Invoke(nearest.Cell, nearest.Cell);
         OnTargetAffected?.Invoke(nearest);
-        HitEnemy(skill, nearest, power, 0f);
+        nearest.TakeDamage(power);
         return true;
     }
 
@@ -209,7 +195,6 @@ public class CHeroSkillCaster
     /// </summary>
     private bool CastEnemyArea
         (
-        CDataSO_Object_Skill skill,
         IReadOnlyList<CBattleUnitBase> enemies,
         Vector2Int min,
         Vector2Int max,
@@ -228,19 +213,11 @@ public class CHeroSkillCaster
         for (int i = 0; i < _targets.Count; i++)
         {
             OnTargetAffected?.Invoke(_targets[i]);
-            HitEnemy(skill, _targets[i], power, stunSeconds);
+            _targets[i].ApplyStun(stunSeconds);
+            _targets[i].TakeDamage(power);
         }
 
         return true;
-    }
-
-    /// <summary>
-    /// 적 하나에게 기절 / 피해를 준다. 날아가는 스킬이면 닿는 시간에 맞춰 준다.
-    /// </summary>
-    private void HitEnemy(CDataSO_Object_Skill skill, CBattleUnitBase target, int power, float stunSeconds)
-    {
-        float delay = _hitTiming != null ? _hitTiming.GetHitDelay(skill, target) : 0f;
-        _hitQueue.Add(target, power, stunSeconds, delay);
     }
 
     /// <summary>
