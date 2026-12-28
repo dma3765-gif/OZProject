@@ -11,6 +11,13 @@ public static class AudioKey
     public const string Battle = "Battle";
 
     /// <summary>
+    /// SFX_EnterAltar
+    /// </summary>
+    public const string EnterAltar = "EnterAltar";
+
+    public const string BattleExpandFaction = "BattleExpandFaction";
+
+    /// <summary>
     /// SFX_UI_Click
     /// </summary>
     public const string UIButton01 = "UIButton01";
