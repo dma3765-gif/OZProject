@@ -15,6 +15,7 @@ MonoBehaviour:
   _displayName: "\uCE58\uC720\uC758 \uBE5B"
   _effect: 3
   _intervalSeconds: 4
+  _vfxPrefab: {fileID: 5929826158120342767, guid: d6a61cb3a50fdd04db3e34e76d246b4f, type: 3}
   _forwardRange: 3
   _areaRadius: 0
   _durationSeconds: 0

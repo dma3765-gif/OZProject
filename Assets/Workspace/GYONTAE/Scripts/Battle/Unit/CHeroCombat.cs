@@ -37,7 +37,7 @@ public class CHeroCombat : CBattleUnitBase
     // 쓰러져서 라운드 종료까지 숨겨진 상태인지
     public bool IsFallen => _isFallen;
 
-    // 스킬 효과를 받을 대상마다, 효과를 주기 직전에 (스킬, 대상) → 스킬 이펙트
+    // 스킬 효과를 받을 대상마다, 스킬을 쓰는 순간 효과를 주기 전에 (스킬, 대상) → 스킬 이펙트
     public event Action<CDataSO_Object_Skill, CBattleUnitBase> OnSkillAffected;
 
     // 스킬을 쓴 전투 그리드 칸 (스킬, 왼쪽 아래 칸, 오른쪽 위 칸, 양 끝 포함) → 칸 표시
@@ -63,9 +63,18 @@ public class CHeroCombat : CBattleUnitBase
     {
         _hero = GetComponent<CHero>();
         _itemSlots = GetComponent<CHeroItemSlots>();
-        _skillCaster = new CHeroSkillCaster(this);
+        _skillCaster = new CHeroSkillCaster(this, GetComponent<ISkillHitTiming>());
         _skillCaster.OnTargetAffected += target => OnSkillAffected?.Invoke(GetSkill(), target);
         _skillCaster.OnCellsUsed += (min, max) => OnSkillCellsUsed?.Invoke(GetSkill(), min, max);
+    }
+
+    /// <summary>
+    /// 날아가는 스킬의 피해를 닿는 시간에 준다.
+    /// ㄴ TickSkill 은 쓰러지면 불리지 않으므로 여기서 진행한다 → 투사체처럼 쏜 뒤에 쓰러져도 맞는다
+    /// </summary>
+    private void Update()
+    {
+        _skillCaster.TickHits(Time.deltaTime);
     }
 
     /// <summary>

@@ -12,20 +12,56 @@ public class CParticleVfx : MonoBehaviour
     // 스프라이트 이펙트 그리기 순서 → 유닛(100) 위, 투사체(800) 아래
     private const int SpriteSortingOrder = 700;
 
+    // 파티클이 끝까지 사라지도록 더 기다리는 시간 (초)
+    private const float ParticleEndMargin = 0.1f;
+
     // 프리팹마다 따로 모아 둔 풀
     private static readonly Dictionary<GameObject, CCodePool<CParticleVfx>> _pools = new Dictionary<GameObject, CCodePool<CParticleVfx>>();
 
     private CCodePool<CParticleVfx> _pool;
     private ParticleSystem[] _particles;
     private float[] _baseSpeeds;    // 프리팹에 저장된 재생 속도 → 시간 배율을 적용할 기준
+    private ParticleSystemRenderer[] _particleRenderers;
+    private ParticleSystemRenderSpace[] _baseAlignments;    // 프리팹에 저장된 입자 방향 기준 → 날아가는 재생 뒤에 되돌릴 값
     private Animator[] _animators;
     private float _lifeTime;
     private float _remain;
 
+    // 날아가는 이펙트의 도착 위치와 속도 (속도 0 = 제자리)
+    private Vector3 _flyTo;
+    private float _flySpeed;
+
     /// <summary>
-    /// 이 프리팹의 이펙트를 해당 위치에서 재생한다. (크기 / 재생 시간 배율, 1 = 원본)
+    /// 이펙트를 해당 위치에서 재생한다. (프리팹 / 크기 / 재생 시간 배율은 style)
     /// </summary>
-    public static void Play(GameObject prefab, Vector3 position, float scale = 1f, float durationScale = 1f)
+    public static void Play(SSkillParticleStyle style, Vector3 position)
+    {
+        CParticleVfx vfx = Get(style.Prefab);
+        vfx._flySpeed = 0f;
+        vfx.SetDirection(Quaternion.identity, false);
+        vfx.Restart(position, style.Scale, style.DurationScale);
+    }
+
+    /// <summary>
+    /// 이펙트를 from 에서 to 까지 style 의 속도로 날아가게 재생한다. 도착하면 그 자리에서 마저 사라진다.
+    /// ㄴ 검격 그림은 볼록한 쪽이 아래라서, 아래쪽이 날아가는 방향을 보게 돌린다.
+    /// </summary>
+    public static void PlayFlying(SSkillParticleStyle style, Vector3 from, Vector3 to)
+    {
+        CParticleVfx vfx = Get(style.Prefab);
+        vfx._flyTo = to;
+        vfx._flySpeed = style.FlySpeed;
+        vfx.SetDirection(Quaternion.FromToRotation(Vector3.down, to - from), true);
+        vfx.Restart(from, style.Scale, style.DurationScale);
+
+        // 날아가는 도중에 사라지지 않게
+        vfx._remain = Mathf.Max(vfx._remain, Vector3.Distance(from, to) / style.FlySpeed);
+    }
+
+    /// <summary>
+    /// 프리팹별 풀에서 쉬고 있는 이펙트를 꺼낸다. (풀이 없으면 만든다)
+    /// </summary>
+    private static CParticleVfx Get(GameObject prefab)
     {
         if (!_pools.TryGetValue(prefab, out CCodePool<CParticleVfx> pool))
         {
@@ -35,7 +71,7 @@ public class CParticleVfx : MonoBehaviour
 
         CParticleVfx vfx = pool.Get();
         vfx._pool = pool;
-        vfx.Restart(position, scale, durationScale);
+        return vfx;
     }
 
     /// <summary>
@@ -112,12 +148,16 @@ public class CParticleVfx : MonoBehaviour
     {
         _particles = GetComponentsInChildren<ParticleSystem>(true);
         _baseSpeeds = new float[_particles.Length];
+        _particleRenderers = new ParticleSystemRenderer[_particles.Length];
+        _baseAlignments = new ParticleSystemRenderSpace[_particles.Length];
 
         for (int i = 0; i < _particles.Length; i++)
         {
             ParticleSystem.MainModule main = _particles[i].main;
             float life = main.startDelay.constantMax + main.duration + main.startLifetime.constantMax;
             _baseSpeeds[i] = main.simulationSpeed;
+            _particleRenderers[i] = _particles[i].GetComponent<ParticleSystemRenderer>();
+            _baseAlignments[i] = _particleRenderers[i].alignment;
 
             // 부모 크기를 따라가게 한다 → 루트 크기만 바꾸면 전체가 커진다
             main.scalingMode = ParticleSystemScalingMode.Hierarchy;
@@ -126,15 +166,34 @@ public class CParticleVfx : MonoBehaviour
     }
 
     /// <summary>
-    /// 남은 시간이 다 되면 풀로 돌려보낸다.
+    /// 날아가는 이펙트면 도착 위치로 옮기고, 남은 시간이 다 되면 풀로 돌려보낸다.
     /// </summary>
     private void Update()
     {
+        if (_flySpeed > 0f)
+        {
+            transform.position = Vector3.MoveTowards(transform.position, _flyTo, _flySpeed * Time.deltaTime);
+        }
+
         _remain -= Time.deltaTime;
 
         if (_remain <= 0f)
         {
             _pool.Release(this);
+        }
+    }
+
+    /// <summary>
+    /// 이펙트 방향을 정한다.
+    /// ㄴ 입자는 원래 항상 화면을 보므로, 방향을 따라가야 하면(follow) 오브젝트 회전을 기준으로 그리게 바꾼다.
+    /// </summary>
+    private void SetDirection(Quaternion rotation, bool follow)
+    {
+        transform.rotation = rotation;
+
+        for (int i = 0; i < _particleRenderers.Length; i++)
+        {
+            _particleRenderers[i].alignment = follow ? ParticleSystemRenderSpace.Local : _baseAlignments[i];
         }
     }
 
@@ -146,7 +205,10 @@ public class CParticleVfx : MonoBehaviour
         transform.position = position;
         transform.localScale = Vector3.one * scale;
         gameObject.SetActive(true);
-        _remain = _lifeTime * durationScale + 0.1f;
+
+        // 스프라이트 애니메이션은 여유 없이 끝낸다 → 반복 재생으로 저장된 클립이면 첫 그림이 다시 나온다
+        float margin = _particles.Length > 0 ? ParticleEndMargin : 0f;
+        _remain = _lifeTime * durationScale + margin;
 
         for (int i = 0; i < _animators.Length; i++)
         {

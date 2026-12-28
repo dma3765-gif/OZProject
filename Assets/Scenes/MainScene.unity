@@ -133,6 +133,8 @@ GameObject:
   - component: {fileID: 31118597}
   - component: {fileID: 31118598}
   - component: {fileID: 31118599}
+  - component: {fileID: 1900000001}
+  - component: {fileID: 1900000008}
   m_Layer: 3
   m_Name: HeroSprite0
   m_TagString: Untagged
@@ -140,6 +142,34 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1900000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 31118596}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b64522688cf4f99bbda4933a01f6f32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _color: {r: 0, g: 0, b: 0, a: 0.55}
+  _size: {x: 1.2, y: 0.42}
+  _offsetY: 0
+  _sortingOrder: 1
+--- !u!114 &1900000008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 31118596}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72b6c74242f74a68835d95886bc990b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &31118597
 Transform:
   m_ObjectHideFlags: 0
@@ -195,7 +225,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 3
   m_Sprite: {fileID: 21300000, guid: e1b36d3183384fa4fa5d53db3ab0d62f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -1078,6 +1108,8 @@ GameObject:
   - component: {fileID: 255531233}
   - component: {fileID: 255531234}
   - component: {fileID: 255531235}
+  - component: {fileID: 1900000015}
+  - component: {fileID: 1900000022}
   m_Layer: 3
   m_Name: HeroSprite1
   m_TagString: Untagged
@@ -1085,6 +1117,34 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1900000015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 255531232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b64522688cf4f99bbda4933a01f6f32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _color: {r: 0, g: 0, b: 0, a: 0.55}
+  _size: {x: 1.2, y: 0.42}
+  _offsetY: 0
+  _sortingOrder: 1
+--- !u!114 &1900000022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 255531232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72b6c74242f74a68835d95886bc990b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &255531233
 Transform:
   m_ObjectHideFlags: 0
@@ -1140,7 +1200,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: e1b36d3183384fa4fa5d53db3ab0d62f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -1992,6 +2052,8 @@ GameObject:
   - component: {fileID: 454179450}
   - component: {fileID: 454179451}
   - component: {fileID: 454179452}
+  - component: {fileID: 1900000029}
+  - component: {fileID: 1900000036}
   m_Layer: 3
   m_Name: HeroSprite1
   m_TagString: Untagged
@@ -1999,6 +2061,34 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1900000029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 454179449}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b64522688cf4f99bbda4933a01f6f32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _color: {r: 0, g: 0, b: 0, a: 0.55}
+  _size: {x: 1.2, y: 0.42}
+  _offsetY: 0
+  _sortingOrder: 1
+--- !u!114 &1900000036
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 454179449}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72b6c74242f74a68835d95886bc990b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &454179450
 Transform:
   m_ObjectHideFlags: 0
@@ -2054,7 +2144,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 3
   m_Sprite: {fileID: 21300000, guid: e1b36d3183384fa4fa5d53db3ab0d62f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -2596,6 +2686,8 @@ GameObject:
   - component: {fileID: 593962674}
   - component: {fileID: 593962675}
   - component: {fileID: 593962676}
+  - component: {fileID: 1900000043}
+  - component: {fileID: 1900000050}
   m_Layer: 3
   m_Name: HeroSprite0
   m_TagString: Untagged
@@ -2603,6 +2695,34 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1900000043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 593962673}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b64522688cf4f99bbda4933a01f6f32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _color: {r: 0, g: 0, b: 0, a: 0.55}
+  _size: {x: 1.2, y: 0.42}
+  _offsetY: 0
+  _sortingOrder: 1
+--- !u!114 &1900000050
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 593962673}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72b6c74242f74a68835d95886bc990b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &593962674
 Transform:
   m_ObjectHideFlags: 0
@@ -2658,7 +2778,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: e1b36d3183384fa4fa5d53db3ab0d62f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -6119,6 +6239,8 @@ GameObject:
   - component: {fileID: 1278859015}
   - component: {fileID: 1278859016}
   - component: {fileID: 1278859017}
+  - component: {fileID: 1900000057}
+  - component: {fileID: 1900000064}
   m_Layer: 3
   m_Name: HeroSprite2
   m_TagString: Untagged
@@ -6126,6 +6248,34 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1900000057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1278859014}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b64522688cf4f99bbda4933a01f6f32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _color: {r: 0, g: 0, b: 0, a: 0.55}
+  _size: {x: 1.2, y: 0.42}
+  _offsetY: 0
+  _sortingOrder: 1
+--- !u!114 &1900000064
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1278859014}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72b6c74242f74a68835d95886bc990b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &1278859015
 Transform:
   m_ObjectHideFlags: 0
@@ -6181,7 +6331,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 3
   m_Sprite: {fileID: 21300000, guid: e1b36d3183384fa4fa5d53db3ab0d62f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -6531,6 +6681,8 @@ GameObject:
   - component: {fileID: 1316829863}
   - component: {fileID: 1316829864}
   - component: {fileID: 1316829865}
+  - component: {fileID: 1900000071}
+  - component: {fileID: 1900000078}
   m_Layer: 3
   m_Name: HeroSprite2
   m_TagString: Untagged
@@ -6538,6 +6690,34 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1900000071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1316829862}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b64522688cf4f99bbda4933a01f6f32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _color: {r: 0, g: 0, b: 0, a: 0.55}
+  _size: {x: 1.2, y: 0.42}
+  _offsetY: 0
+  _sortingOrder: 1
+--- !u!114 &1900000078
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1316829862}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72b6c74242f74a68835d95886bc990b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &1316829863
 Transform:
   m_ObjectHideFlags: 0
@@ -6593,7 +6773,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: e1b36d3183384fa4fa5d53db3ab0d62f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -6776,6 +6956,8 @@ GameObject:
   - component: {fileID: 1361183911}
   - component: {fileID: 1361183910}
   - component: {fileID: 1361183912}
+  - component: {fileID: 1900000085}
+  - component: {fileID: 1900000092}
   m_Layer: 3
   m_Name: HeroSprite5
   m_TagString: Untagged
@@ -6783,6 +6965,34 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1900000085
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1361183909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b64522688cf4f99bbda4933a01f6f32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _color: {r: 0, g: 0, b: 0, a: 0.55}
+  _size: {x: 1.2, y: 0.42}
+  _offsetY: 0
+  _sortingOrder: 1
+--- !u!114 &1900000092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1361183909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72b6c74242f74a68835d95886bc990b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!212 &1361183910
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -6823,7 +7033,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: e1b36d3183384fa4fa5d53db3ab0d62f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -7259,6 +7469,8 @@ GameObject:
   - component: {fileID: 1451479891}
   - component: {fileID: 1451479892}
   - component: {fileID: 1451479893}
+  - component: {fileID: 1900000099}
+  - component: {fileID: 1900000106}
   m_Layer: 3
   m_Name: HeroSprite3
   m_TagString: Untagged
@@ -7266,6 +7478,34 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1900000099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1451479890}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b64522688cf4f99bbda4933a01f6f32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _color: {r: 0, g: 0, b: 0, a: 0.55}
+  _size: {x: 1.2, y: 0.42}
+  _offsetY: 0
+  _sortingOrder: 1
+--- !u!114 &1900000106
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1451479890}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72b6c74242f74a68835d95886bc990b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &1451479891
 Transform:
   m_ObjectHideFlags: 0
@@ -7321,7 +7561,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: e1b36d3183384fa4fa5d53db3ab0d62f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -8785,6 +9025,8 @@ GameObject:
   - component: {fileID: 1798727886}
   - component: {fileID: 1798727885}
   - component: {fileID: 1798727887}
+  - component: {fileID: 1900000113}
+  - component: {fileID: 1900000120}
   m_Layer: 3
   m_Name: HeroSprite3
   m_TagString: Untagged
@@ -8792,6 +9034,34 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1900000113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1798727884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b64522688cf4f99bbda4933a01f6f32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _color: {r: 0, g: 0, b: 0, a: 0.55}
+  _size: {x: 1.2, y: 0.42}
+  _offsetY: 0
+  _sortingOrder: 1
+--- !u!114 &1900000120
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1798727884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72b6c74242f74a68835d95886bc990b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!212 &1798727885
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -8832,7 +9102,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 3
   m_Sprite: {fileID: 21300000, guid: e1b36d3183384fa4fa5d53db3ab0d62f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -9481,6 +9751,8 @@ GameObject:
   - component: {fileID: 1959462778}
   - component: {fileID: 1959462779}
   - component: {fileID: 1959462780}
+  - component: {fileID: 1900000127}
+  - component: {fileID: 1900000134}
   m_Layer: 3
   m_Name: HeroSprite4
   m_TagString: Untagged
@@ -9488,6 +9760,34 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1900000127
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1959462777}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b64522688cf4f99bbda4933a01f6f32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _color: {r: 0, g: 0, b: 0, a: 0.55}
+  _size: {x: 1.2, y: 0.42}
+  _offsetY: 0
+  _sortingOrder: 1
+--- !u!114 &1900000134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1959462777}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72b6c74242f74a68835d95886bc990b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &1959462778
 Transform:
   m_ObjectHideFlags: 0
@@ -9543,7 +9843,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: e1b36d3183384fa4fa5d53db3ab0d62f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

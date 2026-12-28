@@ -6,7 +6,7 @@ using UnityEngine;
 /// 영웅 한 명의 스킬 발동 담당. 마나가 가득 차면 범위 안 대상에게 효과를 주고, 일반 스킬을 정해진 횟수 쓰면 강화 스킬을 한 번 쓴다.
 /// ㄴ 마나는 시작 마나에서 출발해 초당 회복 + 기본 공격마다 차고, 스킬을 쓰면 0 이 된다.
 /// ㄴ 최대 마나가 0 인 영웅은 스킬 SO 의 주기(초)로 쓴다.
-/// ㄴ 마나 / 쿨타임은 CSkillGauge, 공격하던 칸 기억은 CSkillAim, 스킬이 닿는 칸 찾기는 CSkillPositioner 에 맡기고 여기서는 효과를 준다.
+/// ㄴ 마나 / 쿨타임은 CSkillGauge, 공격하던 칸 기억은 CSkillAim, 스킬이 닿는 칸 찾기는 CSkillPositioner, 대상 고르기는 CSkillTargetFinder, 피해가 들어가는 시점은 CSkillHitQueue 에 맡긴다.
 /// ㄴ 대상이 없으면 쓰지 않고 가득 찬 채로 기다린다. (이동 / 기절 중에도 대기)
 /// </summary>
 public class CHeroSkillCaster
@@ -19,6 +19,10 @@ public class CHeroSkillCaster
     private readonly CSkillGauge _gauge = new CSkillGauge();
     private readonly CSkillAim _aim = new CSkillAim();
     private readonly CSkillPositioner _positioner = new CSkillPositioner();
+    private readonly CSkillHitQueue _hitQueue = new CSkillHitQueue();
+
+    // 효과가 닿기까지 걸리는 시간 (없으면 바로 닿는다)
+    private readonly ISkillHitTiming _hitTiming;
 
     private CBattleUnitBase _lastTarget;
 
@@ -29,7 +33,7 @@ public class CHeroSkillCaster
     // 마나가 가득 찼는지 (마나를 쓰지 않으면 false)
     public bool IsManaFull => _gauge.IsManaFull;
 
-    // 스킬 효과를 받을 대상마다, 효과를 주기 직전에 알린다 → 맞고 쓰러져 사라지기 전에 위치를 읽을 수 있게 (이펙트용)
+    // 스킬 효과를 받을 대상마다, 스킬을 쓰는 순간 효과를 주기 전에 알린다 → 맞고 쓰러져 사라지기 전에 위치를 읽을 수 있게 (이펙트용)
     public event Action<CBattleUnitBase> OnTargetAffected;
 
     // 스킬을 쓴 전투 그리드 칸 (왼쪽 아래 칸, 오른쪽 위 칸, 양 끝 포함), 효과를 주기 직전 → 칸 표시용
@@ -40,20 +44,30 @@ public class CHeroSkillCaster
     public CBattleUnitBase LastTarget => _lastTarget;
 
     /// <summary>
-    /// 시전할 유닛을 정한다. (영웅 전용 기능은 쓰지 않아 전투 유닛이면 된다)
+    /// 시전할 유닛과 효과가 닿는 시간을 정한다. (영웅 전용 기능은 쓰지 않아 전투 유닛이면 된다)
     /// </summary>
-    public CHeroSkillCaster(CBattleUnitBase owner)
+    public CHeroSkillCaster(CBattleUnitBase owner, ISkillHitTiming hitTiming)
     {
         _owner = owner;
+        _hitTiming = hitTiming;
     }
 
     /// <summary>
-    /// 전투 시작 시 마나 / 쿨타임 / 강화 횟수와 기억한 적을 초기화한다.
+    /// 전투 시작 시 마나 / 쿨타임 / 강화 횟수와 기억한 적, 아직 닿지 않은 효과를 초기화한다.
     /// </summary>
     public void Reset(CDataSO_Object_Skill skill, SStatData stat)
     {
         _gauge.Reset(skill, stat);
         _aim.Clear();
+        _hitQueue.Clear();
+    }
+
+    /// <summary>
+    /// 이미 쓴 스킬의 효과가 대상에게 닿을 때까지 시간을 진행한다. (시전자가 기절하거나 쓰러져도 계속)
+    /// </summary>
+    public void TickHits(float deltaTime)
+    {
+        _hitQueue.Tick(deltaTime);
     }
 
     /// <summary>
@@ -157,11 +171,11 @@ public class CHeroSkillCaster
         switch (skill.Effect)
         {
             case ESkillEffect.DirectHit:
-                return CastDirectHit(enemies, min, max, power);
+                return CastDirectHit(skill, enemies, min, max, power);
             case ESkillEffect.AreaDamage:
-                return CastEnemyArea(enemies, min, max, power, 0f);
+                return CastEnemyArea(skill, enemies, min, max, power, 0f);
             case ESkillEffect.Stun:
-                return CastEnemyArea(enemies, min, max, power, CHeroSkillRule.GetStunSeconds(skill, evolved));
+                return CastEnemyArea(skill, enemies, min, max, power, CHeroSkillRule.GetStunSeconds(skill, evolved));
             case ESkillEffect.Heal:
                 return CastHeal(allies, min, max, power);
             case ESkillEffect.Shield:
@@ -174,9 +188,9 @@ public class CHeroSkillCaster
     /// <summary>
     /// 범위 안 가장 가까운 적 하나에게 피해
     /// </summary>
-    private bool CastDirectHit(IReadOnlyList<CBattleUnitBase> enemies, Vector2Int min, Vector2Int max, int power)
+    private bool CastDirectHit(CDataSO_Object_Skill skill, IReadOnlyList<CBattleUnitBase> enemies, Vector2Int min, Vector2Int max, int power)
     {
-        CBattleUnitBase nearest = FindNearestInArea(enemies, min, max);
+        CBattleUnitBase nearest = CSkillTargetFinder.FindNearest(enemies, _owner.Cell, min, max);
 
         if (nearest == null)
         {
@@ -186,16 +200,24 @@ public class CHeroSkillCaster
         _lastTarget = nearest;
         OnCellsUsed?.Invoke(nearest.Cell, nearest.Cell);
         OnTargetAffected?.Invoke(nearest);
-        nearest.TakeDamage(power);
+        HitEnemy(skill, nearest, power, 0f);
         return true;
     }
 
     /// <summary>
     /// 범위 안 모든 적에게 피해 (stunSeconds 가 0 보다 크면 기절도)
     /// </summary>
-    private bool CastEnemyArea(IReadOnlyList<CBattleUnitBase> enemies, Vector2Int min, Vector2Int max, int power, float stunSeconds)
+    private bool CastEnemyArea
+        (
+        CDataSO_Object_Skill skill,
+        IReadOnlyList<CBattleUnitBase> enemies,
+        Vector2Int min,
+        Vector2Int max,
+        int power,
+        float stunSeconds
+        )
     {
-        if (!CollectInArea(enemies, min, max))
+        if (!CSkillTargetFinder.Collect(enemies, min, max, _targets))
         {
             return false;
         }
@@ -206,11 +228,19 @@ public class CHeroSkillCaster
         for (int i = 0; i < _targets.Count; i++)
         {
             OnTargetAffected?.Invoke(_targets[i]);
-            _targets[i].ApplyStun(stunSeconds);
-            _targets[i].TakeDamage(power);
+            HitEnemy(skill, _targets[i], power, stunSeconds);
         }
 
         return true;
+    }
+
+    /// <summary>
+    /// 적 하나에게 기절 / 피해를 준다. 날아가는 스킬이면 닿는 시간에 맞춰 준다.
+    /// </summary>
+    private void HitEnemy(CDataSO_Object_Skill skill, CBattleUnitBase target, int power, float stunSeconds)
+    {
+        float delay = _hitTiming != null ? _hitTiming.GetHitDelay(skill, target) : 0f;
+        _hitQueue.Add(target, power, stunSeconds, delay);
     }
 
     /// <summary>
@@ -218,7 +248,7 @@ public class CHeroSkillCaster
     /// </summary>
     private bool CastHeal(IReadOnlyList<CBattleUnitBase> allies, Vector2Int min, Vector2Int max, int power)
     {
-        CBattleUnitBase wounded = FindMostWoundedInArea(allies, min, max);
+        CBattleUnitBase wounded = CSkillTargetFinder.FindMostWounded(allies, min, max);
 
         if (wounded == null)
         {
@@ -236,7 +266,7 @@ public class CHeroSkillCaster
     /// </summary>
     private bool CastShield(IReadOnlyList<CBattleUnitBase> allies, Vector2Int min, Vector2Int max, int power, float seconds)
     {
-        if (!CollectInArea(allies, min, max))
+        if (!CSkillTargetFinder.Collect(allies, min, max, _targets))
         {
             return false;
         }
@@ -250,85 +280,5 @@ public class CHeroSkillCaster
         }
 
         return true;
-    }
-
-    /// <summary>
-    /// 범위 안의 살아 있는 유닛을 _targets 에 모은다. 하나도 없으면 false
-    /// </summary>
-    private bool CollectInArea(IReadOnlyList<CBattleUnitBase> units, Vector2Int min, Vector2Int max)
-    {
-        _targets.Clear();
-
-        for (int i = 0; i < units.Count; i++)
-        {
-            if (IsTargetable(units[i], min, max))
-            {
-                _targets.Add(units[i]);
-            }
-        }
-
-        return _targets.Count > 0;
-    }
-
-    /// <summary>
-    /// 범위 안에서 가장 가까운 살아 있는 유닛
-    /// </summary>
-    private CBattleUnitBase FindNearestInArea(IReadOnlyList<CBattleUnitBase> units, Vector2Int min, Vector2Int max)
-    {
-        CBattleUnitBase nearest = null;
-        int bestSqr = int.MaxValue;
-
-        for (int i = 0; i < units.Count; i++)
-        {
-            if (!IsTargetable(units[i], min, max))
-            {
-                continue;
-            }
-
-            int sqr = (units[i].Cell - _owner.Cell).sqrMagnitude;
-
-            if (sqr < bestSqr)
-            {
-                bestSqr = sqr;
-                nearest = units[i];
-            }
-        }
-
-        return nearest;
-    }
-
-    /// <summary>
-    /// 범위 안에서 체력 비율이 가장 낮은 다친 유닛 (모두 가득이면 null)
-    /// </summary>
-    private CBattleUnitBase FindMostWoundedInArea(IReadOnlyList<CBattleUnitBase> units, Vector2Int min, Vector2Int max)
-    {
-        CBattleUnitBase wounded = null;
-        float bestRatio = 1f;
-
-        for (int i = 0; i < units.Count; i++)
-        {
-            if (!IsTargetable(units[i], min, max))
-            {
-                continue;
-            }
-
-            float ratio = (float)units[i].Hp / units[i].MaxHp;
-
-            if (ratio < bestRatio)
-            {
-                bestRatio = ratio;
-                wounded = units[i];
-            }
-        }
-
-        return wounded;
-    }
-
-    /// <summary>
-    /// 살아서 전투 중이고, min ~ max 칸 안에 있는지
-    /// </summary>
-    private bool IsTargetable(CBattleUnitBase unit, Vector2Int min, Vector2Int max)
-    {
-        return unit != null && unit.CanBeTargeted && CHeroSkillRule.IsInArea(unit.Cell, min, max);
     }
 }

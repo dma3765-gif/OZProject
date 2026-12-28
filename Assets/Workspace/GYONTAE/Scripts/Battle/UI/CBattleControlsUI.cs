@@ -3,7 +3,7 @@ using UnityEngine.UI;
 using TMPro;
 
 /// <summary>
-/// 전투 화면 버튼을 기능에 연결한다. (랜덤 영웅 뽑기 → 소환기, 진영 확장 → 영웅 보드, 전투 시작 → 전투 매니저)
+/// 전투 화면 버튼을 기능에 연결한다. (랜덤 영웅 뽑기 → 소환기, 진영 확장 → 확장기, 전투 시작 → 전투 매니저)
 /// ㄴ 버튼은 이 컴포넌트가 코드로 구독하므로 Button 의 OnClick 은 비워 둔다. (HUD 컨트롤러와 같은 방식)
 /// </summary>
 public class CBattleControlsUI : MonoBehaviour
@@ -18,13 +18,10 @@ public class CBattleControlsUI : MonoBehaviour
 
     [Header("기능 (비워 두면 씬에서 찾음)")]
     [SerializeField] private CHeroSummoner _summoner;
+    [SerializeField] private CFieldExpander _expander;
     [SerializeField] private CHeroBoard _board;
     [SerializeField] private CBattleManager _battle;
     [SerializeField] private CStageRoundRunner _runner;
-
-    [Header("진영 확장")]
-    [SerializeField] private int _expandAmount = 1;        // 한 번에 늘어나는 배치 인원
-    [SerializeField] private int _expandSilverCost = 0;    // 확장 비용 (은화, 0 이면 무료)
 
     [Header("디버그")]
     [SerializeField] private bool _logClick = true;
@@ -39,6 +36,11 @@ public class CBattleControlsUI : MonoBehaviour
             _summoner = FindFirstObjectByType<CHeroSummoner>();
         }
 
+        if (_expander == null)
+        {
+            _expander = FindFirstObjectByType<CFieldExpander>();
+        }
+
         if (_board == null)
         {
             _board = FindFirstObjectByType<CHeroBoard>();
@@ -48,18 +50,15 @@ public class CBattleControlsUI : MonoBehaviour
         {
             _battle = FindFirstObjectByType<CBattleManager>();
         }
+
         if (_runner == null)
         {
             _runner = FindFirstObjectByType<CStageRoundRunner>();
         }
-
-        _expandAmount = Mathf.Max(1, _expandAmount);
-        _expandSilverCost = Mathf.Max(0, _expandSilverCost);
-        RefreshCostLabels();
     }
 
     /// <summary>
-    /// 버튼 클릭을 구독한다.
+    /// 버튼 클릭과 확장 비용 변경을 구독하고 비용을 표시한다.
     /// </summary>
     private void OnEnable()
     {
@@ -75,6 +74,11 @@ public class CBattleControlsUI : MonoBehaviour
             _expandButton.onClick.AddListener(HandleExpandClicked);
         }
 
+        if (_expander != null)
+        {
+            _expander.OnExpanded += RefreshCostLabels;
+        }
+
         if (_startBattleButton != null)
         {
             _startBattleButton.onClick.AddListener(HandleStartBattleClicked);
@@ -82,7 +86,7 @@ public class CBattleControlsUI : MonoBehaviour
     }
 
     /// <summary>
-    /// 버튼 클릭 구독을 해제한다.
+    /// 버튼 클릭과 확장 비용 변경 구독을 해제한다.
     /// </summary>
     private void OnDisable()
     {
@@ -94,6 +98,11 @@ public class CBattleControlsUI : MonoBehaviour
         if (_expandButton != null)
         {
             _expandButton.onClick.RemoveListener(HandleExpandClicked);
+        }
+
+        if (_expander != null)
+        {
+            _expander.OnExpanded -= RefreshCostLabels;
         }
 
         if (_startBattleButton != null)
@@ -114,7 +123,7 @@ public class CBattleControlsUI : MonoBehaviour
 
         if (_expandCostText != null)
         {
-            _expandCostText.text = _expandSilverCost.ToString();
+            _expandCostText.text = _expander != null ? _expander.ExpandCost.ToString() : "0";
         }
     }
 
@@ -133,34 +142,17 @@ public class CBattleControlsUI : MonoBehaviour
     }
 
     /// <summary>
-    /// 진영 확장. 비용이 있으면 은화가 충분할 때만, 확장에 성공했을 때만 은화를 쓴다.
+    /// 진영 확장 (은화 소모, 실패 사유는 확장기가 로그로 알린다)
     /// </summary>
     private void HandleExpandClicked()
     {
-        if (_board == null)
+        if (_expander == null)
         {
-            Debug.LogWarning("[CBattleControlsUI] 영웅 보드(CHeroBoard)가 없습니다.", this);
+            Debug.LogWarning("[CBattleControlsUI] 진영 확장(CFieldExpander)이 없습니다.", this);
             return;
         }
 
-        if (_expandSilverCost > 0 && (!CurrencyManager.HasInstance || CurrencyManager.Instance.Silver < _expandSilverCost))
-        {
-            Log($"진영 확장: 은화가 부족합니다. (필요 {_expandSilverCost})");
-            return;
-        }
-
-        if (!_board.TryExpandField(_expandAmount))
-        {
-            Log("진영 확장: 더 이상 확장할 수 없습니다.");
-            return;
-        }
-
-        if (_expandSilverCost > 0)
-        {
-            CurrencyManager.Instance.TrySpendSilver(_expandSilverCost);
-        }
-
-        Log($"진영 확장: 최대 {_board.MaxFieldCount}명");
+        _expander.TryExpand();
     }
 
     /// <summary>

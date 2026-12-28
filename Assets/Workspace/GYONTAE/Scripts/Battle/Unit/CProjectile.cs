@@ -16,8 +16,7 @@ public class CProjectile : MonoBehaviour
     private static readonly CCodePool<CProjectile> _pool = new CCodePool<CProjectile>("Projectiles", Create);
 
     private SpriteRenderer _renderer;
-    private CBattleUnitBase _target;
-    private int _targetBattleCount;   // 쏠 때 대상의 투입 횟수 (달라지면 풀에서 재사용된 다른 몬스터)
+    private SBattleUnitRef _target;
     private int _damage;
     private float _speed;
     private float _arcHeight;
@@ -55,8 +54,7 @@ public class CProjectile : MonoBehaviour
     /// </summary>
     public void Fire(Vector3 start, CBattleUnitBase target, int damage, SProjectileStyle style, int sortingOrder)
     {
-        _target = target;
-        _targetBattleCount = target.BattleCount;
+        _target = new SBattleUnitRef(target);
         _damage = damage;
         _speed = Mathf.Max(0.1f, style.Speed);
         _arcHeight = Mathf.Max(0f, style.ArcHeight);
@@ -79,7 +77,7 @@ public class CProjectile : MonoBehaviour
     /// </summary>
     private void Update()
     {
-        if (!IsTargetValid())
+        if (!_target.IsValid)
         {
             Release();
             return;
@@ -87,7 +85,7 @@ public class CProjectile : MonoBehaviour
 
         _lifeTime += Time.deltaTime;
 
-        Vector3 targetPosition = _target.BodyCenter;
+        Vector3 targetPosition = _target.Unit.BodyCenter;
         _groundPosition = Vector3.MoveTowards(_groundPosition, targetPosition, _speed * Time.deltaTime);
 
         Vector3 previous = transform.position;
@@ -100,7 +98,7 @@ public class CProjectile : MonoBehaviour
 
         if (Vector3.Distance(_groundPosition, targetPosition) <= HitDistance)
         {
-            _target.TakeDamage(_damage);
+            _target.Unit.TakeDamage(_damage);
             Release();
             return;
         }
@@ -109,14 +107,6 @@ public class CProjectile : MonoBehaviour
         {
             Release();
         }
-    }
-
-    /// <summary>
-    /// 대상이 아직 맞을 수 있는지 (살아 있고 전투 중)
-    /// </summary>
-    private bool IsTargetValid()
-    {
-        return _target != null && _target.BattleCount == _targetBattleCount && !_target.IsDead && _target.IsInBattle && _target.gameObject.activeInHierarchy;
     }
 
     /// <summary>
@@ -172,7 +162,7 @@ public class CProjectile : MonoBehaviour
     /// </summary>
     private void Release()
     {
-        _target = null;
+        _target = default;
         _pool.Release(this);
     }
 }
