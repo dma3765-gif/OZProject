@@ -1273,6 +1273,18 @@ MonoBehaviour:
           m_StringArgument: UIButton01
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 1619987746}
+        m_TargetAssemblyTypeName: CHeroSelecter, Assembly-CSharp
+        m_MethodName: SetIsSelect
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &276814828
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5071,6 +5083,18 @@ MonoBehaviour:
           m_StringArgument: UIButton01
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1619987746}
+        m_TargetAssemblyTypeName: CHeroSelecter, Assembly-CSharp
+        m_MethodName: SetIsSelect
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!114 &1014452562
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8272,6 +8296,18 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: UIButton01
           m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1619987746}
+        m_TargetAssemblyTypeName: CHeroSelecter, Assembly-CSharp
+        m_MethodName: SetIsSelect
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
         m_CallState: 2
 --- !u!114 &1671973923
 MonoBehaviour:

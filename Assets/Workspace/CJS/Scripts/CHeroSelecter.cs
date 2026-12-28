@@ -32,7 +32,7 @@ public class CHeroSelecter : MonoBehaviour
     private Vector3 _prevPos;
     private EDragState _state = EDragState.None;
     private CUniTaskOnes _uni = new();
-    private bool _isSelecting = false;
+    private bool _isSelecting = true;
     #endregion
 
     #region 유니티 이벤트
@@ -54,7 +54,7 @@ public class CHeroSelecter : MonoBehaviour
 
     private void Update()
     {
-        if (_isSelecting)
+        if (!_isSelecting)
         {
             return;
         }
@@ -81,7 +81,14 @@ public class CHeroSelecter : MonoBehaviour
     #endregion
 
     #region public 메소드
+    // 드래그 모드 잠금 플래그 조정
+    public void SetIsSelect(bool isSelect)
+    {
+        _isSelecting = isSelect;
+    }
 
+
+    // id로 효과음 재생
     public void SoundPlayButton(string id)
     {
         if (string.IsNullOrWhiteSpace(id) || AudioManager.Instance == null)
@@ -134,14 +141,14 @@ public class CHeroSelecter : MonoBehaviour
             }
         }
 
-        _isSelecting = true;
+        SetIsSelect(false);
         _stageUI.gameObject.SetActive(true);
         _uni.Cancel();
     }
 
     public void StageExit()
     {
-        _isSelecting = false;
+        SetIsSelect(true);
         _stageUI.gameObject.SetActive(false);
     }
 
