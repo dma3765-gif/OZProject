@@ -139,10 +139,10 @@ public class CSlotUpgrader : MonoBehaviour
     {
         _textIndex.SetText($"{_index + 1}번째 슬롯 강화");
         // 현재 수치 표시
-        _textHp.SetText($"{slot.HpPoint * HpAmount} + {HpAmount}");
-        _textAtt.SetText($"{slot.AttPoint * AttAmount} + {AttAmount}");
-        _textMagic.SetText($"{slot.MagicPoint * MagicAmount} + {MagicAmount}");
-        _textAttSpeed.SetText($"{slot.AttSpeedPoint * AttSpeedAmount * 100}% + {AttSpeedAmount * 100}%");
+        _textHp.SetText($"+ {slot.HpPoint * HpAmount}");
+        _textAtt.SetText($"+ {slot.AttPoint * AttAmount}");
+        _textMagic.SetText($"+ {slot.MagicPoint * MagicAmount}");
+        _textAttSpeed.SetText($"+ {slot.AttSpeedPoint * AttSpeedAmount * 100}%");
 
         // 업그레이드 비용 표시
         _textHpUp.SetText($"{UpgradeCost(slot.HpPoint)} Gold");
