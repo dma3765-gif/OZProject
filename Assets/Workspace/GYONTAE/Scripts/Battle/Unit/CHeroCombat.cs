@@ -25,14 +25,10 @@ public class CHeroCombat : CBattleUnitBase
     public override string UnitId => _hero != null && _hero.Data != null ? _hero.Data.Id : null;
 
     // 영웅 그림이 차지하는 월드 범위
-    public override Bounds BodyBounds
-    {
-        get
-        {
-            SpriteRenderer body = _itemSlots != null ? _itemSlots.HeroRenderer : null;
-            return body != null && body.sprite != null ? body.bounds : base.BodyBounds;
-        }
-    }
+    public override Bounds BodyBounds => Body != null && Body.sprite != null ? Body.bounds : base.BodyBounds;
+
+    // 발 월드 위치 (그림 피벗이 발이다)
+    public override Vector3 FootPosition => Body != null ? Body.transform.position : base.FootPosition;
 
     // 쓰러져서 라운드 종료까지 숨겨진 상태인지
     public bool IsFallen => _isFallen;
@@ -45,6 +41,10 @@ public class CHeroCombat : CBattleUnitBase
 
     private CHero _hero;
     private CHeroItemSlots _itemSlots;
+
+    // 영웅 그림 (없으면 null)
+    private SpriteRenderer Body => _itemSlots != null ? _itemSlots.HeroRenderer : null;
+
     private SStatData _stat;
     private CHeroSkillCaster _skillCaster;
 
@@ -63,18 +63,9 @@ public class CHeroCombat : CBattleUnitBase
     {
         _hero = GetComponent<CHero>();
         _itemSlots = GetComponent<CHeroItemSlots>();
-        _skillCaster = new CHeroSkillCaster(this, GetComponent<ISkillHitTiming>());
+        _skillCaster = new CHeroSkillCaster(this);
         _skillCaster.OnTargetAffected += target => OnSkillAffected?.Invoke(GetSkill(), target);
         _skillCaster.OnCellsUsed += (min, max) => OnSkillCellsUsed?.Invoke(GetSkill(), min, max);
-    }
-
-    /// <summary>
-    /// 날아가는 스킬의 피해를 닿는 시간에 준다.
-    /// ㄴ TickSkill 은 쓰러지면 불리지 않으므로 여기서 진행한다 → 투사체처럼 쏜 뒤에 쓰러져도 맞는다
-    /// </summary>
-    private void Update()
-    {
-        _skillCaster.TickHits(Time.deltaTime);
     }
 
     /// <summary>

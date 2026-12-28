@@ -20,6 +20,9 @@ public class CMonster : CBattleUnitBase
     // 몬스터 그림이 차지하는 월드 범위
     public override Bounds BodyBounds => _renderer != null && _renderer.sprite != null ? _renderer.bounds : base.BodyBounds;
 
+    // 발 월드 위치 (그림 피벗이 발이다)
+    public override Vector3 FootPosition => _renderer != null ? _renderer.transform.position : base.FootPosition;
+
     [Header("참조")]
     [SerializeField] private SpriteRenderer _renderer;    // 자식(Visual)에 있어야 발 위치를 옮길 수 있다
 
