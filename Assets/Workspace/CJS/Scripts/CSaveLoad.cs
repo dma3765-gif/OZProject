@@ -50,6 +50,7 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
 
     #region 이벤트
     public event Action<int> OnChangedGold;
+    public event Action<SSlotPoint[]> OnChangedSlotPoint;
     #endregion
 
     #region 유니티 이벤트
@@ -206,6 +207,7 @@ public class CSaveLoad : PersistentSingleton<CSaveLoad>
         {
             _isDirty = true;
             _saveInfo.SlotPoint = slots;
+            OnChangedSlotPoint?.Invoke(slots);
         }
     }
 

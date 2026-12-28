@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using static UnityEngine.EventSystems.EventTrigger;
 
 [Serializable]
 public struct SStatData
@@ -52,14 +53,13 @@ public static class CStatCalculator
 
     /// <summary>
     /// 스탯에 아이템 배율 적용 
-    /// 계산식 스탯 + (스탯 * 아이템배율)
+    /// 계산식 : 스탯 + (스탯 * 아이템배율)
     /// </summary>
     /// <param name="stat">캐릭터 스탯</param>
     /// <param name="item">아이템 배율 0이상</param>
     /// <returns></returns>
     public static SStatData ItemStatAply(SStatData stat, SStatData item)
     {
-        // 레벨 배율 적용 스탯
         stat.Attack += stat.Attack * item.Attack;
         stat.Hp += stat.Hp * item.Hp;
         stat.Magic += stat.Magic * item.Magic;
@@ -158,6 +158,7 @@ public class CAllDataBase : PersistentSingleton<CAllDataBase>
         {
             CStatCalculator.StatMultiply(stat, enemy.Multiply);
         }
+        stat.AttackSpeed = enemy.StatData.AttackSpeed + (level - 1) * 0.1f;
 
         return stat;
     }
@@ -170,6 +171,7 @@ public class CAllDataBase : PersistentSingleton<CAllDataBase>
         {
             CStatCalculator.StatMultiply(stat, player.Multiply);
         }
+        stat.AttackSpeed = player.StatData.AttackSpeed + (level - 1) * 0.1f;
 
         return stat;
     }
