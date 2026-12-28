@@ -15,7 +15,7 @@ MonoBehaviour:
   _displayName: "\uCC38\uACA9"
   _effect: 1
   _intervalSeconds: 7
-  _vfxPrefab: {fileID: 791960578698453648, guid: a03da0dd92809394da8df312d9787a0a, type: 3}
+  _vfxPrefab: {fileID: 9004998270870831316, guid: a03da0dd92809394da8df312d9787a0a, type: 3}
   _forwardRange: 3
   _areaRadius: 0
   _durationSeconds: 3
