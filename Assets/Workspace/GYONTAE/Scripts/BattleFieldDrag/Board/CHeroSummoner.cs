@@ -59,22 +59,14 @@ public class CHeroSummoner : MonoBehaviour
     }
 
     /// <summary>
-    /// 버튼 OnClick 연결용 (UnityEvent 는 void 메서드만 연결 가능)
-    /// </summary>
-    public void Summon()
-    {
-        TrySummon();
-    }
-
-    /// <summary>
     /// 은화가 충분하면 파티에서 랜덤으로 1명 뽑아 대기석에 놓고 비용을 차감한다.
     /// </summary>
-    public bool TrySummon()
+    public void Summon()
     {
         if (_board == null)
         {
             Debug.LogWarning("[CHeroSummoner] CHeroBoard 를 찾지 못했습니다.", this);
-            return false;
+            return;
         }
 
         CDataSO_Object_Player data = PickHero();
@@ -82,19 +74,19 @@ public class CHeroSummoner : MonoBehaviour
         if (data == null)
         {
             OnSummonFailed?.Invoke("파티가 비어 있습니다.");
-            return false;
+            return;
         }
 
         if (!HasEnoughSilver())
         {
-            return false;
+            return;
         }
 
         // 배치에 성공했을 때만 차감 → 대기석이 가득 차서 실패하면 은화가 줄지 않는다
         if (!_board.TryPlaceToBench(data))
         {
             OnSummonFailed?.Invoke("대기석이 가득 찼습니다.");
-            return false;
+            return;
         }
 
         if (_summonCost > 0)
@@ -108,8 +100,6 @@ public class CHeroSummoner : MonoBehaviour
         {
             Debug.Log($"[CHeroSummoner] 소환: {data.Id} (은화 -{Mathf.Max(0, _summonCost)})");
         }
-
-        return true;
     }
 
     /// <summary>

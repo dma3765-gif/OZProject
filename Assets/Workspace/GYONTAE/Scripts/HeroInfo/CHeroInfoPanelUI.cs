@@ -11,6 +11,9 @@ using UnityEngine.UI;
 /// </summary>
 public class CHeroInfoPanelUI : MonoBehaviour
 {
+    // 아직 바 숫자를 보여 준 적이 없는 상태
+    private static readonly Vector2Int NothingShown = new Vector2Int(-1, -1);
+
     // 판매 버튼 클릭 → 실제 판매는 창을 연 쪽(CBattleHeroInfoOpener)이 처리
     public event Action OnSellClicked;
 
@@ -58,6 +61,10 @@ public class CHeroInfoPanelUI : MonoBehaviour
     [Header("표시 값")]
     [SerializeField] private int _level = 1;            // 메인 화면처럼 레벨 정보가 없을 때 표시할 레벨
     [SerializeField] private string _noSkillLabel = "스킬 없음";
+
+    // 지금 보이는 체력 / 마나 숫자 (현재, 최대)
+    private Vector2Int _shownHp = NothingShown;
+    private Vector2Int _shownMana = NothingShown;
 
     /// <summary>
     /// 닫기 / 판매 / 아이템 빼기 버튼을 연결한다.
@@ -201,7 +208,7 @@ public class CHeroInfoPanelUI : MonoBehaviour
     public void SetHp(float current, float max)
     {
         SetFill(_hpFill, max > 0f ? current / max : 0f);
-        SetText(_hpText, $"{Mathf.RoundToInt(current)} / {Mathf.RoundToInt(max)}");
+        SetBarText(_hpText, current, max, ref _shownHp);
     }
 
     /// <summary>
@@ -213,7 +220,15 @@ public class CHeroInfoPanelUI : MonoBehaviour
         bool usesMana = max > 0f;
 
         SetFill(_manaFill, usesMana ? current / max : 0f);
-        SetText(_manaText, usesMana ? $"{Mathf.RoundToInt(current)} / {Mathf.RoundToInt(max)}" : "-");
+
+        if (!usesMana)
+        {
+            _shownMana = NothingShown;
+            SetText(_manaText, "-");
+            return;
+        }
+
+        SetBarText(_manaText, current, max, ref _shownMana);
     }
 
     /// <summary>
@@ -239,15 +254,17 @@ public class CHeroInfoPanelUI : MonoBehaviour
     }
 
     /// <summary>
-    /// 스킬 이름 / 티어 / 설명을 채운다. 스킬이 없으면 없음 표시
+    /// 스킬 아이콘 / 이름 / 티어 / 설명을 채운다. 스킬이 없으면 없음 표시
     /// </summary>
     private void ShowSkill(CDataSO_Object_Skill skill, Sprite sprite, int level, SStatData stat)
     {
-        // 스킬 아이콘 데이터가 없어 캐릭터 그림으로 대신한다
         if (_skillIcon != null)
         {
-            _skillIcon.sprite = sprite;
-            _skillIcon.enabled = skill != null && sprite != null;
+            // 아이콘이 없는 스킬은 캐릭터 그림으로 대신한다
+            Sprite icon = skill != null && skill.Icon != null ? skill.Icon : sprite;
+
+            _skillIcon.sprite = icon;
+            _skillIcon.enabled = skill != null && icon != null;
         }
 
         if (skill == null)
@@ -370,6 +387,22 @@ public class CHeroInfoPanelUI : MonoBehaviour
         RectTransform fillRect = fill.rectTransform;
         fillRect.anchorMax = new Vector2(ratio, fillRect.anchorMax.y);
         fill.enabled = ratio > 0f;
+    }
+
+    /// <summary>
+    /// 바 글자를 "현재 / 최대" 로 넣는다. 보이는 숫자가 그대로면 글자를 새로 만들지 않는다.
+    /// </summary>
+    private static void SetBarText(TMP_Text text, float current, float max, ref Vector2Int shown)
+    {
+        Vector2Int value = new Vector2Int(Mathf.RoundToInt(current), Mathf.RoundToInt(max));
+
+        if (value == shown)
+        {
+            return;
+        }
+
+        shown = value;
+        SetText(text, $"{value.x} / {value.y}");
     }
 
     /// <summary>

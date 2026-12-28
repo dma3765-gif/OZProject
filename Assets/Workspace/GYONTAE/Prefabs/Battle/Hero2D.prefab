@@ -540,23 +540,23 @@ MonoBehaviour:
   - Prefab: {fileID: 2927979438182940465, guid: 199e371bb0ba1fc4b92c88bec0cdb9a7, type: 3}
     Scale: 1.4
     DurationScale: 2
-    FlySpeed: 0
+    AtFeet: 0
   - Prefab: {fileID: 5670500434025683314, guid: 67489416b65e3cd4e9d4afe79c5ac69e, type: 3}
     Scale: 1.4
     DurationScale: 2
-    FlySpeed: 0
-  - Prefab: {fileID: 791960578698453648, guid: a03da0dd92809394da8df312d9787a0a, type: 3}
-    Scale: 3
+    AtFeet: 0
+  - Prefab: {fileID: 9004998270870831316, guid: a03da0dd92809394da8df312d9787a0a, type: 3}
+    Scale: 1.4
     DurationScale: 2
-    FlySpeed: 8
+    AtFeet: 1
   - Prefab: {fileID: 8422034677291717706, guid: d40a8f07575aea443ae3e5de75259eaf, type: 3}
     Scale: 2
     DurationScale: 2
-    FlySpeed: 0
+    AtFeet: 0
   - Prefab: {fileID: 5929826158120342767, guid: d6a61cb3a50fdd04db3e34e76d246b4f, type: 3}
     Scale: 1
     DurationScale: 1.5
-    FlySpeed: 0
+    AtFeet: 0
 --- !u!114 &1435648693764126424
 MonoBehaviour:
   m_ObjectHideFlags: 0

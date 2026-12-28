@@ -8,6 +8,28 @@ using UnityEngine;
 [RequireComponent(typeof(CHeroItemSlots))]
 public class CHeroItemSlotView : MonoBehaviour
 {
+    /// <summary>
+    /// 슬롯 모습을 정하는 값 모음 (이 값이 모두 같으면 화면도 같다)
+    /// </summary>
+    private struct SShownState
+    {
+        public int LayerId;
+        public int Order;
+        public float Height;      // 슬롯 줄 높이 (영웅 로컬 단위)
+        public bool HideEmpty;
+        public bool IsFallen;
+        public Vector3Int Levels;    // 슬롯별 아이템 레벨 (0 = 빈 슬롯)
+
+        /// <summary>
+        /// 두 상태가 같은지
+        /// </summary>
+        public bool IsSame(in SShownState other)
+        {
+            return LayerId == other.LayerId && Order == other.Order && Height == other.Height
+                && HideEmpty == other.HideEmpty && IsFallen == other.IsFallen && Levels == other.Levels;
+        }
+    }
+
     [Header("슬롯 배경 (비워 두면 배경 없음)")]
     [SerializeField] private Sprite _slotBackground;
     [SerializeField] private Color _emptyColor = new Color(0.08f, 0.08f, 0.1f, 0.45f);     // 빈 슬롯 배경
@@ -33,6 +55,10 @@ public class CHeroItemSlotView : MonoBehaviour
     private SpriteRenderer[] _backgrounds;
     private SpriteRenderer[] _borders;
 
+    // 마지막으로 그린 상태 → 바뀐 것이 있을 때만 다시 맞춘다
+    private SShownState _shown;
+    private bool _hasShown;
+
     /// <summary>
     /// 슬롯 컴포넌트를 캐싱하고 배경 / 테두리 렌더러를 만든다.
     /// </summary>
@@ -44,7 +70,7 @@ public class CHeroItemSlotView : MonoBehaviour
     }
 
     /// <summary>
-    /// 영웅 정렬 순서 / 장착 상태가 바뀌어도 맞게 보이도록 매 프레임 위치 / 정렬 / 색을 맞춘다.
+    /// 영웅 정렬 순서 / 장착 상태가 바뀌었는지 매 프레임 확인하고, 바뀌었을 때만 위치 / 정렬 / 색을 맞춘다.
     /// </summary>
     private void LateUpdate()
     {
@@ -55,21 +81,58 @@ public class CHeroItemSlotView : MonoBehaviour
             return;
         }
 
-        // 테두리 = 영웅 + SortingOffset, 배경 +1 (아이콘은 +2 로 CHeroItemSlots 가 맞춘다)
-        int order = heroRenderer.sortingOrder + CHeroItemSlots.SortingOffset;
-        int layerId = heroRenderer.sortingLayerID;
-        bool hideEmpty = _hideEmptyInBattle && _combat != null && _combat.IsInBattle;
-        bool isFallen = _combat != null && _combat.IsFallen;   // 쓰러진 영웅은 통째로 숨겨져 있다 → 여기서 다시 켜지 않는다
+        SShownState state = new SShownState
+        {
+            LayerId = heroRenderer.sortingLayerID,
+            Order = heroRenderer.sortingOrder + CHeroItemSlots.SortingOffset,
+            Height = _slots.GetSlotPosition(0).y,
+            HideEmpty = _hideEmptyInBattle && _combat != null && _combat.IsInBattle,
+            IsFallen = _combat != null && _combat.IsFallen,
+            Levels = GetItemLevels()
+        };
 
+        if (_hasShown && state.IsSame(_shown))
+        {
+            return;
+        }
+
+        _shown = state;
+        _hasShown = true;
+        Refresh(state);
+    }
+
+    /// <summary>
+    /// 슬롯별 아이템 레벨 (0 = 빈 슬롯)
+    /// </summary>
+    private Vector3Int GetItemLevels()
+    {
+        Vector3Int levels = Vector3Int.zero;
+
+        for (int i = 0; i < CHeroItemSlots.MaxSlotCount; i++)
+        {
+            CItem item = _slots.GetItem(i);
+            levels[i] = item != null ? item.Level : 0;
+        }
+
+        return levels;
+    }
+
+    /// <summary>
+    /// 모든 슬롯의 위치 / 정렬 / 색 / 표시 여부를 상태에 맞춘다.
+    /// </summary>
+    private void Refresh(in SShownState state)
+    {
         for (int i = 0; i < CHeroItemSlots.MaxSlotCount; i++)
         {
             CItem item = _slots.GetItem(i);
             Vector3 position = _slots.GetSlotPosition(i);
 
-            UpdateSlotRenderer(_borders[i], position, layerId, order, GetBorderColor(item));
-            UpdateSlotRenderer(_backgrounds[i], position, layerId, order + 1, item != null ? _filledColor : _emptyColor);
+            // 테두리 = 영웅 + SortingOffset, 배경 +1 (아이콘은 +2 로 CHeroItemSlots 가 맞춘다)
+            UpdateSlotRenderer(_borders[i], position, state.LayerId, state.Order, GetBorderColor(item));
+            UpdateSlotRenderer(_backgrounds[i], position, state.LayerId, state.Order + 1, item != null ? _filledColor : _emptyColor);
 
-            bool visible = !isFallen && (item != null || !hideEmpty);
+            // 쓰러진 영웅은 통째로 숨겨져 있다 → 여기서 다시 켜지 않는다
+            bool visible = !state.IsFallen && (item != null || !state.HideEmpty);
             _borders[i].enabled = visible;
             _backgrounds[i].enabled = visible;
         }

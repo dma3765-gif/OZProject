@@ -13,6 +13,7 @@ public class CStageRoundRunner : MonoBehaviour
     // 현재 라운드 번호 (0부터)
     public int RoundIndex => _roundIndex;
 
+    // 다음에 싸울 라운드 번호 (1부터, 졌으면 같은 라운드) → 시작 배너 표시용
     public int NextRoundNumber => _canAdvanceRound ? _roundIndex + 2 : _roundIndex + 1;
 
     // 전체 라운드 수
@@ -79,7 +80,7 @@ public class CStageRoundRunner : MonoBehaviour
     private bool _roundEventConsumed;
 
     /// <summary>
-    /// 전투 매니저 참조가 비어 있으면 같은 오브젝트에서 찾고 목숨을 채운다.
+    /// 비어 있는 참조를 찾고 목숨을 채운다. (이벤트 창은 OnEnable 에서 구독하므로 여기서 한 번만 찾는다)
     /// </summary>
     private void Awake()
     {
@@ -87,14 +88,17 @@ public class CStageRoundRunner : MonoBehaviour
         {
             _battle = GetComponent<CBattleManager>();
         }
+
         if (_shopPanel == null)
         {
             _shopPanel = FindFirstObjectByType<CBattleShopPanel>(FindObjectsInactive.Include);
         }
+
         if (_slotMachinePanel == null)
         {
             _slotMachinePanel = FindFirstObjectByType<CBattleSlotMachine>(FindObjectsInactive.Include);
         }
+
         if (_demonProposalPanel == null)
         {
             _demonProposalPanel = FindFirstObjectByType<CBattleDemonProposalPanel>(FindObjectsInactive.Include);
@@ -113,14 +117,17 @@ public class CStageRoundRunner : MonoBehaviour
         {
             _battle.OnStateChanged += HandleBattleStateChanged;
         }
+
         if (_shopPanel != null)
         {
             _shopPanel.OnShopClosed += HandleShopClosed;
         }
+
         if (_slotMachinePanel != null)
         {
             _slotMachinePanel.OnSlotMachineClosed += HandleSlotMachineClosed;
         }
+
         if (_demonProposalPanel != null)
         {
             _demonProposalPanel.OnProposalClosed += HandleDemonProposalClosed;
@@ -159,14 +166,17 @@ public class CStageRoundRunner : MonoBehaviour
         {
             _battle.OnStateChanged -= HandleBattleStateChanged;
         }
+
         if (_shopPanel != null)
         {
             _shopPanel.OnShopClosed -= HandleShopClosed;
         }
+
         if (_slotMachinePanel != null)
         {
             _slotMachinePanel.OnSlotMachineClosed -= HandleSlotMachineClosed;
         }
+
         if (_demonProposalPanel != null)
         {
             _demonProposalPanel.OnProposalClosed -= HandleDemonProposalClosed;
@@ -194,19 +204,6 @@ public class CStageRoundRunner : MonoBehaviour
         }
 
         return _stage.StageInfos[next]._stageType;
-    }
-
-    /// <summary>
-    /// 현재 라운드의 클리어 보상 (은화)
-    /// </summary>
-    public int GetRoundReward()
-    {
-        if (_stage == null || _roundIndex >= RoundCount)
-        {
-            return 0;
-        }
-
-        return _stage.StageInfos[_roundIndex]._roundReward;
     }
 
     /// <summary>
@@ -257,6 +254,19 @@ public class CStageRoundRunner : MonoBehaviour
                 HandleRoundLost();
                 break;
         }
+    }
+
+    /// <summary>
+    /// 현재 라운드의 클리어 보상 (은화)
+    /// </summary>
+    private int GetRoundReward()
+    {
+        if (_stage == null || _roundIndex >= RoundCount)
+        {
+            return 0;
+        }
+
+        return _stage.StageInfos[_roundIndex]._roundReward;
     }
 
     /// <summary>
@@ -389,11 +399,6 @@ public class CStageRoundRunner : MonoBehaviour
         CStageSO.EStageType stageType = _stage.StageInfos[_roundIndex]._stageType;
         if (stageType == CStageSO.EStageType.Item)
         {
-            if (_slotMachinePanel == null)
-            {
-                _slotMachinePanel = FindFirstObjectByType<CBattleSlotMachine>(FindObjectsInactive.Include);
-            }
-
             if (_slotMachinePanel == null || !_slotMachinePanel.ShowSlotMachine())
             {
                 Debug.LogWarning("[Round] 슬롯머신을 표시할 수 없어 아이템 이벤트를 건너뜀", this);
@@ -407,11 +412,6 @@ public class CStageRoundRunner : MonoBehaviour
 
         if (stageType == CStageSO.EStageType.Shop)
         {
-            if (_shopPanel == null)
-            {
-                _shopPanel = FindFirstObjectByType<CBattleShopPanel>(FindObjectsInactive.Include);
-            }
-
             if (_shopPanel == null)
             {
                 Debug.LogWarning("[Round] CBattleShopPanel 이 없어 상점 이벤트를 건너뜀", this);
@@ -488,11 +488,6 @@ public class CStageRoundRunner : MonoBehaviour
     /// </summary>
     private bool TryShowDemonProposal()
     {
-        if (_demonProposalPanel == null)
-        {
-            _demonProposalPanel = FindFirstObjectByType<CBattleDemonProposalPanel>(FindObjectsInactive.Include);
-        }
-
         if (_demonProposalPanel == null)
         {
             Debug.LogWarning("[Round] 악마의 제안 패널을 찾을 수 없음", this);

@@ -10,7 +10,7 @@ using UnityEngine;
 public static class CHeroSkillRule
 {
     // 강화 스킬의 기절 시간 배율
-    public const float EvolvedStunScale = 1.5f;
+    private const float EvolvedStunScale = 1.5f;
 
     // 기본 공격 1회당 얻는 마나
     public const float ManaPerAttack = 10f;

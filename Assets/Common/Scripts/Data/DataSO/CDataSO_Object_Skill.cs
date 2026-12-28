@@ -23,6 +23,7 @@ public sealed class CDataSO_Object_Skill : ScriptableObject
 
     [Header("기본 정보")]
     [SerializeField] private string _displayName;
+    [SerializeField] private Sprite _icon;
     [SerializeField] private ESkillEffect _effect;
     [SerializeField, Min(0.05f)] private float _intervalSeconds = 4f;
     [SerializeField] private GameObject _vfxPrefab;
@@ -50,6 +51,8 @@ public sealed class CDataSO_Object_Skill : ScriptableObject
     #region 속성
 
     public string DisplayName => _displayName;
+    // 스킬 아이콘 (없으면 null) → UI 표시용
+    public Sprite Icon => _icon;
     public ESkillEffect Effect => _effect;
     public float IntervalSeconds => _intervalSeconds;
     public GameObject VfxPrefab => _vfxPrefab;

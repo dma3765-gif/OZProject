@@ -140,6 +140,9 @@ public class CBattleHUDBinder : MonoBehaviour
         _hud.SetNextActionPreview(ToNextAction(_runner.GetNextRoundType()));
     }
 
+    /// <summary>
+    /// 스테이지를 클리어하면 난이도 / 클리어 골드와 함께 클리어 창을 띄운다.
+    /// </summary>
     private void HandleStageCleared(int clearGold)
     {
         if (_hud == null || _runner == null || _runner.Stage == null)
@@ -150,6 +153,9 @@ public class CBattleHUDBinder : MonoBehaviour
         _hud.ShowStageClearPopup(_runner.RoundCount, ToDifficultyLabel(_runner.Stage.Difficult), clearGold);
     }
 
+    /// <summary>
+    /// 스테이지 난이도를 화면에 보일 글자로 바꾼다.
+    /// </summary>
     private static string ToDifficultyLabel(CStageSO.EDifficult difficult)
     {
         switch (difficult)
