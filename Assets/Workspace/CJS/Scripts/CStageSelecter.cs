@@ -86,7 +86,10 @@ public class CStageSelecter : MonoBehaviour
         // 씬 전환
         if (SceneTransitionManager.Instance != null)
         {
-            SceneTransitionManager.Instance.LoadBattleScene();
+            if (SceneTransitionManager.Instance.LoadBattleScene() && AudioManager.HasInstance)
+            {
+                AudioManager.Instance.Play(AudioKey.BattleExpandFaction);
+            }
         }
         else
         {

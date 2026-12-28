@@ -44,6 +44,7 @@ public sealed class CBattleHUDController : MonoBehaviour
     [Header("스테이지 클리어 팝업")]
     [SerializeField] private GameObject _stageClearPopup;
     [SerializeField] private TMP_Text _clearRecordText;
+    [SerializeField] private bool _showClearRoundNumberOnly;
     [SerializeField] private TMP_Text _clearDifficultyText;
     [SerializeField] private TMP_Text _clearGoldText;
     [SerializeField] private Button _stageClearConfirmButton;
@@ -121,7 +122,8 @@ public sealed class CBattleHUDController : MonoBehaviour
     {
         if (_clearRecordText != null)
         {
-            _clearRecordText.text = $"라운드 {Mathf.Max(1, recordRound)}";
+            int round = Mathf.Max(1, recordRound);
+            _clearRecordText.text = _showClearRoundNumberOnly ? round.ToString() : $"라운드 {round}";
         }
         if (_clearDifficultyText != null)
         {
@@ -132,7 +134,12 @@ public sealed class CBattleHUDController : MonoBehaviour
             _clearGoldText.text = $"보상 골드 {Mathf.Max(0, clearGold):N0}";
         }
 
+        bool wasVisible = _stageClearPopup != null && _stageClearPopup.activeInHierarchy;
         SetPopupActive(_stageClearPopup, true);
+        if (!wasVisible && _stageClearPopup != null && _stageClearPopup.activeInHierarchy && AudioManager.HasInstance)
+        {
+            AudioManager.Instance.Play(AudioKey.EnterAltar);
+        }
     }
 
     /// <summary>
@@ -206,7 +213,10 @@ public sealed class CBattleHUDController : MonoBehaviour
     /// </summary>
     public void OnStageClearConfirmed()
     {
-        PlayReturnSound();
+        if (AudioManager.HasInstance)
+        {
+            AudioManager.Instance.Play(AudioKey.UIButton01);
+        }
         SetPopupActive(_stageClearPopup, false);
         LoadMainScene();
     }
