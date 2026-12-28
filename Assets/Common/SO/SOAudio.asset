@@ -73,6 +73,9 @@ MonoBehaviour:
   - _id: BattleDefeat
     _type: 1
     _clip: {fileID: 8300000, guid: e702d14dab3705a47bd320f179b8d501, type: 3}
+  - _id: EnterAltar
+    _type: 1
+    _clip: {fileID: 8300000, guid: ce0b38e88be2c6e408fa8b0daf46333d, type: 3}
   - _id: Battle_Hit_01
     _type: 1
     _clip: {fileID: 8300000, guid: af8d7c67cf5244a4081270553f84a9c5, type: 3}

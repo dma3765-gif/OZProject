@@ -106,6 +106,7 @@ public class CHeroSelecter : MonoBehaviour
         {
             if (string.IsNullOrWhiteSpace(_selectSlots[i].Id))
             {
+                SoundPlayButton(AudioKey.UIButton01);
                 // 빈 선택영웅이 있으면 경고표시
                 _uni.Run(async ct =>
                 {
@@ -142,7 +143,12 @@ public class CHeroSelecter : MonoBehaviour
         }
 
         SetIsSelect(false);
+        bool wasVisible = _stageUI.gameObject.activeInHierarchy;
         _stageUI.gameObject.SetActive(true);
+        if (!wasVisible && _stageUI.gameObject.activeInHierarchy)
+        {
+            SoundPlayButton(AudioKey.EnterAltar);
+        }
         _uni.Cancel();
     }
 
