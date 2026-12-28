@@ -18754,11 +18754,10 @@ MonoBehaviour:
   _expandCostText: {fileID: 1327797975}
   _noticeUI: {fileID: 1719097370}
   _summoner: {fileID: 1892051172922948750}
+  _expander: {fileID: 1900000101}
   _board: {fileID: 1217892937360482667}
   _battle: {fileID: 2779124468315116197}
   _runner: {fileID: 0}
-  _expandAmount: 1
-  _expandSilverCost: 1
   _logClick: 1
 --- !u!1 &1144551794000842899
 GameObject:
@@ -19012,6 +19011,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 324118185089003729}
   m_LocalEulerAnglesHint: {x: 20.68705, y: 0, z: 0}
+--- !u!114 &1900000101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4050836818200454072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca477198a8c94caf9c6d2f9be43d13dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _board: {fileID: 1217892937360482667}
+  _expandAmount: 1
+  _baseCost: 5
+  _costStep: 5
+  _logExpand: 1
 --- !u!114 &1892051172922948750
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19294,6 +19310,7 @@ GameObject:
   - component: {fileID: 431065042552988981}
   - component: {fileID: 2287196841412846909}
   - component: {fileID: 1892051172922948750}
+  - component: {fileID: 1900000101}
   m_Layer: 0
   m_Name: DragDrop
   m_TagString: Untagged

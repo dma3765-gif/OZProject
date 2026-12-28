@@ -2,15 +2,12 @@ using UnityEngine;
 
 /// <summary>
 /// 칸 위에 서 있는 영웅 / 몬스터 / 아이템의 발밑에 납작한 타원 그림자를 깐다.
-/// ㄴ 언제, 어느 높이에 보일지는 주인(CHero / CMonster / CItem)이 정하고 여기서는 그리기만 한다.
+/// ㄴ 언제, 어느 높이에 보일지는 주인(CHero / CMonster / CItem / CSlotHeroShadow)이 정하고 여기서는 그리기만 한다.
 /// </summary>
 public class CGroundShadow : MonoBehaviour
 {
     // 중심에서 이 비율까지는 진하고, 그 밖은 가장자리로 갈수록 흐려진다
     private const float SolidRatio = 0.35f;
-
-    // 배경(0)보다 위, 드롭 하이라이트(5)와 영웅 / 아이템(10~)보다 아래 → 다른 칸의 영웅을 가리지 않는다
-    private const int SortingOrder = 4;
 
     // 모든 그림자가 같이 쓰는 그림 (한 번만 만든다)
     private static Sprite _sprite;
@@ -19,6 +16,9 @@ public class CGroundShadow : MonoBehaviour
     [SerializeField] private Color _color = new Color(0f, 0f, 0f, 0.55f);
     [SerializeField] private Vector2 _size = new Vector2(1.2f, 0.42f);
     [SerializeField] private float _offsetY = 0f;    // 발 위치에서 위로 올리는 높이
+
+    [Header("그리기")]
+    [SerializeField] private int _sortingOrder = 4;    // 배경(0)보다 위, 드롭 하이라이트(5)와 영웅 / 아이템(10~)보다 아래 → 다른 칸의 영웅을 가리지 않는다
 
     private SpriteRenderer _renderer;
 
@@ -61,7 +61,7 @@ public class CGroundShadow : MonoBehaviour
             _sprite = CShapeSprite.Create(GetCircleAlpha);
         }
 
-        _renderer = CSquareSprite.CreateRenderer(transform, "Shadow", _color, SortingOrder);
+        _renderer = CSquareSprite.CreateRenderer(transform, "Shadow", _color, _sortingOrder);
         _renderer.sprite = _sprite;
     }
 

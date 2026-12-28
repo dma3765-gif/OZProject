@@ -8,8 +8,7 @@ public class CSkillAim
     // 기억한 칸이 있는지
     public bool HasCell => _hasCell;
 
-    private CBattleUnitBase _target;
-    private int _targetBattleCount;
+    private SBattleUnitRef _target;
     private Vector2Int _cell;
     private bool _hasCell;
 
@@ -18,8 +17,7 @@ public class CSkillAim
     /// </summary>
     public void Set(CBattleUnitBase target)
     {
-        _target = target;
-        _targetBattleCount = target.BattleCount;
+        _target = new SBattleUnitRef(target);
         _cell = target.Cell;
         _hasCell = true;
     }
@@ -29,7 +27,7 @@ public class CSkillAim
     /// </summary>
     public void Clear()
     {
-        _target = null;
+        _target = default;
         _hasCell = false;
     }
 
@@ -38,10 +36,9 @@ public class CSkillAim
     /// </summary>
     public Vector2Int GetCell()
     {
-        // 풀에서 재사용된 다른 몬스터를 따라가지 않게 투입 횟수도 비교한다
-        if (_target != null && _target.IsInBattle && _target.BattleCount == _targetBattleCount)
+        if (_target.IsValid)
         {
-            _cell = _target.Cell;
+            _cell = _target.Unit.Cell;
         }
 
         return _cell;

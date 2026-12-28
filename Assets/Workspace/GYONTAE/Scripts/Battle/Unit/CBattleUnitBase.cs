@@ -89,7 +89,7 @@ public abstract class CBattleUnitBase : MonoBehaviour
     // 기본 공격을 했을 때만 → 기본 타격음 (스킬 소리는 따로 낸다)
     public event Action OnBasicAttacked;
 
-    // 전투에 투입된 횟수 → 풀에서 재사용된 유닛을 날아가던 투사체가 구분하는 용도
+    // 전투에 투입된 횟수 → 풀에서 재사용된 유닛을 구분하는 용도 (SBattleUnitRef)
     public int BattleCount => _battleCount;
 
     private CBattleField _field;
