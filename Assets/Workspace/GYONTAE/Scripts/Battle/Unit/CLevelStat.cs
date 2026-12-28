@@ -26,7 +26,11 @@ public static class CLevelStat
         stat.Magic *= scale;
         stat.Defense *= scale;
         stat.MagicDefense *= scale;
-        stat.AttackSpeed *= scale;
+        // 공속 레벨 배율에서 제외
+        //stat.AttackSpeed *= scale;
+
+        // 레벨 당 공속 0.1증가
+        stat.AttackSpeed += (level - 1) * 0.1f;
 
         return stat;
     }

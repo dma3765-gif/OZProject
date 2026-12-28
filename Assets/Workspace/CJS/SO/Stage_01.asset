@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b079ec3fe157104aa8a7c726d52418e, type: 3}
   m_Name: Stage_01
   m_EditorClassIdentifier: 
-  _name: Stage 01
+  _name: "\uC2A4\uD14C\uC774\uC9C0 01"
   _difficult: 0
   _clearGold: 100
   _stageInfos:
