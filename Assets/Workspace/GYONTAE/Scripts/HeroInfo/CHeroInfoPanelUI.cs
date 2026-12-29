@@ -9,7 +9,7 @@ using UnityEngine.UI;
 /// ㄴ 몬스터는 같은 창을 쓰되 아이템 / 판매를 숨긴다.
 /// ㄴ 데이터에 없는 항목(표시 이름)은 Id 로 대신한다.
 /// </summary>
-public class CHeroInfoPanelUI : MonoBehaviour
+public class CHeroInfoPanelUI : MonoBehaviour, IInfoPanel
 {
     // 아직 바 숫자를 보여 준 적이 없는 상태
     private static readonly Vector2Int NothingShown = new Vector2Int(-1, -1);
