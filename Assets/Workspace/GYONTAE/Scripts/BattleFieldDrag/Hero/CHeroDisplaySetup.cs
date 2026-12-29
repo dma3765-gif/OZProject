@@ -59,15 +59,22 @@ public class CHeroDisplaySetup : MonoBehaviour
     }
 
     /// <summary>
-    /// 합성으로 생긴 영웅의 크기를 맞추고 등급 상승 연출을 튼다.
+    /// 합성으로 생긴 영웅의 크기를 맞추고, 영웅에 붙은 합성 연출을 모두 튼다.
     /// </summary>
     private void HandleHeroMerged(CHero hero)
     {
+        if (hero == null)
+        {
+            return;
+        }
+
         Apply(hero);
 
-        if (hero != null && hero.TryGetComponent(out CHeroMergeEffect effect))
+        IHeroMergeEffect[] effects = hero.GetComponents<IHeroMergeEffect>();
+
+        for (int i = 0; i < effects.Length; i++)
         {
-            effect.Play();
+            effects[i].PlayMerge();
         }
     }
 
@@ -76,11 +83,6 @@ public class CHeroDisplaySetup : MonoBehaviour
     /// </summary>
     private void Apply(CHero hero)
     {
-        if (hero == null)
-        {
-            return;
-        }
-
         hero.transform.localScale = Vector3.one * _heroScale;
     }
 }

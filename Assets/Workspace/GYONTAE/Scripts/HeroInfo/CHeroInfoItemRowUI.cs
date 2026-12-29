@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// 정보창의 장착 아이템 한 줄. 아이콘 / 이름 / 티어 / 스탯 보너스(%)와 빼기 버튼을 표시한다.
+/// 아이템 정보 한 칸. (영웅 정보창의 장착 아이템 줄 / 아이템 정보창) 아이콘 / 이름 / 티어 / 스탯 보너스(%)와 빼기 버튼을 표시한다.
 /// ㄴ 보너스 값은 전투 계산(CHeroCombat)과 같게 아이템 스탯에 레벨 배율을 적용한 비율이다.
 /// </summary>
 public class CHeroInfoItemRowUI : MonoBehaviour
@@ -48,7 +48,7 @@ public class CHeroInfoItemRowUI : MonoBehaviour
     }
 
     /// <summary>
-    /// 아이템 정보를 채우고 줄을 켠다. canUnequip 이 false 면 빼기 버튼을 누를 수 없다.
+    /// 아이템 정보를 채우고 줄을 켠다. 빼기 버튼은 장착 중일 때만 보이고, canUnequip 이 false 면 누를 수 없다.
     /// </summary>
     public void Show(CItem item, bool canUnequip)
     {
@@ -56,6 +56,7 @@ public class CHeroInfoItemRowUI : MonoBehaviour
 
         if (_unequipButton != null)
         {
+            _unequipButton.gameObject.SetActive(item.IsEquipped);
             _unequipButton.interactable = canUnequip;
         }
 

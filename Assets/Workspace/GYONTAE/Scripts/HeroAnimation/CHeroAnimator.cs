@@ -6,7 +6,7 @@ using UnityEngine;
 public enum EHeroAnimState
 {
     /// <summary>
-    /// 기본 그림 (데이터 스프라이트)
+    /// 가만히 서 있는 그림 (대기석 = 데이터 스프라이트, 배틀 그리드 = 걷기 첫 프레임)
     /// </summary>
     Idle = 0,
 
@@ -51,6 +51,9 @@ public class CHeroAnimator : MonoBehaviour
     private float _attackFps;
     private bool _faceLeft;
 
+    // 지금 배틀 그리드용 대기 그림을 보여 주는 중인지
+    private bool _isFieldIdle;
+
     /// <summary>
     /// 영웅 본체 / 전투 컴포넌트를 캐싱한다.
     /// </summary>
@@ -72,6 +75,7 @@ public class CHeroAnimator : MonoBehaviour
     {
         _state = EHeroAnimState.Idle;
         _faceLeft = false;
+        _isFieldIdle = false;
 
         if (_unit != null)
         {
@@ -104,6 +108,7 @@ public class CHeroAnimator : MonoBehaviour
         }
 
         SetState(EHeroAnimState.Idle);
+        ShowIdle();
     }
 
     /// <summary>
@@ -177,10 +182,33 @@ public class CHeroAnimator : MonoBehaviour
         if (_frameIndex >= _anim.AttackFrames.Length)
         {
             SetState(EHeroAnimState.Idle);
+            ShowIdle();
             return;
         }
 
         ShowFrame(_anim.AttackFrames[_frameIndex]);
+    }
+
+    /// <summary>
+    /// 배틀 그리드에 올라가 있으면 걷기 첫 프레임을, 대기석이면 데이터 그림을 보여 준다.
+    /// ㄴ 합성 등으로 그림이 데이터 그림으로 되돌아갈 수 있어서 그리드 위에서는 매번 다시 넣는다.
+    /// </summary>
+    private void ShowIdle()
+    {
+        if (_anim.HasWalk && _hero.Board != null && _hero.Board.IsOnField(_hero))
+        {
+            _isFieldIdle = true;
+            ShowFrame(_anim.WalkFrames[0]);
+            return;
+        }
+
+        if (!_isFieldIdle)
+        {
+            return;
+        }
+
+        _isFieldIdle = false;
+        _hero.ResetDisplaySprite();
     }
 
     /// <summary>

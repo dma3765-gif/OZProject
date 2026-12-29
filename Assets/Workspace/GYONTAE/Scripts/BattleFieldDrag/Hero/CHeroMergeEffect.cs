@@ -4,7 +4,7 @@ using UnityEngine;
 /// 합성으로 등급이 오르면 영웅 그림을 살짝 키웠다가 원래 크기로 되돌린다.
 /// </summary>
 [RequireComponent(typeof(CHero))]
-public class CHeroMergeEffect : MonoBehaviour
+public class CHeroMergeEffect : MonoBehaviour, IHeroMergeEffect
 {
     // 전체 시간 중 커지는 데 쓰는 비율 → 빠르게 커지고 천천히 돌아온다
     private const float GrowRatio = 0.35f;
@@ -61,7 +61,7 @@ public class CHeroMergeEffect : MonoBehaviour
     /// <summary>
     /// 연출을 처음부터 재생한다.
     /// </summary>
-    public void Play()
+    public void PlayMerge()
     {
         _elapsed = 0f;
         _isPlaying = true;

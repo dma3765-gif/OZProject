@@ -23,6 +23,12 @@ public class CItem : MonoBehaviour
     // 영웅에게 장착되어 있는지 여부
     public bool IsEquipped => _owner != null;
 
+    // 그림이 차지하는 월드 범위 (정보창 위치용)
+    public Bounds VisualBounds => _renderer != null ? _renderer.bounds : new Bounds(transform.position, Vector3.zero);
+
+    // 그림 정렬 순서 (겹쳐 있을 때 맨 앞 아이템 고르기)
+    public int SortingOrder => _renderer != null ? _renderer.sortingOrder : 0;
+
     [Header("참조")]
     [SerializeField] private SpriteRenderer _renderer;
 

@@ -5,7 +5,7 @@ using UnityEngine;
 /// ㄴ 무엇을 채우고 언제 닫을지는 대상 종류별 클래스(CHeroInfoTarget / CMonsterInfoTarget)가 정한다.
 /// ㄴ 드래그는 CDraggableHero 가 처리하므로, 움직임이 거의 없는 클릭만 정보창으로 본다.
 /// </summary>
-public class CBattleHeroInfoOpener : CHeroInfoOpenerBase<CBattleUnitBase>
+public class CBattleHeroInfoOpener : CInfoOpenerBase<CBattleUnitBase, CHeroInfoPanelUI>
 {
     [Header("대상")]
     [SerializeField] private LayerMask _heroLayer = ~0;   // 영웅 클릭 판정 레이어
@@ -62,11 +62,18 @@ public class CBattleHeroInfoOpener : CHeroInfoOpenerBase<CBattleUnitBase>
     }
 
     /// <summary>
-    /// 화면 위치 아래의 영웅을 찾고, 없으면 몬스터를 찾는다.
+    /// 화면 위치 아래의 영웅을 찾고, 없으면 몬스터를 찾는다. 아이템 위면 아이템 정보창(CBattleItemInfoOpener)에 맡기고 찾지 않는다.
     /// </summary>
     protected override CBattleUnitBase FindTarget(Vector2 screenPosition)
     {
-        CHeroCombat hero = FindHero(screenPosition);
+        RaycastHit2D[] hits = RaycastAll(screenPosition, _heroLayer);
+
+        if (CItemPicker.FindFront(hits) != null)
+        {
+            return null;
+        }
+
+        CHeroCombat hero = FindHero(hits);
 
         if (hero != null)
         {
@@ -77,12 +84,10 @@ public class CBattleHeroInfoOpener : CHeroInfoOpenerBase<CBattleUnitBase>
     }
 
     /// <summary>
-    /// 화면 위치 아래의 살아 있는 영웅을 찾는다. (머리 위 아이템 아이콘처럼 영웅이 아닌 판정은 건너뜀)
+    /// 클릭 판정에 걸린 것 중 살아 있는 영웅을 찾는다.
     /// </summary>
-    private CHeroCombat FindHero(Vector2 screenPosition)
+    private static CHeroCombat FindHero(RaycastHit2D[] hits)
     {
-        RaycastHit2D[] hits = RaycastAll(screenPosition, _heroLayer);
-
         for (int i = 0; i < hits.Length; i++)
         {
             if (hits[i].collider == null)
