@@ -61,20 +61,17 @@ public class CStageSelecter : MonoBehaviour
 
     public void EasyMode()
     {
-        _stages[_index].SetDifficult(CStageSO.EDifficult.Easy);
-        ShowStageRefresh();
+        SelectDifficulty(CStageSO.EDifficult.Easy);
     }
 
     public void NormalMode()
     {
-        _stages[_index].SetDifficult(CStageSO.EDifficult.Normal);
-        ShowStageRefresh();
+        SelectDifficulty(CStageSO.EDifficult.Normal);
     }
 
     public void HardMode()
     {
-        _stages[_index].SetDifficult(CStageSO.EDifficult.Hard);
-        ShowStageRefresh();
+        SelectDifficulty(CStageSO.EDifficult.Hard);
     }
 
     public void BattleStart()
@@ -99,6 +96,17 @@ public class CStageSelecter : MonoBehaviour
     #endregion
 
     #region private 메소드
+    private void SelectDifficulty(CStageSO.EDifficult difficulty)
+    {
+        _stages[_index].SetDifficult(difficulty);
+        ShowStageRefresh();
+
+        if (AudioManager.HasInstance)
+        {
+            AudioManager.Instance.Play(AudioKey.UIChangeMode);
+        }
+    }
+
     // 현재 인덱스의 스테이지 정보 표시 및 스테이지 이동 버튼 비/활성화
     private void ShowStageRefresh()
     {

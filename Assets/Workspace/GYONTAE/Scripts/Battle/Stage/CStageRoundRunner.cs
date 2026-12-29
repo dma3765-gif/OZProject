@@ -301,10 +301,6 @@ public class CStageRoundRunner : MonoBehaviour
 
         if (_lives == 0)
         {
-            if (_noticeUI != null)
-            {
-                _noticeUI.ShowResult(false);
-            }
             return;
         }
 

@@ -189,6 +189,11 @@ public class CBattleControlsUI : MonoBehaviour
 
         if (_noticeUI != null)
         {
+            if (AudioManager.HasInstance)
+            {
+                AudioManager.Instance.Play(AudioKey.UIOpenBattlePopup);
+            }
+
             int round = _runner != null ? _runner.NextRoundNumber : 1;
             _noticeUI.ShowRoundStart(round, StartBattle);
             return;
