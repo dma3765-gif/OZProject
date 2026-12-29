@@ -13,5 +13,8 @@ MonoBehaviour:
   m_Name: DataBaseSO_Enemys
   m_EditorClassIdentifier: 
   _datas:
-  - {fileID: 11400000, guid: c998f737b2dd20740ad14754206374fb, type: 2}
-  - {fileID: 11400000, guid: d4465dc187c39f2499bf19b50ab6fdc9, type: 2}
+  - {fileID: 11400000, guid: bf21841cdd4a4583a5e30e7817e58483, type: 2}
+  - {fileID: 11400000, guid: ceaf47dcbf834aa49d7bf1922e321215, type: 2}
+  - {fileID: 11400000, guid: 2597dd42ec1240b4bbfee424f30676e7, type: 2}
+  - {fileID: 11400000, guid: 66ac8d15d89d4f11a4f197836e9d17db, type: 2}
+  - {fileID: 11400000, guid: 945fe04039c4435486cce2c35d109238, type: 2}
