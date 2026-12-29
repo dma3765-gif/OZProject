@@ -4,7 +4,7 @@ using UnityEngine;
 /// 메인 화면에서 영웅 슬롯을 클릭하면 영웅 정보창(기본 스탯)을 연다.
 /// ㄴ 드래그는 CHeroSelecter 가 처리하므로, 움직임이 거의 없는 클릭만 정보창으로 본다.
 /// </summary>
-public class CHeroInfoClickOpener : CHeroInfoOpenerBase<CHeroSlot>
+public class CHeroInfoClickOpener : CInfoOpenerBase<CHeroSlot, CHeroInfoPanelUI>
 {
     [Header("대상")]
     [SerializeField] private LayerMask _slotLayer;    // 영웅 슬롯 레이어 (CHeroSelecter 와 같게)

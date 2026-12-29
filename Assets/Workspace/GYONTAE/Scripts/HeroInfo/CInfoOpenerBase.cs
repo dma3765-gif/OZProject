@@ -4,13 +4,15 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
-/// 월드 오브젝트를 클릭(누른 자리에서 그대로 뗌)하면 영웅 정보창을 여는 공통 처리.
+/// 월드 오브젝트를 클릭(누른 자리에서 그대로 뗌)하면 정보창을 여는 공통 처리. (영웅 / 몬스터 / 아이템)
 /// ㄴ 정보창 생성 / 클릭과 드래그 구분 / UI 위 클릭 무시를 맡고, 무엇을 찾고 어떻게 열지는 자식이 정한다.
 /// </summary>
-public abstract class CHeroInfoOpenerBase<TTarget> : MonoBehaviour where TTarget : Component
+public abstract class CInfoOpenerBase<TTarget, TPanel> : MonoBehaviour
+    where TTarget : Component
+    where TPanel : MonoBehaviour, IInfoPanel
 {
     [Header("정보창")]
-    [SerializeField] private CHeroInfoPanelUI _panelPrefab;
+    [SerializeField] private TPanel _panelPrefab;
     [SerializeField] private Canvas _canvas;          // 정보창을 만들 캔버스
 
     [Header("클릭 판정")]
@@ -18,9 +20,9 @@ public abstract class CHeroInfoOpenerBase<TTarget> : MonoBehaviour where TTarget
     [SerializeField] private bool _closeOnEmptyClick = true;  // 빈 곳 클릭 시 닫기
 
     // 만들어 둔 정보창 (프리팹 / 캔버스가 비어 있으면 null)
-    protected CHeroInfoPanelUI Panel => _panel;
+    protected TPanel Panel => _panel;
 
-    private CHeroInfoPanelUI _panel;
+    private TPanel _panel;
     private TTarget _pressedTarget;
     private Vector2 _pressPosition;
     private bool _isPressed;
