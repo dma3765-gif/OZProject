@@ -631,13 +631,55 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24bbf959f7454b0a827954bc0f1bf179, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _frames:
-  - {fileID: 821868454, guid: 29ab4a476582d5c42a9b0c5fc58b09af, type: 3}
-  - {fileID: 971658729, guid: 29ab4a476582d5c42a9b0c5fc58b09af, type: 3}
-  - {fileID: 237147773, guid: 29ab4a476582d5c42a9b0c5fc58b09af, type: 3}
-  - {fileID: 250645734, guid: 29ab4a476582d5c42a9b0c5fc58b09af, type: 3}
-  - {fileID: 534052589, guid: 29ab4a476582d5c42a9b0c5fc58b09af, type: 3}
-  - {fileID: 1662953982, guid: 29ab4a476582d5c42a9b0c5fc58b09af, type: 3}
-  _sizeRatio: 1.23
-  _delay: 0.5
+  _levelFrames:
+  - Frames:
+    - {fileID: 821868454, guid: 29ab4a476582d5c42a9b0c5fc58b09af, type: 3}
+    - {fileID: 971658729, guid: 29ab4a476582d5c42a9b0c5fc58b09af, type: 3}
+    - {fileID: 237147773, guid: 29ab4a476582d5c42a9b0c5fc58b09af, type: 3}
+    - {fileID: 250645734, guid: 29ab4a476582d5c42a9b0c5fc58b09af, type: 3}
+    - {fileID: 534052589, guid: 29ab4a476582d5c42a9b0c5fc58b09af, type: 3}
+    - {fileID: 1662953982, guid: 29ab4a476582d5c42a9b0c5fc58b09af, type: 3}
+    SizeRatio: 1.23
+  - Frames:
+    - {fileID: -39907096, guid: cb127e1b2cfccbf4f9ce9eba24542739, type: 3}
+    - {fileID: 1077398422, guid: cb127e1b2cfccbf4f9ce9eba24542739, type: 3}
+    - {fileID: -1132393752, guid: cb127e1b2cfccbf4f9ce9eba24542739, type: 3}
+    - {fileID: 313943636, guid: cb127e1b2cfccbf4f9ce9eba24542739, type: 3}
+    - {fileID: 1493432208, guid: cb127e1b2cfccbf4f9ce9eba24542739, type: 3}
+    - {fileID: 766738893, guid: cb127e1b2cfccbf4f9ce9eba24542739, type: 3}
+    SizeRatio: 1.6
+  - Frames:
+    - {fileID: -812914160, guid: fc0cda08d87f15041ac57677f9e62f7b, type: 3}
+    - {fileID: -807795024, guid: fc0cda08d87f15041ac57677f9e62f7b, type: 3}
+    - {fileID: 1963822622, guid: fc0cda08d87f15041ac57677f9e62f7b, type: 3}
+    - {fileID: 1635327517, guid: fc0cda08d87f15041ac57677f9e62f7b, type: 3}
+    - {fileID: 1509560726, guid: fc0cda08d87f15041ac57677f9e62f7b, type: 3}
+    - {fileID: -1948776174, guid: fc0cda08d87f15041ac57677f9e62f7b, type: 3}
+    SizeRatio: 1.18
+  - Frames:
+    - {fileID: -560400646, guid: 70dd78897c195cc449ab748ff620fdd0, type: 3}
+    - {fileID: 244769759, guid: 70dd78897c195cc449ab748ff620fdd0, type: 3}
+    - {fileID: 1257502513, guid: 70dd78897c195cc449ab748ff620fdd0, type: 3}
+    - {fileID: -1594853561, guid: 70dd78897c195cc449ab748ff620fdd0, type: 3}
+    - {fileID: 1735576726, guid: 70dd78897c195cc449ab748ff620fdd0, type: 3}
+    - {fileID: -2125547786, guid: 70dd78897c195cc449ab748ff620fdd0, type: 3}
+    SizeRatio: 1.64
+  - Frames:
+    - {fileID: -627408538, guid: cfa0409b25441674c9cf8103b6b9fa2b, type: 3}
+    - {fileID: -1161668950, guid: cfa0409b25441674c9cf8103b6b9fa2b, type: 3}
+    - {fileID: -200929221, guid: cfa0409b25441674c9cf8103b6b9fa2b, type: 3}
+    - {fileID: -271169255, guid: cfa0409b25441674c9cf8103b6b9fa2b, type: 3}
+    - {fileID: 207768576, guid: cfa0409b25441674c9cf8103b6b9fa2b, type: 3}
+    - {fileID: 1586970357, guid: cfa0409b25441674c9cf8103b6b9fa2b, type: 3}
+    SizeRatio: 1.07
+  - Frames:
+    - {fileID: -1797919879, guid: 03bc025e61b7c6f49a1c0658dbe7be66, type: 3}
+    - {fileID: 1455750304, guid: 03bc025e61b7c6f49a1c0658dbe7be66, type: 3}
+    - {fileID: 270451015, guid: 03bc025e61b7c6f49a1c0658dbe7be66, type: 3}
+    - {fileID: -1954531255, guid: 03bc025e61b7c6f49a1c0658dbe7be66, type: 3}
+    - {fileID: 1008366617, guid: 03bc025e61b7c6f49a1c0658dbe7be66, type: 3}
+    - {fileID: 1455253729, guid: 03bc025e61b7c6f49a1c0658dbe7be66, type: 3}
+    SizeRatio: 1.63
+  _summonDelay: 0.5
+  _mergeDelay: 0
   _duration: 0.6
