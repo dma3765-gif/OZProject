@@ -70,7 +70,7 @@ public class CHeroInfoItemRowUI : MonoBehaviour
 
         SetText(_nameText, data.Id);
         SetText(_tierText, $"{item.Level}티어");
-        SetText(_statText, BuildStatText(CLevelStat.Apply(data.StatData, data.Multiply, item.Level)));
+        SetText(_statText, BuildStatText(CLevelStat.ApplyItem(data.StatData, data.Multiply, item.Level)));
     }
 
     /// <summary>

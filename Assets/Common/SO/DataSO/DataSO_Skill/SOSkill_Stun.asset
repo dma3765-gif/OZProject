@@ -16,6 +16,7 @@ MonoBehaviour:
   _icon: {fileID: 21300000, guid: 1a9c1caa112ac3c46af1d83b144ae3d0, type: 3}
   _effect: 2
   _intervalSeconds: 6
+  _vfxPrefab: {fileID: 1899466717801572121, guid: c468c8544d9a85e4badb0ce32e6cf169, type: 3}
   _forwardRange: 1
   _areaRadius: 1
   _durationSeconds: 1

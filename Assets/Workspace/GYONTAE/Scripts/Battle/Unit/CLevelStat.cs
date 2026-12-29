@@ -7,7 +7,7 @@ using UnityEngine;
 public static class CLevelStat
 {
     /// <summary>
-    /// 기본 스탯 × multiply^(level - 1) 을 돌려준다. (Mp / 이동속도 / 사거리는 그대로)
+    /// 영웅 / 몬스터의 레벨 스탯. 기본 스탯 × multiply^(level - 1), 공격 속도는 레벨당 +0.1 (Mp / 이동속도 / 사거리는 그대로)
     /// </summary>
     public static SStatData Apply(SStatData baseStat, float multiply, int level)
     {
@@ -18,7 +18,7 @@ public static class CLevelStat
             return baseStat;
         }
 
-        float scale = Mathf.Pow(multiply, upCount);
+        float scale = GetScale(multiply, level);
 
         SStatData stat = baseStat;
         stat.Hp *= scale;
@@ -31,6 +31,18 @@ public static class CLevelStat
 
         // 레벨 당 공속 0.1증가
         stat.AttackSpeed += (level - 1) * 0.1f;
+
+        return stat;
+    }
+
+    /// <summary>
+    /// 아이템의 레벨 보너스 비율. 공격 속도도 다른 스탯처럼 배율로 커진다.
+    /// ㄴ 아이템 수치는 비율이라 레벨당 +0.1 을 더하면 공격 속도가 없는 아이템까지 +10% 가 붙는다
+    /// </summary>
+    public static SStatData ApplyItem(SStatData baseStat, float multiply, int level)
+    {
+        SStatData stat = Apply(baseStat, multiply, level);
+        stat.AttackSpeed = baseStat.AttackSpeed * GetScale(multiply, level);
 
         return stat;
     }
@@ -78,5 +90,13 @@ public static class CLevelStat
         }
 
         return 1f / attackSpeed;
+    }
+
+    /// <summary>
+    /// 레벨 배율 multiply^(level - 1). 레벨 1 이하이거나 multiply 가 0 이하면 1
+    /// </summary>
+    private static float GetScale(float multiply, int level)
+    {
+        return multiply > 0f ? Mathf.Pow(multiply, Mathf.Max(0, level - 1)) : 1f;
     }
 }

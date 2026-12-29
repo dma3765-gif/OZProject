@@ -292,7 +292,7 @@ public class CHeroCombat : CBattleUnitBase
                 continue;
             }
 
-            ratio = CLevelStat.Add(ratio, CLevelStat.Apply(item.Data.StatData, item.Data.Multiply, item.Level));
+            ratio = CLevelStat.Add(ratio, CLevelStat.ApplyItem(item.Data.StatData, item.Data.Multiply, item.Level));
         }
 
         return ratio;

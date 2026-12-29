@@ -31,6 +31,8 @@ GameObject:
   - component: {fileID: 2780917647565712558}
   - component: {fileID: 1435648693764126424}
   - component: {fileID: 4596998301073590115}
+  - component: {fileID: 6120394857261048371}
+  - component: {fileID: 6120394857261048372}
   m_Layer: 0
   m_Name: Hero2D
   m_TagString: Untagged
@@ -557,6 +559,10 @@ MonoBehaviour:
     Scale: 1
     DurationScale: 1.5
     AtFeet: 0
+  - Prefab: {fileID: 1899466717801572121, guid: c468c8544d9a85e4badb0ce32e6cf169, type: 3}
+    Scale: 1
+    DurationScale: 1.5
+    AtFeet: 0
 --- !u!114 &1435648693764126424
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -589,3 +595,49 @@ MonoBehaviour:
   _sparkColor: {r: 1, g: 0.55, b: 0.15, a: 1}
   _sparkSize: 0.9
   _sparkDuration: 0.2
+--- !u!114 &6120394857261048371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1794203846309464731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36543bf9bd2b46a7a0a12899f8d40c24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _bodyRenderer: {fileID: 8139519772925120524}
+  _frames:
+  - {fileID: 2075590686, guid: 00e0898d9986fe8409b2ce6213f265a9, type: 3}
+  - {fileID: 2062368786, guid: 00e0898d9986fe8409b2ce6213f265a9, type: 3}
+  - {fileID: -1743450863, guid: 00e0898d9986fe8409b2ce6213f265a9, type: 3}
+  - {fileID: 1004091578, guid: 00e0898d9986fe8409b2ce6213f265a9, type: 3}
+  - {fileID: -426732805, guid: 00e0898d9986fe8409b2ce6213f265a9, type: 3}
+  - {fileID: -1769543522, guid: 00e0898d9986fe8409b2ce6213f265a9, type: 3}
+  _height: 4
+  _groundRatio: 0.35
+  _duration: 0.7
+  _fadeRatio: 0.3
+--- !u!114 &6120394857261048372
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1794203846309464731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24bbf959f7454b0a827954bc0f1bf179, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _frames:
+  - {fileID: 821868454, guid: 29ab4a476582d5c42a9b0c5fc58b09af, type: 3}
+  - {fileID: 971658729, guid: 29ab4a476582d5c42a9b0c5fc58b09af, type: 3}
+  - {fileID: 237147773, guid: 29ab4a476582d5c42a9b0c5fc58b09af, type: 3}
+  - {fileID: 250645734, guid: 29ab4a476582d5c42a9b0c5fc58b09af, type: 3}
+  - {fileID: 534052589, guid: 29ab4a476582d5c42a9b0c5fc58b09af, type: 3}
+  - {fileID: 1662953982, guid: 29ab4a476582d5c42a9b0c5fc58b09af, type: 3}
+  _sizeRatio: 1.23
+  _delay: 0.5
+  _duration: 0.6

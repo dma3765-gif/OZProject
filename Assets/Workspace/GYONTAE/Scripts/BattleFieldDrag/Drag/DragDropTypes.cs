@@ -54,6 +54,9 @@ public static class CBoardSorting
     // 줄 하나당 정렬 차이 → 아래 줄일수록 앞에 보인다
     private const int SortingPerRow = 10;
 
+    // 스킬 / 소환 이펙트 정렬 순서 → 유닛 위, 투사체(800) / 체력바(900) 아래
+    public const int EffectOrder = 700;
+
     // 드래그 중 영웅 정렬 순서 (항상 맨 위)
     public const int HeroDragOrder = 1000;
 

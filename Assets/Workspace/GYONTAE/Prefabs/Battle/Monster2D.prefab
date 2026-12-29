@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 6872771890496845178}
   - component: {fileID: 2670162630416919045}
   - component: {fileID: 1250358871425630111}
+  - component: {fileID: 6120394857261048373}
   m_Layer: 0
   m_Name: Monster2D
   m_TagString: Untagged
@@ -239,3 +240,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2381946605127734652}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6120394857261048373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2381946605127734651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b041911ca23445e9be24f898d09830c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _frames:
+  - {fileID: 1764298102, guid: 3b66dcfd5ffece14883a2b1b0d348bc0, type: 3}
+  - {fileID: -1269856361, guid: 3b66dcfd5ffece14883a2b1b0d348bc0, type: 3}
+  - {fileID: -1418019806, guid: 3b66dcfd5ffece14883a2b1b0d348bc0, type: 3}
+  - {fileID: -1699427085, guid: 3b66dcfd5ffece14883a2b1b0d348bc0, type: 3}
+  - {fileID: -814072955, guid: 3b66dcfd5ffece14883a2b1b0d348bc0, type: 3}
+  - {fileID: -1418573362, guid: 3b66dcfd5ffece14883a2b1b0d348bc0, type: 3}
+  _size: 1
+  _gap: 0.18
+  _loopSeconds: 0.6

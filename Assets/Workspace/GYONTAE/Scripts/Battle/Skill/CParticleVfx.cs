@@ -9,9 +9,6 @@ using UnityEngine;
 /// </summary>
 public class CParticleVfx : MonoBehaviour
 {
-    // 스프라이트 이펙트 그리기 순서 → 유닛(100) 위, 투사체(800) 아래
-    private const int SpriteSortingOrder = 700;
-
     // 파티클이 끝까지 사라지도록 더 기다리는 시간 (초)
     private const float ParticleEndMargin = 0.1f;
 
@@ -112,7 +109,7 @@ public class CParticleVfx : MonoBehaviour
 
         for (int i = 0; i < sprites.Length; i++)
         {
-            sprites[i].sortingOrder = Mathf.Max(sprites[i].sortingOrder, SpriteSortingOrder);
+            sprites[i].sortingOrder = Mathf.Max(sprites[i].sortingOrder, CBoardSorting.EffectOrder);
         }
     }
 
