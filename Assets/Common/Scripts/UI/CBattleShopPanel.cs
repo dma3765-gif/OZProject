@@ -33,6 +33,7 @@ public sealed class CBattleShopPanel : MonoBehaviour
     [SerializeField] private Button _refreshButton;
     [SerializeField] private Button _finishButton;
     [SerializeField] private TMP_Text _finishButtonText;
+    [SerializeField, HideInInspector] private bool _useAuthoredLayout;
 
     #endregion
 
@@ -225,7 +226,10 @@ public sealed class CBattleShopPanel : MonoBehaviour
             }
 
             Transform row = _offerButtons[i].transform;
-            ConfigureOfferRowLayout(i, row);
+            if (!_useAuthoredLayout)
+            {
+                ConfigureOfferRowLayout(i, row);
+            }
             if (_purchaseButtons[i] == null)
             {
                 Transform existing = row.Find("btnPurchaseOffer");
@@ -341,7 +345,7 @@ public sealed class CBattleShopPanel : MonoBehaviour
         {
             _finishButton.interactable = true;
             RectTransform rect = _finishButton.GetComponent<RectTransform>();
-            if (rect != null)
+            if (!_useAuthoredLayout && rect != null)
             {
                 rect.anchorMin = new Vector2(0.5f, 0.082f);
                 rect.anchorMax = new Vector2(0.5f, 0.082f);

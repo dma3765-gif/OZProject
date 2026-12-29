@@ -58,7 +58,12 @@ public sealed class CUIHoverTooltipView : MonoBehaviour
         _panelRect.gameObject.SetActive(true);
         _panelRect.SetAsLastSibling();
 
-        if (_canvasRect != null && RectTransformUtility.ScreenPointToLocalPointInRectangle(_canvasRect, screenPosition, eventCamera, out Vector2 localPosition))
+        Canvas tooltipCanvas = _canvasRect != null ? _canvasRect.GetComponentInParent<Canvas>() : null;
+        Canvas rootCanvas = tooltipCanvas != null ? tooltipCanvas.rootCanvas : null;
+        Camera projectionCamera = rootCanvas == null ? eventCamera :
+            rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : rootCanvas.worldCamera ?? eventCamera;
+
+        if (_canvasRect != null && RectTransformUtility.ScreenPointToLocalPointInRectangle(_canvasRect, screenPosition, projectionCamera, out Vector2 localPosition))
         {
             Vector2 desiredPosition = localPosition + _pointerOffset;
             Vector2 panelSize = _panelRect.rect.size;
