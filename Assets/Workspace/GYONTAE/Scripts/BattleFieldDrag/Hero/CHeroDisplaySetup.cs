@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// 보드에 영웅이 놓이거나 합성되면 크기를 고정값으로 맞추고, 합성이면 커졌다 돌아오는 연출을 튼다.
+/// 보드에 영웅이 놓이거나 합성되면 크기를 고정값으로 맞추고, 소환 / 합성 연출을 튼다.
 /// </summary>
 [RequireComponent(typeof(CHeroBoard))]
 public class CHeroDisplaySetup : MonoBehaviour
@@ -25,7 +25,7 @@ public class CHeroDisplaySetup : MonoBehaviour
     /// </summary>
     private void OnEnable()
     {
-        _board.OnHeroPlaced += Apply;
+        _board.OnHeroPlaced += HandleHeroPlaced;
         _board.OnHeroMerged += HandleHeroMerged;
     }
 
@@ -34,8 +34,28 @@ public class CHeroDisplaySetup : MonoBehaviour
     /// </summary>
     private void OnDisable()
     {
-        _board.OnHeroPlaced -= Apply;
+        _board.OnHeroPlaced -= HandleHeroPlaced;
         _board.OnHeroMerged -= HandleHeroMerged;
+    }
+
+    /// <summary>
+    /// 소환된 영웅의 크기를 맞추고, 영웅에 붙은 소환 연출을 모두 튼다.
+    /// </summary>
+    private void HandleHeroPlaced(CHero hero)
+    {
+        if (hero == null)
+        {
+            return;
+        }
+
+        Apply(hero);
+
+        IHeroSummonEffect[] effects = hero.GetComponents<IHeroSummonEffect>();
+
+        for (int i = 0; i < effects.Length; i++)
+        {
+            effects[i].Play();
+        }
     }
 
     /// <summary>

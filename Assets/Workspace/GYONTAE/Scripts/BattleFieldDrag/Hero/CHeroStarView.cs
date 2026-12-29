@@ -74,7 +74,22 @@ public class CHeroStarView : MonoBehaviour
         }
 
         _badge.sprite = sprite;
-        Layout(sprite);
+        Layout(sprite, 1f);
+    }
+
+    /// <summary>
+    /// 배지 자리에 연출용 그림을 잠시 보여 준다. SetLevel 을 부르면 원래 배지로 돌아온다.
+    /// ㄴ sizeRatio : 배지 높이 대비 그림 높이 (그림에 투명 여백이 있으면 1 보다 크게)
+    /// </summary>
+    public void ShowFrame(Sprite frame, float sizeRatio)
+    {
+        if (_badge == null || frame == null)
+        {
+            return;
+        }
+
+        _badge.sprite = frame;
+        Layout(frame, sizeRatio);
     }
 
     /// <summary>
@@ -107,11 +122,11 @@ public class CHeroStarView : MonoBehaviour
     }
 
     /// <summary>
-    /// 배지를 영웅 머리 위 가운데에 놓는다. 그림 원본 크기와 상관없이 _starSize 높이로 맞춘다.
+    /// 배지를 영웅 머리 위 가운데에 놓는다. 그림 원본 크기와 상관없이 _starSize * sizeRatio 높이로 맞춘다.
     /// </summary>
-    private void Layout(Sprite sprite)
+    private void Layout(Sprite sprite, float sizeRatio)
     {
-        float scale = _starSize / sprite.bounds.size.y;
+        float scale = _starSize * sizeRatio / sprite.bounds.size.y;
 
         _badge.transform.localScale = Vector3.one * scale;
         _badge.transform.localPosition = new Vector3(0f, GetBadgeY(), 0f);

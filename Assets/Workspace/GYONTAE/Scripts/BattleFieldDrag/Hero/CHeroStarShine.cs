@@ -1,0 +1,89 @@
+using UnityEngine;
+
+/// <summary>
+/// 1성 영웅이 소환되면 머리 위 별 배지를 한 번 반짝이게 한다.
+/// ㄴ 반짝임 그림이 1성(동별 1개) 배지로 그려져 있어서 다른 레벨에는 쓰지 않는다.
+/// </summary>
+[RequireComponent(typeof(CHero))]
+[RequireComponent(typeof(CHeroStarView))]
+public class CHeroStarShine : MonoBehaviour, IHeroSummonEffect
+{
+    // 반짝임 그림이 있는 레벨
+    private const int ShineLevel = 1;
+
+    [Header("그림 (재생 순서대로)")]
+    [SerializeField] private Sprite[] _frames;
+
+    [Header("모양 / 시간")]
+    [SerializeField] private float _sizeRatio = 1.23f;    // 배지 대비 그림 한 장의 높이 → 여백을 뺀 별 크기가 배지와 같아지는 값
+    [SerializeField] private float _delay = 0.5f;         // 시작 전 대기 시간 (초) → 소환 빛이 걷힐 때쯤 반짝인다
+    [SerializeField] private float _duration = 0.6f;      // 반짝이는 시간 (초)
+
+    private CHero _hero;
+    private CHeroStarView _starView;
+    private float _elapsed;
+    private bool _isPlaying;
+
+    /// <summary>
+    /// 영웅과 별 배지를 캐싱하고 값을 보정한다.
+    /// </summary>
+    private void Awake()
+    {
+        _hero = GetComponent<CHero>();
+        _starView = GetComponent<CHeroStarView>();
+        _sizeRatio = Mathf.Max(0.01f, _sizeRatio);
+        _delay = Mathf.Max(0f, _delay);
+        _duration = Mathf.Max(0.01f, _duration);
+    }
+
+    /// <summary>
+    /// 대기 시간이 지나면 그림을 차례로 보여 주고, 끝나면 원래 배지로 되돌린다.
+    /// </summary>
+    private void Update()
+    {
+        if (!_isPlaying)
+        {
+            return;
+        }
+
+        _elapsed += Time.deltaTime;
+
+        if (_elapsed < _delay)
+        {
+            return;
+        }
+
+        float progress = (_elapsed - _delay) / _duration;
+
+        if (progress >= 1f)
+        {
+            _isPlaying = false;
+            _starView.SetLevel(_hero.Level);
+            return;
+        }
+
+        _starView.ShowFrame(CSpriteFrames.Get(_frames, progress), _sizeRatio);
+    }
+
+    /// <summary>
+    /// 재생 중에 꺼지면 멈춘다. (배지는 다시 꺼내질 때 레벨에 맞게 새로 그려진다)
+    /// </summary>
+    private void OnDisable()
+    {
+        _isPlaying = false;
+    }
+
+    /// <summary>
+    /// 반짝임을 처음부터 재생한다. 반짝임 그림이 없는 레벨이면 아무것도 안 한다.
+    /// </summary>
+    public void Play()
+    {
+        if (_hero.Level != ShineLevel || _frames == null || _frames.Length == 0)
+        {
+            return;
+        }
+
+        _elapsed = 0f;
+        _isPlaying = true;
+    }
+}
