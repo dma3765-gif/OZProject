@@ -34,6 +34,7 @@ public sealed class CBattleDemonProposalPanel : MonoBehaviour
     private SRolledReward _currentReward;
     private bool _isProposalOpen;
     private bool _isChoiceLocked;
+    private float? _rewardTextAuthoredLeftAnchor;
 
     private const float ChoiceCloseDelay = 0.2f;
 
@@ -174,8 +175,16 @@ public sealed class CBattleDemonProposalPanel : MonoBehaviour
             return;
         }
 
-        _rewardText.alignment = TextAlignmentOptions.MidlineLeft;
-        _rewardText.margin = new Vector4(8f, 0f, 8f, 0f);
+        RectTransform rect = _rewardText.rectTransform;
+        Vector2 anchorMin = rect.anchorMin;
+        _rewardTextAuthoredLeftAnchor ??= anchorMin.x;
+
+        bool hasVisibleIcon = _rewardIcon != null && _rewardIcon.enabled && _rewardIcon.sprite != null;
+        anchorMin.x = hasVisibleIcon ? _rewardTextAuthoredLeftAnchor.Value : 1f - rect.anchorMax.x;
+        rect.anchorMin = anchorMin;
+
+        _rewardText.horizontalAlignment = HorizontalAlignmentOptions.Center;
+        _rewardText.margin = Vector4.zero;
     }
 
     #endregion
