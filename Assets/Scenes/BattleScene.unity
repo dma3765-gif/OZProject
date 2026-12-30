@@ -20380,7 +20380,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _party: {fileID: 11400000, guid: 4a52777009db8f14a83a3d18bcd4385d, type: 2}
   _board: {fileID: 1217892937360482667}
-  _summonCost: 1
+  _summonCost: 3
   _summonSfxId: BattleSummonHero
   _fallbackPool:
   - {fileID: 11400000, guid: 3970af45613b4bbf9eda9d3412486263, type: 2}
@@ -20617,7 +20617,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _runner: {fileID: 1616151835880389503}
-  _startSilver: 10
+  _startSilver: 15
   _loseSilverReward: 5
   _logReward: 1
 --- !u!114 &3522604939576367239
@@ -20790,7 +20790,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _board: {fileID: 1217892937360482667}
   _itemBoard: {fileID: 0}
-  _baseSellPrice: 1
+  _baseSellPrice: 2
   _sellSfxId: BattleSellHero
   _logSell: 1
 --- !u!1660057539 &9223372036854775807

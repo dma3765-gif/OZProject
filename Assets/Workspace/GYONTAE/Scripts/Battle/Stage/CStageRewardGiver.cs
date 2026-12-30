@@ -11,7 +11,7 @@ public class CStageRewardGiver : MonoBehaviour
 
     [Header("보상")]
     // 스테이지 시작 은화 → 배틀씬에 들어올 때마다 이 값으로 맞춘다 (퇴각 후 다른 스테이지에 남은 은화가 넘어가지 않게)
-    [SerializeField] private int _startSilver = 10;
+    [SerializeField] private int _startSilver = 15;
     [SerializeField] private int _loseSilverReward = 5;   // 라운드 패배 위로 은화 (목숨이 남았을 때만)
 
     [Header("디버그")]

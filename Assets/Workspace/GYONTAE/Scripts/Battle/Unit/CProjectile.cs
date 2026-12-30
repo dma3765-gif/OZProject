@@ -21,6 +21,7 @@ public class CProjectile : MonoBehaviour
     private float _speed;
     private float _arcHeight;
     private bool _rotateToDirection;
+    private bool _spriteFacesLeft;
 
     // 포물선용: 출발점, 지금까지 직선으로 간 위치, 전체 거리
     private Vector3 _start;
@@ -59,6 +60,7 @@ public class CProjectile : MonoBehaviour
         _speed = Mathf.Max(0.1f, style.Speed);
         _arcHeight = Mathf.Max(0f, style.ArcHeight);
         _rotateToDirection = style.RotateToDirection;
+        _spriteFacesLeft = style.SpriteFacesLeft;
         _lifeTime = 0f;
 
         _start = start;
@@ -129,7 +131,7 @@ public class CProjectile : MonoBehaviour
     }
 
     /// <summary>
-    /// 그림 가로축(오른쪽)을 움직이는 방향으로 돌린다.
+    /// 그림 앞쪽을 움직이는 방향으로 돌린다.
     /// </summary>
     private void FaceDirection(Vector3 delta)
     {
@@ -138,7 +140,9 @@ public class CProjectile : MonoBehaviour
             return;
         }
 
-        float angle = Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg;
+        // 앞쪽이 왼쪽인 그림은 반대 방향을 기준으로 돌려야 앞을 보고 날아간다
+        Vector3 forward = _spriteFacesLeft ? -delta : delta;
+        float angle = Mathf.Atan2(forward.y, forward.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.Euler(0f, 0f, angle);
     }
 

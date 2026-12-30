@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6643345ff3e94a09bda4e6acc268a85b, type: 3}
+  m_Name: EnemyAnim_GoblinRogue
+  m_EditorClassIdentifier: 
+  _walkFrames:
+  - {fileID: -507143152, guid: 8108f1e002f0a29409620976e1753404, type: 3}
+  - {fileID: -169755944, guid: 8108f1e002f0a29409620976e1753404, type: 3}
+  - {fileID: 150978460, guid: 8108f1e002f0a29409620976e1753404, type: 3}
+  - {fileID: 1950869579, guid: 8108f1e002f0a29409620976e1753404, type: 3}
+  - {fileID: 1250437249, guid: 8108f1e002f0a29409620976e1753404, type: 3}
+  - {fileID: -1178996308, guid: 8108f1e002f0a29409620976e1753404, type: 3}
+  _walkFps: 8
+  _attackFrames:
+  - {fileID: -1924656017, guid: 6e8fc9346213c1b4890ea37aec2d39c9, type: 3}
+  - {fileID: -1903204055, guid: 6e8fc9346213c1b4890ea37aec2d39c9, type: 3}
+  - {fileID: -1468464720, guid: 6e8fc9346213c1b4890ea37aec2d39c9, type: 3}
+  - {fileID: 1632408174, guid: 6e8fc9346213c1b4890ea37aec2d39c9, type: 3}
+  - {fileID: 686239917, guid: 6e8fc9346213c1b4890ea37aec2d39c9, type: 3}
+  - {fileID: -1013606900, guid: 6e8fc9346213c1b4890ea37aec2d39c9, type: 3}
+  - {fileID: -2113048093, guid: 6e8fc9346213c1b4890ea37aec2d39c9, type: 3}
+  - {fileID: 1806885511, guid: 6e8fc9346213c1b4890ea37aec2d39c9, type: 3}
+  - {fileID: 679445322, guid: 6e8fc9346213c1b4890ea37aec2d39c9, type: 3}
+  _attackFps: 12
+  _enemy: {fileID: 11400000, guid: 66ac8d15d89d4f11a4f197836e9d17db, type: 2}

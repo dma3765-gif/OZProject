@@ -34,7 +34,7 @@ public class CHeroIdleBreath : MonoBehaviour
     /// </summary>
     private void Update()
     {
-        if (_animator.State != EHeroAnimState.Idle || _hero.IsDragging)
+        if (_animator.State != EUnitAnimState.Idle || _hero.IsDragging)
         {
             ResetBreath();
             return;
