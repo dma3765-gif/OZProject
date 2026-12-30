@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6643345ff3e94a09bda4e6acc268a85b, type: 3}
+  m_Name: EnemyAnim_GoblinBerserker
+  m_EditorClassIdentifier: 
+  _walkFrames:
+  - {fileID: -176741919, guid: e606e02b88cabb94297581e290fe48b0, type: 3}
+  - {fileID: -1061387584, guid: e606e02b88cabb94297581e290fe48b0, type: 3}
+  - {fileID: 591638814, guid: e606e02b88cabb94297581e290fe48b0, type: 3}
+  - {fileID: 2024975511, guid: e606e02b88cabb94297581e290fe48b0, type: 3}
+  - {fileID: -243529695, guid: e606e02b88cabb94297581e290fe48b0, type: 3}
+  - {fileID: -1598523882, guid: e606e02b88cabb94297581e290fe48b0, type: 3}
+  _walkFps: 8
+  _attackFrames:
+  - {fileID: -211895105, guid: bd88f917e31a7fc4198bba0e4df4cb08, type: 3}
+  - {fileID: 844875013, guid: bd88f917e31a7fc4198bba0e4df4cb08, type: 3}
+  - {fileID: 435693611, guid: bd88f917e31a7fc4198bba0e4df4cb08, type: 3}
+  - {fileID: -2049153413, guid: bd88f917e31a7fc4198bba0e4df4cb08, type: 3}
+  - {fileID: 1907546579, guid: bd88f917e31a7fc4198bba0e4df4cb08, type: 3}
+  - {fileID: 1929873148, guid: bd88f917e31a7fc4198bba0e4df4cb08, type: 3}
+  - {fileID: 1671656455, guid: bd88f917e31a7fc4198bba0e4df4cb08, type: 3}
+  - {fileID: 1501336004, guid: bd88f917e31a7fc4198bba0e4df4cb08, type: 3}
+  - {fileID: -2106537433, guid: bd88f917e31a7fc4198bba0e4df4cb08, type: 3}
+  _attackFps: 12
+  _enemy: {fileID: 11400000, guid: bf21841cdd4a4583a5e30e7817e58483, type: 2}

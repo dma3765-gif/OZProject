@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Stage_05
   m_EditorClassIdentifier: 
   _name: "\uC2A4\uD14C\uC774\uC9C0 05"
-  _difficult: 0
+  _difficult: 2
   _clearGold: 1000
   _stageInfos:
   - _stageType: 0
@@ -36,7 +36,7 @@ MonoBehaviour:
       _level: 2
       _items: []
     _roundReward: 6
-  - _stageType: 0
+  - _stageType: 1
     _enableDemonProposal: 1
     _enemys:
     - _spwanPoint: {x: 11, y: 3}
@@ -52,49 +52,49 @@ MonoBehaviour:
       _level: 2
       _items: []
     _roundReward: 9
-  - _stageType: 1
-    _enableDemonProposal: 0
-    _enemys:
-    - _spwanPoint: {x: 11, y: 2}
-      _id: enemy_goblin_rogue
-      _level: 2
-      _items: []
-    - _spwanPoint: {x: 11, y: 3}
-      _id: enemy_goblin_rogue
-      _level: 2
-      _items: []
-    - _spwanPoint: {x: 13, y: 4}
-      _id: enemy_goblin_shaman
-      _level: 2
-      _items: []
-    - _spwanPoint: {x: 13, y: 1}
-      _id: enemy_goblin_shaman
-      _level: 2
-      _items: []
-    _roundReward: 9
-  - _stageType: 0
-    _enableDemonProposal: 0
-    _enemys:
-    - _spwanPoint: {x: 11, y: 2}
-      _id: enemy_goblin_boar_rider
-      _level: 2
-      _items: []
-    - _spwanPoint: {x: 11, y: 3}
-      _id: enemy_goblin_hornblower
-      _level: 3
-      _items: []
-    - _spwanPoint: {x: 13, y: 3}
-      _id: enemy_goblin_shaman
-      _level: 3
-      _items: []
-    - _spwanPoint: {x: 13, y: 2}
-      _id: enemy_goblin_shaman
-      _level: 2
-      _items: []
-    _roundReward: 12
   - _stageType: 2
     _enableDemonProposal: 0
     _enemys:
+    - _spwanPoint: {x: 11, y: 2}
+      _id: enemy_goblin_rogue
+      _level: 2
+      _items: []
+    - _spwanPoint: {x: 11, y: 3}
+      _id: enemy_goblin_rogue
+      _level: 2
+      _items: []
+    - _spwanPoint: {x: 13, y: 4}
+      _id: enemy_goblin_shaman
+      _level: 2
+      _items: []
+    - _spwanPoint: {x: 13, y: 1}
+      _id: enemy_goblin_shaman
+      _level: 2
+      _items: []
+    _roundReward: 9
+  - _stageType: 0
+    _enableDemonProposal: 0
+    _enemys:
+    - _spwanPoint: {x: 11, y: 2}
+      _id: enemy_goblin_boar_rider
+      _level: 2
+      _items: []
+    - _spwanPoint: {x: 11, y: 3}
+      _id: enemy_goblin_hornblower
+      _level: 3
+      _items: []
+    - _spwanPoint: {x: 13, y: 3}
+      _id: enemy_goblin_shaman
+      _level: 3
+      _items: []
+    - _spwanPoint: {x: 13, y: 2}
+      _id: enemy_goblin_shaman
+      _level: 2
+      _items: []
+    _roundReward: 12
+  - _stageType: 1
+    _enableDemonProposal: 0
+    _enemys:
     - _spwanPoint: {x: 9, y: 2}
       _id: enemy_goblin_boar_rider
       _level: 3
@@ -108,7 +108,7 @@ MonoBehaviour:
       _level: 3
       _items: []
     _roundReward: 12
-  - _stageType: 0
+  - _stageType: 2
     _enableDemonProposal: 1
     _enemys:
     - _spwanPoint: {x: 9, y: 2}
@@ -128,7 +128,7 @@ MonoBehaviour:
       _level: 2
       _items: []
     _roundReward: 12
-  - _stageType: 1
+  - _stageType: 0
     _enableDemonProposal: 0
     _enemys:
     - _spwanPoint: {x: 9, y: 2}
@@ -152,7 +152,7 @@ MonoBehaviour:
       _level: 3
       _items: []
     _roundReward: 12
-  - _stageType: 0
+  - _stageType: 1
     _enableDemonProposal: 0
     _enemys:
     - _spwanPoint: {x: 9, y: 2}
@@ -176,7 +176,7 @@ MonoBehaviour:
       _level: 4
       _items: []
     _roundReward: 15
-  - _stageType: 0
+  - _stageType: 2
     _enableDemonProposal: 0
     _enemys:
     - _spwanPoint: {x: 9, y: 2}
@@ -196,7 +196,7 @@ MonoBehaviour:
       _level: 5
       _items: []
     _roundReward: 15
-  - _stageType: 2
+  - _stageType: 1
     _enableDemonProposal: 0
     _enemys:
     - _spwanPoint: {x: 9, y: 2}

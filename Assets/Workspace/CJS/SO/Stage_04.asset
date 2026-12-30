@@ -66,7 +66,7 @@ MonoBehaviour:
       _level: 2
       _items: []
     _roundReward: 9
-  - _stageType: 0
+  - _stageType: 2
     _enableDemonProposal: 0
     _enemys:
     - _spwanPoint: {x: 8, y: 3}
@@ -98,7 +98,7 @@ MonoBehaviour:
       _level: 4
       _items: []
     _roundReward: 12
-  - _stageType: 2
+  - _stageType: 1
     _enableDemonProposal: 0
     _enemys:
     - _spwanPoint: {x: 8, y: 3}
@@ -114,7 +114,7 @@ MonoBehaviour:
       _level: 4
       _items: []
     _roundReward: 12
-  - _stageType: 1
+  - _stageType: 2
     _enableDemonProposal: 0
     _enemys:
     - _spwanPoint: {x: 8, y: 3}

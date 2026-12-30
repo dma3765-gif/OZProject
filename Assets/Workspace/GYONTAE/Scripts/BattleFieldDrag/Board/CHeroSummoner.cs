@@ -21,7 +21,7 @@ public class CHeroSummoner : MonoBehaviour
 
     [Header("비용")]
     // 소환 1회에 쓰는 은화 (0 이하면 무료)
-    [SerializeField] private int _summonCost = 1;
+    [SerializeField] private int _summonCost = 3;
 
     [Header("효과음 (AudioManager SFX id, 비우면 재생 안 함)")]
     [SerializeField] private string _summonSfxId = "BattleSummonHero";

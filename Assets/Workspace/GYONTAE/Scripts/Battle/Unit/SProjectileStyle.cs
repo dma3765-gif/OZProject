@@ -14,4 +14,5 @@ public struct SProjectileStyle
     public float Speed;            // 초당 월드 단위
     public float ArcHeight;        // 포물선 높이 (0 이면 직선)
     public bool RotateToDirection; // 날아가는 방향으로 돌릴지 (화살 / 총알)
+    public bool SpriteFacesLeft;   // 그림 앞쪽이 왼쪽인지 (끄면 오른쪽) → 돌릴 때 앞뒤를 맞춘다
 }
