@@ -3,7 +3,7 @@ using UnityEngine;
 /// <summary>
 /// 원거리 유닛(사거리 2칸 이상)의 기본 공격을 투사체로 쏜다. 피해는 투사체가 대상에 닿을 때 들어간다.
 /// ㄴ 영웅 / 몬스터 프리팹은 하나를 같이 쓰므로, 모양은 유닛 아이디(데이터 _id)별로 고른다. 목록에 없으면 기본 모양
-/// ㄴ 그림을 비워 두면 코드로 만든 사각형을 색 / 크기만 바꿔 쓴다. (화살 / 총알 / 마법 구슬 그림이 생기면 넣기만 하면 됨)
+/// ㄴ 그림을 비워 두면 코드로 만든 사각형을 색 / 크기만 바꿔 쓴다.
 /// </summary>
 public class CUnitProjectile : MonoBehaviour
 {
@@ -17,18 +17,7 @@ public class CUnitProjectile : MonoBehaviour
     };
 
     [Header("유닛별 모양")]
-    [SerializeField]
-    private SProjectileStyle[] _styles =
-    {
-        // 궁수: 갈색 화살, 살짝 포물선
-        new SProjectileStyle { UnitId = "Archer", Color = new Color(0.55f, 0.35f, 0.18f, 1f), Size = new Vector2(0.5f, 0.06f), Speed = 10f, ArcHeight = 0.35f, RotateToDirection = true },
-        // 거너: 노란 총알, 빠른 직선
-        new SProjectileStyle { UnitId = "Gunner", Color = new Color(1f, 0.85f, 0.3f, 1f), Size = new Vector2(0.2f, 0.07f), Speed = 18f, RotateToDirection = true },
-        // 마법사: 보라 구슬
-        new SProjectileStyle { UnitId = "Mage", Color = new Color(0.7f, 0.4f, 1f, 1f), Size = new Vector2(0.2f, 0.2f), Speed = 7f },
-        // 힐러: 연두 구슬
-        new SProjectileStyle { UnitId = "Healer", Color = new Color(0.6f, 1f, 0.55f, 1f), Size = new Vector2(0.17f, 0.17f), Speed = 7f }
-    };
+    [SerializeField] private SProjectileStyle[] _styles;    // 새 원거리 유닛은 프리팹의 이 목록에 추가한다
 
     [Header("그리기")]
     [SerializeField] private int _sortingOrder = 800;   // 유닛보다 위, 체력바(900)보다 아래

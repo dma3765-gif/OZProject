@@ -20,6 +20,9 @@ public class CBattleField
     // 빈 칸으로 이어진 길 찾기 (유닛 이동용)
     public CBattlePathFinder PathFinder => _pathFinder;
 
+    // 유닛 배치가 바뀔 때마다 1씩 커지는 번호 → 번호가 같으면 길 찾기 결과도 같다
+    public int LayoutVersion => _layoutVersion;
+
     private readonly CHeroGrid _fieldGrid;
     private readonly int _width;
     private readonly int _height;
@@ -28,6 +31,7 @@ public class CBattleField
     private readonly int _monsterHeight;   // 몬스터 영역 세로 칸 수
     private readonly CBattleUnitBase[,] _units;
     private readonly CBattlePathFinder _pathFinder;
+    private int _layoutVersion;
 
     /// <summary>
     /// 아군 필드 좌하단을 원점으로 두 그리드를 이어 붙인다.
@@ -78,6 +82,7 @@ public class CBattleField
         }
 
         _units[cell.x, cell.y] = unit;
+        _layoutVersion++;
     }
 
     /// <summary>
@@ -91,6 +96,7 @@ public class CBattleField
         }
 
         _units[cell.x, cell.y] = null;
+        _layoutVersion++;
     }
 
     /// <summary>

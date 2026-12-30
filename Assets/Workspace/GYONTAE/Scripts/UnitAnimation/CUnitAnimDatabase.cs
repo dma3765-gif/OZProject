@@ -22,12 +22,7 @@ public class CUnitAnimDatabase : ScriptableObject
         {
             CUnitAnimClipsBase anim = _animations[i];
 
-            if (anim == null)
-            {
-                continue;
-            }
-
-            if (anim.Unit == unit)
+            if (anim != null && anim.Unit == unit)
             {
                 return anim;
             }

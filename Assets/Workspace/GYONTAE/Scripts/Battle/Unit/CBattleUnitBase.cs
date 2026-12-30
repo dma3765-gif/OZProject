@@ -116,6 +116,9 @@ public abstract class CBattleUnitBase : MonoBehaviour
     // 길 찾기 목적지(적 칸) 목록 → 매 프레임 새로 만들지 않게
     private readonly List<Vector2Int> _goalCells = new List<Vector2Int>();
 
+    // 갈 수 있는 길이 없었을 때의 배치 번호 (-1 = 없음) → 배치가 바뀔 때까지 다시 찾지 않는다
+    private int _blockedVersion = -1;
+
     /// <summary>
     /// 전투 그리드에 올리고 체력 / 쿨타임 / 이동 상태를 초기화한다. (풀 재사용 대비)
     /// </summary>
@@ -127,6 +130,7 @@ public abstract class CBattleUnitBase : MonoBehaviour
         _hp = MaxHp;
         _attackTimer = 0f;
         _isMoving = false;
+        _blockedVersion = -1;
         _status.Clear();
 
         _field.SetUnit(_cell, this);
@@ -412,7 +416,7 @@ public abstract class CBattleUnitBase : MonoBehaviour
     /// </summary>
     private void TryStepToward<T>(T target, IReadOnlyList<T> enemies) where T : CBattleUnitBase
     {
-        if (MoveSpeed <= 0f)
+        if (MoveSpeed <= 0f || _blockedVersion == _field.LayoutVersion)
         {
             return;
         }
@@ -446,7 +450,10 @@ public abstract class CBattleUnitBase : MonoBehaviour
         if (_field.PathFinder.TryFindFirstStep(_cell, _goalCells, range, out step))
         {
             StepTo(step);
+            return;
         }
+
+        _blockedVersion = _field.LayoutVersion;
     }
 
     /// <summary>
