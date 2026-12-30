@@ -4,7 +4,7 @@
 public interface IHeroSummonEffect
 {
     /// <summary>
-    /// 연출을 처음부터 재생한다.
+    /// 소환 연출을 처음부터 재생한다.
     /// </summary>
-    void Play();
+    void PlaySummon();
 }

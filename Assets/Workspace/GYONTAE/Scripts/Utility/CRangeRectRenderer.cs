@@ -6,8 +6,6 @@ using UnityEngine;
 /// </summary>
 public class CRangeRectRenderer
 {
-    // 생성한 흰색 사각형 스프라이트 (모든 사용처가 함께 쓴다)
-
     private readonly Transform _owner;
     private readonly Transform _root;
     private readonly SpriteRenderer _fill;

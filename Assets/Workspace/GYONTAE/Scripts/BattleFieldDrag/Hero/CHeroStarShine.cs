@@ -75,7 +75,7 @@ public class CHeroStarShine : MonoBehaviour, IHeroSummonEffect, IHeroMergeEffect
     /// <summary>
     /// 소환 연출 : 소환 빛이 걷힐 때쯤 반짝인다.
     /// </summary>
-    public void Play()
+    public void PlaySummon()
     {
         StartShine(_summonDelay);
     }

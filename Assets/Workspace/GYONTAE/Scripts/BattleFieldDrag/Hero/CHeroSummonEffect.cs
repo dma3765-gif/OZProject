@@ -69,7 +69,7 @@ public class CHeroSummonEffect : MonoBehaviour, IHeroSummonEffect
     /// <summary>
     /// 빛기둥을 처음부터 재생한다.
     /// </summary>
-    public void Play()
+    public void PlaySummon()
     {
         Sprite first = CSpriteFrames.Get(_frames, 0f);
 
