@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6643345ff3e94a09bda4e6acc268a85b, type: 3}
+  m_Name: EnemyAnim_GoblinBoarRider
+  m_EditorClassIdentifier: 
+  _walkFrames:
+  - {fileID: 332792595, guid: 2003daf2bc3f8844e8f18c1d333e7bc3, type: 3}
+  - {fileID: 1042212080, guid: 2003daf2bc3f8844e8f18c1d333e7bc3, type: 3}
+  - {fileID: -1003380181, guid: 2003daf2bc3f8844e8f18c1d333e7bc3, type: 3}
+  - {fileID: 817134681, guid: 2003daf2bc3f8844e8f18c1d333e7bc3, type: 3}
+  - {fileID: -1053390753, guid: 2003daf2bc3f8844e8f18c1d333e7bc3, type: 3}
+  - {fileID: -1426387863, guid: 2003daf2bc3f8844e8f18c1d333e7bc3, type: 3}
+  _walkFps: 8
+  _attackFrames:
+  - {fileID: 641750624, guid: 5c4204192bfa2da489e503a1ae92471c, type: 3}
+  - {fileID: 1613420676, guid: 5c4204192bfa2da489e503a1ae92471c, type: 3}
+  - {fileID: -1784752213, guid: 5c4204192bfa2da489e503a1ae92471c, type: 3}
+  - {fileID: -2113522264, guid: 5c4204192bfa2da489e503a1ae92471c, type: 3}
+  - {fileID: 1764424099, guid: 5c4204192bfa2da489e503a1ae92471c, type: 3}
+  - {fileID: 1236475683, guid: 5c4204192bfa2da489e503a1ae92471c, type: 3}
+  - {fileID: -1835599894, guid: 5c4204192bfa2da489e503a1ae92471c, type: 3}
+  - {fileID: 745395802, guid: 5c4204192bfa2da489e503a1ae92471c, type: 3}
+  - {fileID: 104023205, guid: 5c4204192bfa2da489e503a1ae92471c, type: 3}
+  _attackFps: 12
+  _enemy: {fileID: 11400000, guid: ceaf47dcbf834aa49d7bf1922e321215, type: 2}

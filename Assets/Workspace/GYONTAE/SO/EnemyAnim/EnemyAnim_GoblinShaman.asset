@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6643345ff3e94a09bda4e6acc268a85b, type: 3}
+  m_Name: EnemyAnim_GoblinShaman
+  m_EditorClassIdentifier: 
+  _walkFrames:
+  - {fileID: -334349220, guid: 33b1c17f96ebe6a4ea4b6dac3f6e70f4, type: 3}
+  - {fileID: -2123818156, guid: 33b1c17f96ebe6a4ea4b6dac3f6e70f4, type: 3}
+  - {fileID: 1296116811, guid: 33b1c17f96ebe6a4ea4b6dac3f6e70f4, type: 3}
+  - {fileID: -402803428, guid: 33b1c17f96ebe6a4ea4b6dac3f6e70f4, type: 3}
+  - {fileID: 181426418, guid: 33b1c17f96ebe6a4ea4b6dac3f6e70f4, type: 3}
+  - {fileID: 601734477, guid: 33b1c17f96ebe6a4ea4b6dac3f6e70f4, type: 3}
+  _walkFps: 8
+  _attackFrames:
+  - {fileID: 438116108, guid: e12b16fa857b4f040b8029109c1fab28, type: 3}
+  - {fileID: 1716667431, guid: e12b16fa857b4f040b8029109c1fab28, type: 3}
+  - {fileID: 418860222, guid: e12b16fa857b4f040b8029109c1fab28, type: 3}
+  - {fileID: 1513952716, guid: e12b16fa857b4f040b8029109c1fab28, type: 3}
+  - {fileID: 823484213, guid: e12b16fa857b4f040b8029109c1fab28, type: 3}
+  - {fileID: 1998748338, guid: e12b16fa857b4f040b8029109c1fab28, type: 3}
+  - {fileID: 1427617128, guid: e12b16fa857b4f040b8029109c1fab28, type: 3}
+  - {fileID: -248562723, guid: e12b16fa857b4f040b8029109c1fab28, type: 3}
+  - {fileID: 592479023, guid: e12b16fa857b4f040b8029109c1fab28, type: 3}
+  _attackFps: 12
+  _enemy: {fileID: 11400000, guid: 945fe04039c4435486cce2c35d109238, type: 2}

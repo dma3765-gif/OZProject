@@ -63,13 +63,31 @@ public class CMonster : CBattleUnitBase
         _level = Mathf.Max(1, level);
         _stat = CLevelStat.ApplyRatio(CLevelStat.Apply(data.StatData, data.Multiply, _level), statRatio);
 
-        if (_renderer != null)
-        {
-            _renderer.sprite = data.Sprite != null ? data.Sprite : _defaultSprite;
-        }
-
+        ResetDisplaySprite();
         PlaceAtFoot();
         BeginBattle(field, cell);
+    }
+
+    /// <summary>
+    /// 애니메이션 프레임처럼 다른 그림을 표시한다. 발 위치는 각 프레임의 스프라이트 피벗을 그대로 따른다.
+    /// </summary>
+    public void SetDisplaySprite(Sprite sprite, bool flipX)
+    {
+        if (_renderer == null || sprite == null)
+        {
+            return;
+        }
+
+        _renderer.sprite = sprite;
+        _renderer.flipX = flipX;
+    }
+
+    /// <summary>
+    /// 데이터 기본 그림(반전 없음)으로 되돌린다. 데이터에 그림이 없으면 프리팹 그림을 쓴다.
+    /// </summary>
+    public void ResetDisplaySprite()
+    {
+        SetDisplaySprite(_data != null && _data.Sprite != null ? _data.Sprite : _defaultSprite, false);
     }
 
     /// <summary>
