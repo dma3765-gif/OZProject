@@ -10,7 +10,7 @@ public struct SSpawnInfo
     public CDataSO_Object_Enemy Monster;
     public int Level;
 
-    // 몬스터 영역 기준 칸 (x: 0~9, y: 0~6)
+    // 몬스터 영역 기준 칸 (x: 0~8, y: 0~5)
     public Vector2Int Cell;
 }
 

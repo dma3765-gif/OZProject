@@ -54,7 +54,7 @@ public class CHeroDisplaySetup : MonoBehaviour
 
         for (int i = 0; i < effects.Length; i++)
         {
-            effects[i].Play();
+            effects[i].PlaySummon();
         }
     }
 

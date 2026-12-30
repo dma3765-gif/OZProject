@@ -173,6 +173,14 @@ MonoBehaviour:
     ArcHeight: 0
     RotateToDirection: 1
     SpriteFacesLeft: 1
+  - UnitId: enemy_goblin_hornblower
+    Sprite: {fileID: 21300000, guid: 77ef30d3ce886c541b84c73c23279e5c, type: 3}
+    Color: {r: 1, g: 1, b: 1, a: 1}
+    Size: {x: 0.7, y: 0.44}
+    Speed: 7
+    ArcHeight: 0
+    RotateToDirection: 1
+    SpriteFacesLeft: 1
   _sortingOrder: 800
 --- !u!114 &6872771890496845178
 MonoBehaviour:

@@ -8,7 +8,7 @@ using UnityEngine;
 [Serializable]
 public class CStageSOConverter
 {
-    // CStageSO 좌표의 몬스터 영역 시작 x (CStageSO 는 아군 5칸 + 몬스터 10칸 = x 0 ~ 14 기준)
+    // CStageSO 좌표의 몬스터 영역 시작 x (CStageSO 는 아군 5칸 + 몬스터 9칸 = x 0 ~ 13 기준)
     [SerializeField] private int _monsterStartX = 5;
     // 라운드 안 몬스터 소환 간격 (초)
     [SerializeField] private float _spawnInterval = 0.3f;
