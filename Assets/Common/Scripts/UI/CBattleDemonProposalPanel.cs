@@ -94,7 +94,7 @@ public sealed class CBattleDemonProposalPanel : MonoBehaviour
 
         if (_titleText != null)
         {
-            _titleText.text = "악마의 유혹";
+            _titleText.text = "악마의 제안";
         }
         if (_conditionText != null)
         {
