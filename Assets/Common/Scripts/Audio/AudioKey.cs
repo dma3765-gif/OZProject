@@ -18,6 +18,11 @@ public static class AudioKey
     public const string BattleExpandFaction = "BattleExpandFaction";
 
     /// <summary>
+    /// SFX_UI_Hover
+    /// </summary>
+    public const string UI_Hover = "UI_Hover";
+
+    /// <summary>
     /// SFX_UI_Click
     /// </summary>
     public const string UIButton01 = "UIButton01";

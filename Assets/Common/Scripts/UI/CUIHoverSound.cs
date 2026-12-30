@@ -3,12 +3,12 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
-/// Æ÷ÀÎÅÍ°¡ ¹öÆ°¿¡ µé¾î¿Ã ¶§ UI È¿°úÀ½ Àç»ı
+/// í¬ì¸í„°ê°€ ë²„íŠ¼ì— ë“¤ì–´ì˜¬ ë•Œ UI íš¨ê³¼ìŒ ì¬ìƒ
 /// </summary>
 public sealed class CUIHoverSound : MonoBehaviour, IPointerEnterHandler
 {
     /// <summary>
-    /// ¹öÆ° Æ÷ÀÎÅÍ ÁøÀÔ ½Ã °ø¿ë Å¬¸¯ È¿°úÀ½ Àç»ı
+    /// ë²„íŠ¼ í¬ì¸í„° ì§„ì… ì‹œ ê³µìš© í´ë¦­ íš¨ê³¼ìŒ ì¬ìƒ
     /// </summary>
     public void OnPointerEnter(PointerEventData eventData)
     {
@@ -19,7 +19,7 @@ public sealed class CUIHoverSound : MonoBehaviour, IPointerEnterHandler
 
         if (AudioManager.HasInstance)
         {
-            AudioManager.Instance.Play(AudioKey.UIButton01);
+            AudioManager.Instance.Play(AudioKey.UI_Hover);
         }
     }
 }

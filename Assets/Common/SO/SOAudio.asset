@@ -121,3 +121,6 @@ MonoBehaviour:
   - _id: SkillKnightHit
     _type: 1
     _clip: {fileID: 8300000, guid: 513858b17f536ea4a9c763e498dd951b, type: 3}
+  - _id: UI_Hover
+    _type: 1
+    _clip: {fileID: 8300000, guid: b91698e723935cc4ea7062f3db6cf970, type: 3}
