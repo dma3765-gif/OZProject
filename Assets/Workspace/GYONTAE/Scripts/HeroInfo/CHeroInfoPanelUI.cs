@@ -157,7 +157,8 @@ public class CHeroInfoPanelUI : MonoBehaviour, IInfoPanel
         }
 
         Open();
-        ShowBase(monster.Data.Id, monster.Data.Sprite, monster.Data.Skill, monster.Level, monster.Stat);
+        CDataSO_Object_Enemy data = monster.Data;
+        ShowBase(data.DisplayText, data.Sprite, data.Skill, monster.Level, monster.Stat);
         SetHp(monster.Hp, monster.MaxHp);
 
         // 몬스터는 마나를 쓰지 않는다

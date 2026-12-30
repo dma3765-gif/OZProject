@@ -4,6 +4,9 @@ using UnityEngine;
 public class CDataSO_Object_Enemy : CDataSO_Object
 {
     #region 인스펙터
+    [Header("표시 이름")]
+    [SerializeField] private string _displayText;
+
     [Header("해당 오브젝트 프리팹")]
     [SerializeField] private GameObject _prefab;
 
@@ -26,6 +29,7 @@ public class CDataSO_Object_Enemy : CDataSO_Object
     public SStatData StatData => CSaveLoad.Instance != null ? DifficultAplyStat() : _statData;
     public Sprite Sprite => _sprite;
     public CDataSO_Object_Skill Skill => _skill;
+    public string DisplayText => string.IsNullOrWhiteSpace(_displayText) ? "몬스터" : _displayText;
     #endregion
 
     private SStatData DifficultAplyStat()

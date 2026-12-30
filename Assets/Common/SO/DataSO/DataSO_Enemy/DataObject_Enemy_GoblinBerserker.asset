@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   _id: enemy_goblin_berserker
   _objectType: 2
+  _displayText: "\uACE0\uBE14\uB9B0 \uAD11\uC804\uC0AC"
   _prefab: {fileID: 2381946605127734651, guid: 22a67d5a06e340f2a0f978e35f8dba50, type: 3}
   _multiply: 1.5
   _skill: {fileID: 0}
