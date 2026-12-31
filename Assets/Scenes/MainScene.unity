@@ -5943,7 +5943,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &773836771
 RectTransform:
   m_ObjectHideFlags: 0
@@ -13260,6 +13260,7 @@ MonoBehaviour:
   _slotLayer:
     serializedVersion: 2
     m_Bits: 8
+  _heroSelecter: {fileID: 1619987746}
 --- !u!1 &1834458813
 GameObject:
   m_ObjectHideFlags: 0

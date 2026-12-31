@@ -49,14 +49,12 @@ public class CStageSelecter : MonoBehaviour
     #region public 메소드
     public void NextStage()
     {
-        _index++;
-        ShowStageRefresh();
+        MoveStage(1);
     }
 
     public void PrevStage()
     {
-        _index--;
-        ShowStageRefresh();
+        MoveStage(-1);
     }
 
     public void EasyMode()
@@ -96,6 +94,23 @@ public class CStageSelecter : MonoBehaviour
     #endregion
 
     #region private 메소드
+    private void MoveStage(int offset)
+    {
+        int nextIndex = _index + offset;
+        if (_save == null || nextIndex < 0 || nextIndex >= _stages.Length || nextIndex > _save.SaveInfo.ClearStage)
+        {
+            return;
+        }
+
+        _index = nextIndex;
+        ShowStageRefresh();
+
+        if (AudioManager.HasInstance)
+        {
+            AudioManager.Instance.Play(AudioKey.UIChangeMode);
+        }
+    }
+
     private void SelectDifficulty(CStageSO.EDifficult difficulty)
     {
         _stages[_index].SetDifficult(difficulty);

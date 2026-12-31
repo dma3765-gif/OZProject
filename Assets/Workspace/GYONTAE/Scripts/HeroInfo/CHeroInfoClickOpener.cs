@@ -8,6 +8,25 @@ public class CHeroInfoClickOpener : CInfoOpenerBase<CHeroSlot, CHeroInfoPanelUI>
 {
     [Header("대상")]
     [SerializeField] private LayerMask _slotLayer;    // 영웅 슬롯 레이어 (CHeroSelecter 와 같게)
+    [SerializeField] private CHeroSelecter _heroSelecter;
+
+    private CDataSO_Object_Player _shownHero;
+
+    private void OnEnable()
+    {
+        if (_heroSelecter != null)
+        {
+            _heroSelecter.OnSlotStatsApplied += RefreshOpenPanel;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (_heroSelecter != null)
+        {
+            _heroSelecter.OnSlotStatsApplied -= RefreshOpenPanel;
+        }
+    }
 
     /// <summary>
     /// 화면 위치 아래의 영웅이 들어 있는 슬롯을 찾는다. (CHeroSelecter 와 같은 방식)
@@ -32,7 +51,16 @@ public class CHeroInfoClickOpener : CInfoOpenerBase<CHeroSlot, CHeroInfoPanelUI>
     {
         if (CAllDataBase.Instance != null && CAllDataBase.Instance.Players.TryGetData(slot.Id, out CDataSO_Object_Player data))
         {
+            _shownHero = data;
             Panel.Show(data);
+        }
+    }
+
+    private void RefreshOpenPanel()
+    {
+        if (_shownHero != null && Panel != null && Panel.gameObject.activeInHierarchy)
+        {
+            Panel.Show(_shownHero);
         }
     }
 }
