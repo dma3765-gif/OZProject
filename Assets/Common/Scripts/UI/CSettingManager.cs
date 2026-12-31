@@ -76,6 +76,10 @@ public sealed class CSettingManager : PersistentSingleton<CSettingManager>
         {
             ToggleMenu();
         }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        HandleGoldShortcuts();
+#endif
     }
 
     private void OnApplicationQuit()
@@ -257,6 +261,30 @@ public sealed class CSettingManager : PersistentSingleton<CSettingManager>
     #endregion
 
     #region 커스텀 메소드 (Private)
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+    private static void HandleGoldShortcuts()
+    {
+        const int GoldStep = 1000;
+        int delta = (Input.GetKeyDown(KeyCode.G) ? GoldStep : 0)
+                  - (Input.GetKeyDown(KeyCode.H) ? GoldStep : 0);
+
+        if (delta == 0 || !CSaveLoad.HasInstance)
+        {
+            return;
+        }
+
+        CSaveLoad save = CSaveLoad.Instance;
+        int currentGold = save.SaveInfo.Gold;
+        int nextGold = (int)System.Math.Max(0L, System.Math.Min(int.MaxValue, (long)currentGold + delta));
+
+        if (nextGold != currentGold)
+        {
+            save.SetGold(nextGold);
+            save.Save();
+        }
+    }
+#endif
 
     private void ApplyAudioSettings()
     {
