@@ -35,6 +35,8 @@ public class CHeroSelecter : MonoBehaviour
     private bool _isSelecting = true;
     #endregion
 
+    public event Action OnSlotStatsApplied;
+
     #region 유니티 이벤트
     private void Awake()
     {
@@ -179,6 +181,8 @@ public class CHeroSelecter : MonoBehaviour
                 data.SetSlotStat(slotStats[i]);
             }
         }
+
+        OnSlotStatsApplied?.Invoke();
     }
 
     #endregion

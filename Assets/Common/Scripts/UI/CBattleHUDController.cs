@@ -177,6 +177,10 @@ public sealed class CBattleHUDController : MonoBehaviour
     /// </summary>
     public void OnRetreatButtonClicked()
     {
+        if (AudioManager.HasInstance)
+        {
+            AudioManager.Instance.Play(AudioKey.UIOpenBattlePopup);
+        }
         SetPopupActive(_retreatPopup, true);
     }
 
@@ -185,6 +189,10 @@ public sealed class CBattleHUDController : MonoBehaviour
     /// </summary>
     public void OnRetreatCanceled()
     {
+        if (AudioManager.HasInstance)
+        {
+            AudioManager.Instance.Play(AudioKey.UIButton01);
+        }
         SetPopupActive(_retreatPopup, false);
     }
 
